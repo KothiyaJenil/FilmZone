@@ -1,5 +1,6 @@
+import "dotenv/config";
+
 import express from "express";
-import dotenv from "dotenv";
 import morgan from "morgan";
 import cors from "cors";
 import helmet from "helmet";
@@ -8,8 +9,6 @@ import errorHandler from "./middleware/error.middleware.js";
 import notFound from "./middleware/notFound.middleware.js";
 import authRouter from "./routes/auth.router.js";
 import connectDB from "./config/db.js";
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;

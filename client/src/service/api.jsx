@@ -10,19 +10,22 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("filmZone_token");
-  if (token) {
-    config.headers.authorization = `Bearer ${ token }`;
+  if (token && token !== "undefined" && token !== "null") {
+    config.headers.Authorization = `Bearer ${ token }`;
   }
   return config;
-})
+});
 
 api.interceptors.response.use(
-  (res) => res,
-  (err) => {
-    if (err.response?.status === 401) {
-      localStorage.removeItem('filmZone_token');
-    }
-    return Promise.reject(err);
+  (response) => response,
+  (error) => {
+    console.error("API Error:", {
+      url: error.config?.url,
+      status: error.response?.status,
+      message: error.response?.data?.message || error.message,
+    });
+
+    return Promise.reject(error);
   }
 );
 

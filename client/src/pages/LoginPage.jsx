@@ -16,7 +16,7 @@ export default function LoginPage() {
 
   const handleSuccess = async (credentialResponse) => {
     try {
-      const user = await loginWithGoogle(credentialResponse.credential, "MOVIEGOER");
+      const user = await loginWithGoogle(credentialResponse.credential);
       const destination = from || roleRoutes[user.role] || "/";
       navigate(destination, { replace: true });
     } catch (err) {

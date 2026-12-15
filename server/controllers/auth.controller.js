@@ -8,15 +8,15 @@ const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const serializeUser = (user) => ({
   id: user._id,
-  name: user.name,
+  name: user.username,
   email: user.email,
-  avatar: user.avatar,
+  avatar: user.profilePicture,
   role: user.role,
 });
 
 export const googleLogin = async (req, res) => {
   try {
-    const { credential, role } = req.body;
+    const { credential } = req.body;
 
     const ticket = await googleClient.verifyIdToken({
       idToken: credential,
@@ -24,8 +24,9 @@ export const googleLogin = async (req, res) => {
     });
 
     const payload = ticket.getPayload();
-    console.log(payload);
-    console.log(role);
+    if (!payload?.email || !payload.email_verified) {
+      throw new ApiError(401, 'Google email is not verified');
+    }
 
     const { sub: googleId, email, name, picture } = payload;
     let user = await User.findOne({ $or: [{ googleId }, { email }] });
@@ -36,7 +37,7 @@ export const googleLogin = async (req, res) => {
         email,
         googleId,
         profilePicture: picture,
-        role,
+        role: "MOVIEGOER",
         lastLoginAt: new Date()
       })
     }
@@ -45,6 +46,7 @@ export const googleLogin = async (req, res) => {
         user.googleId = googleId;
       }
       user.lastLoginAt = new Date();
+      await user.save();
     }
     const token = user.generateAccessToken();
     return res.status(200).json(new ApiResponse(200, "Google Authentication successful", {
@@ -58,5 +60,5 @@ export const googleLogin = async (req, res) => {
 
 
 export const getMe = async (req, res) => {
-  return res.status(200).json(new ApiResponse({ user: serializeUser(req.user) }))
+  return res.status(200).json(new ApiResponse(200, "user fetched", { user: serializeUser(req.user) }))
 }

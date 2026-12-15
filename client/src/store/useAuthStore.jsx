@@ -5,6 +5,11 @@ import api from '../service/api';
 
 const TOKEN_KEY = "filmZone_token";
 
+export const ROLE_HOME = {
+  MOVIEGOER: "/",
+  THEATER_ADMIN: "/theater-admin/dashboard",
+  SITE_ADMIN: "/site-admin/dashboard",
+};
 
 
 const useAuthStore = create((set) => ({
@@ -20,18 +25,18 @@ const useAuthStore = create((set) => ({
     }
     try {
       const { data } = await api.get("/auth/me");
-      console.log(data);
+      const { user } = data.data;
 
-      set({ user: data.user, loading: false })
+      set({ user, loading: false })
     } catch (error) {
       console.log(error.message);
       set({ user: null, loading: false });
     }
   },
 
-  loginWithGoogle: async (credential, role) => {
+  loginWithGoogle: async (credential) => {
     try {
-      const { data } = await api.post("/auth/google", { credential, role });
+      const { data } = await api.post("/auth/google", { credential });
       const { user, token } = data.data;
       localStorage.setItem(TOKEN_KEY, token);
 

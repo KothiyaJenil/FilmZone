@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import { MainLayout } from "../layout/MainLayout";
 import LoginPage from "../pages/LoginPage";
 import ProtectedRoute from "./ProtectedRoute";
+import GuestRoute from "./GuestRoute";
 
 
 export const appRouter = createBrowserRouter([
@@ -13,8 +14,13 @@ export const appRouter = createBrowserRouter([
         element: <h1>Home</h1>
       },
       {
-        path: "/login",
-        element: <LoginPage />
+        element: <GuestRoute />,
+        children: [
+          {
+            path: "/login",
+            element: <LoginPage />,
+          },
+        ],
       },
     ]
   },
@@ -30,7 +36,7 @@ export const appRouter = createBrowserRouter([
   },
   {
     path: "/site-admin",
-    element: <ProtectedRoute allowedRoles={["SITE_ADMIN"]} />,
+    element: <ProtectedRoute allowedRoles={ ["SITE_ADMIN"] } />,
     children: [
       {
         path: "dashboard",
@@ -38,6 +44,6 @@ export const appRouter = createBrowserRouter([
       }
     ]
   },
-  {path: '*', element: <Navigate to="/" />}
+  { path: '*', element: <Navigate to="/" /> }
 
 ])
