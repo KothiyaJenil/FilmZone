@@ -1,14 +1,50 @@
 import express from "express";
 import dotenv from "dotenv";
+import morgan from "morgan";
+import cors from "cors";
+import helmet from "helmet";
+
+import errorHandler from "./middleware/error.middleware.js";
+import notFound from "./middleware/notFound.middleware.js";
+import authRouter from "./routes/auth.router.js";
+import connectDB from "./config/db.js";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+app.disable("x-powered-by");
+app.use(helmet());
 
-app.listen(PORT, () => {
-    console.log(`🚀 Server started`);
-    console.log(`http://localhost:${PORT}`);
+app.use(cors({
+    origin: process.env.CLIENT_URI,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+
+}));
+
+
+
+if (process.env.NODE_ENV === "development")
+    app.use(morgan("dev"));
+else
+    app.use(morgan("common"));
+
+
+app.use(express.json({ limit: "10kb" }));
+app.use(express.urlencoded({ extended: false, limit: "10kb" }));
+
+app.use("/api/auth", authRouter)
+
+
+app.use(notFound);
+app.use(errorHandler);
+
+connectDB().then(() => {
+    app.listen(PORT, () => {
+        console.log(`🚀 Server started`);
+        console.log(`http://localhost:${ PORT }`);
+    })
 });
