@@ -19,9 +19,15 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    const status = error.response?.status;
+
+    if (status === 401 && error.config?.url !== "/auth/google") {
+      localStorage.removeItem("filmZone_token");
+    }
+
     console.error("API Error:", {
       url: error.config?.url,
-      status: error.response?.status,
+      status,
       message: error.response?.data?.message || error.message,
     });
 

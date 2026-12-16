@@ -42,9 +42,6 @@ export const googleLogin = async (req, res) => {
       })
     }
     else {
-      if (!user.googleId) {
-        user.googleId = googleId;
-      }
       user.lastLoginAt = new Date();
       await user.save();
     }
@@ -61,4 +58,9 @@ export const googleLogin = async (req, res) => {
 
 export const getMe = async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "user fetched", { user: serializeUser(req.user) }))
+}
+
+
+export const logout = async (req, res) => {
+  return res.status(200).json(new ApiResponse(200, "logged out successfully", null))
 }

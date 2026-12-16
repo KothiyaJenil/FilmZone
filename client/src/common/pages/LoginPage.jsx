@@ -1,12 +1,12 @@
 import { GoogleLogin } from '@react-oauth/google';
 import { useLocation, useNavigate } from 'react-router';
-import useAuthStore from '../store/useAuthStore';
+import useAuthStore from '../../store/useAuthStore';
 
 export default function LoginPage() {
   const loginWithGoogle = useAuthStore((state) => state.loginWithGoogle);
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname;
+  const from = location.state?.from?.pathname || "/";
 
   const roleRoutes = {
     MOVIEGOER: "/",

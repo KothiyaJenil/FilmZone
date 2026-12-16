@@ -49,9 +49,16 @@ const useAuthStore = create((set) => ({
   },
 
   logout: async () => {
-    googleLogout();
-    localStorage.removeItem(TOKEN_KEY);
-    set({ user: null });
+    try {
+      await api.post("/auth/logout");
+    } catch (error) {
+      console.log(error.message);
+    }
+    finally {
+      googleLogout();
+      localStorage.removeItem(TOKEN_KEY);
+      set({ user: null });
+    }
   }
 }))
 

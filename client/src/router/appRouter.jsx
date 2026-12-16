@@ -1,49 +1,71 @@
-import { createBrowserRouter, Navigate } from "react-router";
-import { MainLayout } from "../layout/MainLayout";
-import LoginPage from "../pages/LoginPage";
-import ProtectedRoute from "./ProtectedRoute";
+import { createBrowserRouter } from "react-router";
+
+
 import GuestRoute from "./GuestRoute";
+import ProtectedRoute from "./ProtectedRoute";
+import LoginPage from "../common/pages/LoginPage";
+import { Logout } from "../common/components/Logout";
+import { NotFound } from "../common/components/NotFound";
+import { TempProfile } from "../common/TempProfile";
 
 
 export const appRouter = createBrowserRouter([
   {
-    element: <MainLayout />,
+    element: <GuestRoute />,
+    children: [{ path: "/login", element: <LoginPage /> }],
+  },
+
+  {
+    element: <ProtectedRoute />,
+    children: [{ path: "/logout", element: <Logout /> }],
+  },
+
+  {
+    element: <ProtectedRoute allowGuest allowedRoles={ ["MOVIEGOER"] } />,
     children: [
       {
-        path: "/",
-        element: <h1>Home</h1>
-      },
-      {
-        element: <GuestRoute />,
+        element: <h1>moviegoer main layout</h1>,
         children: [
-          {
-            path: "/login",
-            element: <LoginPage />,
-          },
+          { path: "/", element: <TempProfile /> },
+          { path: "/movies", element: <h1>movies</h1> },
+          { path: "/movies/:id", element: <h1>movies:id</h1> },
+          { path: "/theaters", element: <h1>theaters</h1> },
+          { path: "/theaters/:id", element: <h1>theaters:id</h1> },
         ],
       },
-    ]
+    ],
   },
+
+  {
+    element: <ProtectedRoute allowedRoles={ ["MOVIEGOER"] } />,
+    children: [
+      {
+        element: <h1>moviegoer main layout</h1>,
+        children: [
+          { path: "/my-bookings", element: <TempProfile /> },
+          { path: "/checkout", element: <h1>Checkout</h1> },
+        ],
+      },
+    ],
+  },
+
+
   {
     path: "/theater-admin",
     element: <ProtectedRoute allowedRoles={ ["THEATER_ADMIN"] } />,
     children: [
-      {
-        path: "dashboard",
-        element: <h1>Theater Admin</h1>
-      }
-    ]
+      { path: "dashboard", element: <TempProfile /> },
+    ],
   },
+
   {
     path: "/site-admin",
     element: <ProtectedRoute allowedRoles={ ["SITE_ADMIN"] } />,
     children: [
-      {
-        path: "dashboard",
-        element: <h1>site Admin</h1>
-      }
-    ]
+      { path: "dashboard", element: <TempProfile /> },
+    ],
   },
-  { path: '*', element: <Navigate to="/" /> }
+
+  { path: '*', element: <NotFound /> }
 
 ])

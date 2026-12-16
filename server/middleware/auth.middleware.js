@@ -19,7 +19,7 @@ export const protect = AsyncHandler(async (req, res, next) => {
   console.log("decoded data : ", decoded);
 
 
-  const user = await User.findById(decoded._id).select('-__v');
+  const user = await User.findById(decoded.id).select('-__v');
   if (!user) {
     throw new ApiError(401, "User no longer exists");
   }
