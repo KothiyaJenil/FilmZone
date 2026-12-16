@@ -17,21 +17,12 @@ const useAuthStore = create((set) => ({
   loading: true,
 
   checkAuth: async () => {
-    const token = localStorage.getItem(TOKEN_KEY);
-
-    if (!token) {
-      set({ user: null, loading: false });
-      return;
-    }
     try {
       const { data } = await api.get("/auth/me");
       const { user } = data.data;
 
       set({ user, loading: false })
-    } catch (error) {
-      if (error.response?.status === 401) {
-        localStorage.removeItem(TOKEN_KEY);
-      }
+    } catch {
       set({ user: null, loading: false });
     }
   },
@@ -39,8 +30,8 @@ const useAuthStore = create((set) => ({
   loginWithGoogle: async (credential) => {
     try {
       const { data } = await api.post("/auth/google", { credential });
-      const { user, token } = data.data;
-      localStorage.setItem(TOKEN_KEY, token);
+      const { user } = data.data;
+      // localStorage.setItem(TOKEN_KEY, token);
 
       set({ user: user, loading: false });
       return user;
@@ -58,7 +49,7 @@ const useAuthStore = create((set) => ({
     }
     finally {
       googleLogout();
-      localStorage.removeItem(TOKEN_KEY);
+      // localStorage.removeItem(TOKEN_KEY);
       set({ user: null });
     }
   }

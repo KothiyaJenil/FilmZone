@@ -6,6 +6,7 @@ import AsyncHandler from "../utils/AsyncHandler.js";
 
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+const isProd = process.env.NODE_ENV === "production";
 
 const serializeUser = (user) => ({
   id: user._id,
@@ -14,6 +15,13 @@ const serializeUser = (user) => ({
   avatar: user.profilePicture,
   role: user.role,
 });
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
+  maxAge: 24 * 60 * 60 * 1000,
+};
 
 export const googleLogin = AsyncHandler(async (req, res) => {
   try {
@@ -47,6 +55,7 @@ export const googleLogin = AsyncHandler(async (req, res) => {
       await user.save();
     }
     const token = user.generateAccessToken();
+    res.cookie("filmZone_token", token, cookieOptions)
     return res.status(200).json(new ApiResponse(200, "Google Authentication successful", {
       user: serializeUser(user),
       token
@@ -63,5 +72,6 @@ export const getMe = AsyncHandler(async (req, res) => {
 
 
 export const logout = AsyncHandler(async (req, res) => {
+  res.clearCookie("filmZone_token", cookieOptions);
   return res.status(200).json(new ApiResponse(200, "logged out successfully", null))
 })

@@ -7,15 +7,24 @@ import User from '../models/user.model.js';
 
 
 export const protect = AsyncHandler(async (req, res, next) => {
-  const authHeader = req.header("Authorization");
-  if (!authHeader?.startsWith('Bearer ')) {
-    throw new ApiError(401, "not authorized, no token");
+
+  const bearerHeader = req.header("Authorization");
+  const token = req.cookies?.filmZone_token || (bearerHeader?.startsWith("Bearer ") ? bearerHeader.split(' ')[1] : null)
+
+  if (!token) {
+    throw new ApiError(401, "Unauthorized: Access token is missing");
   }
 
-  const token = authHeader.split(' ')[1];
+  // const token = authHeader.split(' ')[1];
 
-  const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  // const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+  let decoded;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
+    throw new ApiError(401, "Unauthorized, invalid or expired token");
+  }
 
   const user = await User.findById(decoded.id).select('-__v');
   if (!user) {
