@@ -1,0 +1,162 @@
+/* ==========================================================================
+   FILM ZONE — Main Loading Screen, 3D Dual-Reel Projector & Shimmer Skeletons
+   ========================================================================== */
+
+@keyframes fzSkeleton {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+.fz-skeleton {
+  background: linear-gradient(
+    110deg,
+    var(--fz-surface-alt) 25%,
+    var(--fz-surface) 42%,
+    var(--fz-purple-soft) 52%,
+    var(--fz-surface-alt) 72%
+  );
+  background-size: 240% 100%;
+  animation: fzSkeleton 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-radius: 12px;
+}
+
+.fz-loader-screen {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--fz-bg);
+}
+
+.fz-loader-card {
+  position: relative;
+  background: linear-gradient(155deg, var(--fz-surface) 0%, var(--fz-surface-alt) 100%);
+  border: 1px solid var(--fz-purple-border);
+  border-radius: 22px;
+  padding: 36px 32px 30px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 22px 54px rgba(23, 21, 31, 0.08), 0 8px 24px rgba(108, 60, 233, 0.10);
+  overflow: hidden;
+}
+
+.fz-loader-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: radial-gradient(circle at 50% 35%, rgba(108, 60, 233, 0.14), transparent 55%),
+              radial-gradient(circle at 70% 70%, rgba(232, 62, 140, 0.10), transparent 55%);
+  pointer-events: none;
+}
+
+.fz-loader-projector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 14px;
+  transform: rotateX(8deg);
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
+
+.fz-loader-projector.is-compact {
+  transform: rotateX(8deg) scale(0.72);
+  margin: 0 auto;
+}
+
+.fz-loader-reel {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #1E1A2B 0deg 60deg,
+    #2E2744 60deg 120deg,
+    #1E1A2B 120deg 180deg,
+    #2E2744 180deg 240deg,
+    #1E1A2B 240deg 300deg,
+    #2E2744 300deg 360deg
+  );
+  border: 4px solid var(--fz-purple);
+  box-shadow: 0 12px 26px rgba(108, 60, 233, 0.28), inset 0 0 0 3px rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  animation: fzLoaderSpin 2.2s linear infinite;
+}
+
+.fz-loader-reel.is-sm {
+  width: 54px;
+  height: 54px;
+  border-width: 3px;
+}
+
+@keyframes fzLoaderSpin {
+  from { transform: rotateY(14deg) rotate(0deg); }
+  to { transform: rotateY(14deg) rotate(360deg); }
+}
+
+.fz-loader-reel-hub {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fz-yellow) 0%, #FFB020 100%);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 0 14px rgba(255, 200, 87, 0.6);
+}
+
+.fz-loader-beam {
+  width: 64px;
+  height: 38px;
+  background: linear-gradient(90deg, rgba(108, 60, 233, 0.42) 0%, rgba(232, 62, 140, 0.16) 60%, transparent 100%);
+  clip-path: polygon(0 32%, 100% 0%, 100% 100%, 0 68%);
+  border-radius: 4px;
+  animation: fzBeamPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes fzBeamPulse {
+  0% { opacity: 0.6; transform: scaleX(0.95); }
+  100% { opacity: 1; transform: scaleX(1.06); }
+}
+
+.fz-loader-trivia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--fz-yellow-soft);
+  border: 1px solid var(--fz-yellow-border);
+  color: var(--fz-yellow-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 14px;
+  max-width: 520px;
+}
+
+.fz-skel-card {
+  background: var(--fz-surface);
+  border-color: var(--fz-purple-border);
+  box-shadow: 0 8px 24px rgba(108, 60, 233, 0.06);
+}
+
+.fz-skel-poster {
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="dark"] .fz-loader-card {
+  background: linear-gradient(155deg, var(--fz-surface) 0%, var(--fz-bg) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-skeleton,
+  .fz-loader-reel,
+  .fz-loader-beam {
+    animation: none !important;
+  }
+}

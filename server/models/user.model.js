@@ -52,7 +52,7 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-userSchema.index({ username: 1, email: 1 }, { unique: true });
+
 
 userSchema.methods.generateAccessToken = function () {
   return generateToken(this)

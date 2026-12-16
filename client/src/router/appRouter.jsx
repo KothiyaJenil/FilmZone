@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 
 
 import GuestRoute from "./GuestRoute";
@@ -7,6 +7,8 @@ import LoginPage from "../common/pages/LoginPage";
 import { Logout } from "../common/components/Logout";
 import { NotFound } from "../common/components/NotFound";
 import { TempProfile } from "../common/TempProfile";
+import { MoviegoerLayout } from "../role/moviegoer/layout/MoviegoerLayout";
+import { SiteLayout } from "../role/siteAdmin/layout/SiteLayout";
 
 
 export const appRouter = createBrowserRouter([
@@ -24,7 +26,7 @@ export const appRouter = createBrowserRouter([
     element: <ProtectedRoute allowGuest allowedRoles={ ["MOVIEGOER"] } />,
     children: [
       {
-        element: <h1>moviegoer main layout</h1>,
+        element: <MoviegoerLayout />,
         children: [
           { path: "/", element: <TempProfile /> },
           { path: "/movies", element: <h1>movies</h1> },
@@ -40,7 +42,7 @@ export const appRouter = createBrowserRouter([
     element: <ProtectedRoute allowedRoles={ ["MOVIEGOER"] } />,
     children: [
       {
-        element: <h1>moviegoer main layout</h1>,
+        element: <MoviegoerLayout />,
         children: [
           { path: "/my-bookings", element: <TempProfile /> },
           { path: "/checkout", element: <h1>Checkout</h1> },
@@ -54,18 +56,31 @@ export const appRouter = createBrowserRouter([
     path: "/theater-admin",
     element: <ProtectedRoute allowedRoles={ ["THEATER_ADMIN"] } />,
     children: [
-      { path: "dashboard", element: <TempProfile /> },
-    ],
+      {
+        element: <MoviegoerLayout />,
+        children: [
+          { path: "dashboard", element: <TempProfile /> },
+        ],
+      }
+    ]
   },
 
   {
     path: "/site-admin",
     element: <ProtectedRoute allowedRoles={ ["SITE_ADMIN"] } />,
-    children: [
-      { path: "dashboard", element: <TempProfile /> },
-    ],
+    children: [{
+      element: <SiteLayout />,
+      children: [
+        { path: "dashboard", element: <TempProfile /> },
+        { path: "movies", element: <h1>movies</h1> },
+        { path: "movies/:id", element: <h1>movies:id</h1> },
+        { path: "theaters", element: <h1>theaters</h1> },
+        { path: "theaters/:id", element: <h1>theaters:id</h1> },
+      ],
+    }]
   },
 
-  { path: '*', element: <NotFound /> }
+  { path: '*', element: <NotFound /> },
+  { path: '*', element: <Navigate to="/404" replace /> }
 
 ])

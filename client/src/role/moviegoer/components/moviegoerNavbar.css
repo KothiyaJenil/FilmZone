@@ -1,0 +1,221 @@
+.fz-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: var(--fz-surface);
+  border-bottom: 1px solid var(--fz-border);
+  box-shadow: var(--fz-shadow-xs);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.fz-header-inner {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fz-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--fz-text);
+  flex-shrink: 0;
+}
+
+.fz-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--fz-purple);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.fz-logo-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--fz-yellow);
+  border: 2px solid #FFFFFF;
+}
+
+.fz-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fz-nav-link {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fz-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.fz-nav-link:hover {
+  background: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+.fz-nav-link.is-active {
+  background: var(--fz-purple-soft);
+  color: var(--fz-purple);
+}
+
+.fz-search-bar {
+  position: relative;
+  flex: 1;
+  max-width: 300px;
+}
+
+.fz-search-bar input {
+  width: 100%;
+  background: var(--fz-bg);
+  border: 1px solid var(--fz-border);
+  border-radius: 9px;
+  padding: 8px 12px 8px 36px;
+  font-size: 13.5px;
+  color: var(--fz-text);
+}
+
+.fz-search-bar input:focus {
+  outline: none;
+  background: var(--fz-surface);
+  border-color: var(--fz-purple);
+  box-shadow: var(--fz-focus);
+}
+
+.fz-search-bar .fz-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fz-text-secondary);
+  display: inline-flex;
+}
+
+.fz-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 320px;
+  background: var(--fz-surface);
+  border: 1px solid var(--fz-border);
+  border-radius: 12px;
+  box-shadow: var(--fz-shadow-lg);
+  z-index: 1050;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.fz-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fz-city-btn {
+  background: var(--fz-bg);
+  border: 1px solid var(--fz-border);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fz-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fz-city-btn:hover {
+  border-color: var(--fz-purple);
+}
+
+.fz-notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fz-pink);
+  border: 2px solid var(--fz-surface);
+}
+
+.fz-mobile-search-btn {
+  display: none;
+}
+
+/* Dark Theme Navbar Overrides */
+[data-theme="dark"] .fz-header {
+  background: color-mix(in srgb, var(--fz-surface) 92%, transparent);
+  border-color: var(--fz-border);
+}
+
+[data-theme="dark"] .fz-search-bar input {
+  background: var(--fz-surface-alt);
+  color: var(--fz-text);
+  border-color: var(--fz-border);
+}
+
+[data-theme="dark"] .fz-search-dropdown {
+  background: var(--fz-surface);
+  border-color: var(--fz-border-strong);
+  color: var(--fz-text);
+}
+
+/* Responsive Navbar Breakpoints */
+@media (max-width: 1120px) {
+  .fz-search-bar {
+    display: none;
+  }
+  .fz-mobile-search-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .fz-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .fz-header-inner {
+    height: 60px;
+    gap: 8px;
+  }
+  .fz-logo {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .fz-logo-mark {
+    width: 31px;
+    height: 31px;
+    border-radius: 8px;
+  }
+  .fz-city-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}

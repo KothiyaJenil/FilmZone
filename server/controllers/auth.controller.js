@@ -2,6 +2,7 @@ import { OAuth2Client } from "google-auth-library";
 
 import User from "../models/user.model.js";
 import { ApiError, ApiResponse } from "../utils/ApiResponse.js";
+import AsyncHandler from "../utils/AsyncHandler.js";
 
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -14,7 +15,7 @@ const serializeUser = (user) => ({
   role: user.role,
 });
 
-export const googleLogin = async (req, res) => {
+export const googleLogin = AsyncHandler(async (req, res) => {
   try {
     const { credential } = req.body;
 
@@ -53,14 +54,14 @@ export const googleLogin = async (req, res) => {
   } catch (error) {
     throw new ApiError(401, `Google authentication is failed ${ error.message }`)
   }
-}
+})
 
 
-export const getMe = async (req, res) => {
+export const getMe = AsyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "user fetched", { user: serializeUser(req.user) }))
-}
+})
 
 
-export const logout = async (req, res) => {
+export const logout = AsyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "logged out successfully", null))
-}
+})

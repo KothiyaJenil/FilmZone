@@ -6,7 +6,7 @@ export default function LoginPage() {
   const loginWithGoogle = useAuthStore((state) => state.loginWithGoogle);
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || "/";
+  const from = location.state?.from?.pathname;
 
   const roleRoutes = {
     MOVIEGOER: "/",
@@ -26,7 +26,7 @@ export default function LoginPage() {
 
   return (
     <section>
-      <h1>Sign in to CineBook</h1>
+      <h1>Sign in to filmZone</h1>
       <GoogleLogin
         onSuccess={ handleSuccess }
         onError={ () => console.error('Google OAuth popup failed') }

@@ -10,6 +10,13 @@ import notFound from "./middleware/notFound.middleware.js";
 import authRouter from "./routes/auth.router.js";
 import connectDB from "./config/db.js";
 
+for (const key of ["MONGO_URI", "JWT_SECRET", "GOOGLE_CLIENT_ID", "CLIENT_URI"]) {
+    if (!process.env[key]) {
+        console.error(`Missing required environment variable: ${ key }`);
+        process.exit(1);
+    }
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 

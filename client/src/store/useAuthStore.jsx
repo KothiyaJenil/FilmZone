@@ -29,7 +29,9 @@ const useAuthStore = create((set) => ({
 
       set({ user, loading: false })
     } catch (error) {
-      console.log(error.message);
+      if (error.response?.status === 401) {
+        localStorage.removeItem(TOKEN_KEY);
+      }
       set({ user: null, loading: false });
     }
   },
