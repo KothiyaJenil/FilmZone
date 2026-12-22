@@ -28,7 +28,8 @@ export const appRouter = createBrowserRouter([
       {
         element: <MoviegoerLayout />,
         children: [
-          { path: "/", element: <TempProfile /> },
+          { path: "/", element: <h1>Home page</h1> },
+          { path: "/profile", element: <TempProfile /> },
           { path: "/movies", element: <h1>movies</h1> },
           { path: "/movies/:id", element: <h1>movies:id</h1> },
           { path: "/theaters", element: <h1>theaters</h1> },

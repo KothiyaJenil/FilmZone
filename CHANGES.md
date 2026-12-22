@@ -1,0 +1,1 @@
+delete useCity and useTheme

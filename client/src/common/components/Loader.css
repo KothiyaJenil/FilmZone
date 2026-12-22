@@ -160,3 +160,61 @@
     animation: none !important;
   }
 }
+
+/* Seatmap Skeleton Responsive Grid */
+.fz-seat-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.fz-screen-bar {
+  position: relative;
+  max-width: 580px;
+  margin: 0 auto 24px;
+  padding-top: 8px;
+  text-align: center;
+  perspective: 720px;
+}
+
+.fz-screen-curve {
+  height: 18px;
+  border-radius: 50% 50% 10px 10px / 100% 100% 0 0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E9E2FD 45%, var(--fz-purple) 100%);
+  border-top: 3px solid var(--fz-purple);
+  transform: rotateX(-28deg);
+}
+
+.fz-screen-text {
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: var(--fz-purple);
+  text-transform: uppercase;
+}
+
+@media (max-width: 992px) {
+  .fz-seat-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .fz-loader-screen {
+    padding: 24px 12px;
+    min-height: calc(100vh - 140px);
+  }
+  .fz-loader-card {
+    padding: 26px 18px 22px;
+    border-radius: 16px;
+  }
+  .fz-loader-projector {
+    transform: rotateX(8deg) scale(0.84);
+  }
+  .fz-loader-trivia {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+}

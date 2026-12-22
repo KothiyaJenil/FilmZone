@@ -3,8 +3,6 @@ import { googleLogout } from '@react-oauth/google';
 
 import api from '../service/api';
 
-const TOKEN_KEY = "filmZone_token";
-
 export const ROLE_HOME = {
   MOVIEGOER: "/",
   THEATER_ADMIN: "/theater-admin/dashboard",
