@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import useAuthStore from "../../store/useAuthStore"
 import { useEffect } from "react";
+import Loader from "./Loader";
 
 export const Logout = () => {
 
@@ -11,5 +12,5 @@ export const Logout = () => {
     logout().finally(() => navigate("/", { replace: true }))
   }, [logout, navigate]);
 
-  return <h1>logged out</h1>
+  return <Loader/>
 }

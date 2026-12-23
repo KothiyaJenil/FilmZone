@@ -1,19 +1,7 @@
 /* ==========================================================================
-   CINEBOOK / FILM ZONE — Global Design System (1rem = 10px)
+   FILM ZONE — Global Design System (Bootstrap 5.3.9 Compatible, 1rem = 16px)
+   Layout, containers, grids & breakpoints are handled by Bootstrap 5.
    ========================================================================== */
-
-*,
-*::before,
-*::after {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
-
-html {
-  font-size: 62.5%; /* 1rem = 10px */
-  scroll-behavior: smooth;
-}
 
 :root {
   /* Brand Palette */
@@ -47,33 +35,37 @@ html {
   --fz-error: #d64545;
   --fz-error-soft: #fdeeee;
 
-  /* Radii (rem) */
-  --fz-radius-card: 1.4rem;
-  --fz-radius-lg: 1.6rem;
-  --fz-radius-btn: 0.9rem;
-  --fz-radius-sm: 0.8rem;
-  --fz-radius-xs: 0.6rem;
+  /* Radii */
+  --fz-radius-card: 14px;
+  --fz-radius-lg: 16px;
+  --fz-radius-btn: 9px;
+  --fz-radius-sm: 8px;
+  --fz-radius-xs: 6px;
 
-  /* Shadows (rem) */
-  --fz-shadow-xs: 0 0.1rem 0.2rem rgba(23, 21, 31, 0.04);
-  --fz-shadow-sm: 0 0.2rem 0.8rem rgba(23, 21, 31, 0.05);
-  --fz-shadow-md: 0 0.6rem 2rem rgba(23, 21, 31, 0.07);
-  --fz-shadow-lg: 0 1.4rem 3.6rem rgba(23, 21, 31, 0.12);
+  /* Shadows */
+  --fz-shadow-xs: 0 1px 2px rgba(23, 21, 31, 0.04);
+  --fz-shadow-sm: 0 2px 8px rgba(23, 21, 31, 0.05);
+  --fz-shadow-md: 0 6px 20px rgba(23, 21, 31, 0.07);
+  --fz-shadow-lg: 0 14px 36px rgba(23, 21, 31, 0.12);
 
-  /* Focus & Layout */
-  --fz-focus: 0 0 0 0.3rem rgba(108, 60, 233, 0.22);
+  /* Focus & Font */
+  --fz-focus: 0 0 0 3px rgba(108, 60, 233, 0.22);
   --fz-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --fz-sidebar-w: 25.6rem;
+  --fz-sidebar-w: 256px;
 
-  /* Bootstrap 5 Theme Alignment (scaled for 62.5% root) */
+  /* Bootstrap 5 Theme Sync */
   --bs-body-font-family: var(--fz-font);
-  --bs-body-font-size: 1.5rem;
+  --bs-body-font-size: 0.9375rem;
   --bs-body-line-height: 1.55;
   --bs-body-bg: var(--fz-bg);
   --bs-body-color: var(--fz-text);
+  --bs-secondary-color: var(--fz-text-secondary);
+  --bs-tertiary-bg: var(--fz-surface-alt);
   --bs-border-color: var(--fz-border);
   --bs-primary: var(--fz-purple);
   --bs-primary-rgb: 108, 60, 233;
+  --bs-link-color: var(--fz-purple);
+  --bs-link-hover-color: var(--fz-purple-hover);
 }
 
 /* Dark Theme Overrides */
@@ -97,43 +89,40 @@ html {
   --fz-success-soft: rgba(34, 160, 107, 0.16);
   --fz-error-soft: rgba(214, 69, 69, 0.16);
 
-  --fz-shadow-xs: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.35);
-  --fz-shadow-sm: 0 0.2rem 1rem rgba(0, 0, 0, 0.4);
-  --fz-shadow-md: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.48);
-  --fz-shadow-lg: 0 1.6rem 4rem rgba(0, 0, 0, 0.62);
+  --fz-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --fz-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --fz-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --fz-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.62);
+
+  /* Bootstrap Dark Sync */
+  --bs-body-bg: var(--fz-bg);
+  --bs-body-color: var(--fz-text);
+  --bs-secondary-color: var(--fz-text-secondary);
+  --bs-tertiary-bg: var(--fz-surface-alt);
+  --bs-border-color: var(--fz-border);
 }
 
 /* ==========================================================================
-   BASE ELEMENTS
+   BASE
    ========================================================================== */
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--fz-font);
   background-color: var(--fz-bg);
   color: var(--fz-text);
-  font-size: 1.5rem;
-  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
 a {
   color: inherit;
   text-decoration: none;
-}
-
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
 }
 
 :focus-visible {
@@ -142,11 +131,12 @@ textarea {
 }
 
 /* ==========================================================================
-   TYPOGRAPHY & CONTAINER UTILITIES (rem)
+   BRAND TYPOGRAPHY
    ========================================================================== */
 
 .fz-h1 {
-  font-size: clamp(2.2rem, 3vw, 3.6rem);
+  margin: 0;
+  font-size: clamp(22px, 3vw, 36px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -154,7 +144,8 @@ textarea {
 }
 
 .fz-h2 {
-  font-size: clamp(1.9rem, 2.2vw, 2.6rem);
+  margin: 0;
+  font-size: clamp(19px, 2.2vw, 26px);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -162,38 +153,163 @@ textarea {
 }
 
 .fz-h3 {
-  font-size: 1.7rem;
+  margin: 0;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--fz-text);
 }
 
 .fz-body {
-  font-size: 1.5rem;
+  font-size: 15px;
   color: var(--fz-text);
 }
 
 .fz-meta {
-  font-size: 1.3rem;
+  font-size: 13px;
   color: var(--fz-text-secondary);
 }
 
 .fz-xs {
-  font-size: 1.2rem;
+  font-size: 12px;
   color: var(--fz-text-secondary);
 }
 
-.fz-container {
-  width: 100%;
-  max-width: 124rem;
-  margin: 0 auto;
-  padding: 0 1.6rem;
+.fz-page {
+  padding-top: 24px;
+  padding-bottom: 56px;
 }
 
-@media (min-width: 576px) {
-  .fz-container {
-    padding: 0 2rem;
-  }
+/* ==========================================================================
+   BRAND CARDS & BUTTONS
+   ========================================================================== */
+
+.fz-card {
+  background: var(--fz-surface);
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radius-card);
+  box-shadow: var(--fz-shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fz-card-pad {
+  padding: 20px;
+}
+
+.fz-card-hover:hover {
+  border-color: var(--fz-border-strong);
+  box-shadow: var(--fz-shadow-md);
+}
+
+.fz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 10px 18px;
+  border-radius: var(--fz-radius-btn);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease,
+    box-shadow 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.fz-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.fz-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.fz-btn-primary {
+  background: var(--fz-purple);
+  color: #ffffff;
+}
+
+.fz-btn-primary:hover:not(:disabled) {
+  background: var(--fz-purple-hover);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(108, 60, 233, 0.25);
+}
+
+.fz-btn-pink {
+  background: var(--fz-pink);
+  color: #ffffff;
+}
+
+.fz-btn-pink:hover:not(:disabled) {
+  background: var(--fz-pink-hover);
+  color: #ffffff;
+}
+
+.fz-btn-secondary {
+  background: var(--fz-surface);
+  color: var(--fz-text);
+  border-color: var(--fz-border);
+}
+
+.fz-btn-secondary:hover:not(:disabled) {
+  background: var(--fz-surface-alt);
+  border-color: var(--fz-border-strong);
+}
+
+.fz-btn-outline-purple {
+  background: var(--fz-surface);
+  color: var(--fz-purple);
+  border-color: var(--fz-purple-border);
+}
+
+.fz-btn-outline-purple:hover:not(:disabled) {
+  background: var(--fz-purple-soft);
+  border-color: var(--fz-purple);
+  color: var(--fz-purple);
+}
+
+.fz-btn-ghost {
+  background: transparent;
+  color: var(--fz-text-secondary);
+}
+
+.fz-btn-ghost:hover:not(:disabled) {
+  background: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+.fz-btn-danger {
+  background: var(--fz-error-soft);
+  color: var(--fz-error);
+  border-color: rgba(214, 69, 69, 0.25);
+}
+
+.fz-btn-danger:hover:not(:disabled) {
+  background: var(--fz-error);
+  color: #ffffff;
+}
+
+.fz-btn-sm {
+  font-size: 13px;
+  padding: 7px 13px;
+  border-radius: 8px;
+}
+
+.fz-btn-lg {
+  font-size: 15px;
+  padding: 13px 24px;
+  border-radius: 10px;
+}
+
+.fz-btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 9px;
 }
 
 /* ==========================================================================
@@ -201,55 +317,24 @@ textarea {
    ========================================================================== */
 
 @keyframes fzFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes fzFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(1.2rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fzSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fzSeatPop {
-  0% {
-    transform: scale(0.85);
-  }
-  60% {
-    transform: scale(1.12);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes fzSkeleton {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
 }
 
 .fz-animate-fade {
