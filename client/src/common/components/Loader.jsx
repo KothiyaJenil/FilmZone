@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./loader.css";
+import "./Loader.css";
 
 const LOADER_TIPS = [
   "Tip: Recliner Loungers in rows G–H give the best 3D viewing angle.",
