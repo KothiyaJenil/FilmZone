@@ -1,0 +1,122 @@
+@keyframes fzLoaderSpin {
+  from { transform: rotateY(14deg) rotate(0deg); }
+  to { transform: rotateY(14deg) rotate(360deg); }
+}
+
+@keyframes fzBeamPulse {
+  0% { opacity: 0.6; transform: scaleX(0.95); }
+  100% { opacity: 1; transform: scaleX(1.06); }
+}
+
+@keyframes fzSkeleton {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+.fz-skeleton {
+  background: linear-gradient(
+    110deg,
+    var(--fz-surface-alt) 25%,
+    var(--fz-surface) 42%,
+    var(--fz-purple-soft) 52%,
+    var(--fz-surface-alt) 72%
+  );
+  background-size: 240% 100%;
+  animation: fzSkeleton 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-radius: 12px;
+}
+
+.fz-loader-projector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 14px;
+  transform: rotateX(8deg);
+  transform-style: preserve-3d;
+}
+
+.fz-loader-projector.is-compact {
+  transform: rotateX(8deg) scale(0.72);
+  margin: 0 auto;
+}
+
+.fz-loader-reel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--fz-reel-a) 0deg 60deg,
+    var(--fz-reel-b) 60deg 120deg,
+    var(--fz-reel-a) 120deg 180deg,
+    var(--fz-reel-b) 180deg 240deg,
+    var(--fz-reel-a) 240deg 300deg,
+    var(--fz-reel-b) 300deg 360deg
+  );
+  border: 4px solid var(--fz-purple);
+  box-shadow:
+    0 12px 26px rgba(var(--fz-purple-rgb), 0.28),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  animation: fzLoaderSpin 2.2s linear infinite;
+}
+
+.fz-loader-reel.is-sm {
+  width: 54px;
+  height: 54px;
+  border-width: 3px;
+}
+
+.fz-loader-reel.is-xs {
+  width: 34px;
+  height: 34px;
+  border-width: 2.5px;
+  flex-shrink: 0;
+}
+
+.fz-loader-reel-hub {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fz-yellow) 0%, var(--fz-yellow-deep) 100%);
+  border: 2.5px solid var(--bs-white);
+  box-shadow: 0 0 14px rgba(var(--fz-yellow-rgb), 0.6);
+}
+
+.fz-loader-beam {
+  width: 64px;
+  height: 38px;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--fz-purple-rgb), 0.42) 0%,
+    rgba(var(--fz-pink-rgb), 0.16) 60%,
+    transparent 100%
+  );
+  clip-path: polygon(0 32%, 100% 0%, 100% 100%, 0 68%);
+  border-radius: 4px;
+  animation: fzBeamPulse 1.8s ease-in-out infinite alternate;
+}
+
+.fz-skel-card {
+  background: var(--fz-surface);
+  border: 1px solid var(--fz-purple-border);
+  border-radius: var(--fz-radius-card);
+  box-shadow: 0 8px 24px rgba(var(--fz-purple-rgb), 0.06);
+  overflow: hidden;
+}
+
+.fz-skel-poster {
+  display: grid;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-skeleton,
+  .fz-loader-reel,
+  .fz-loader-beam {
+    animation: none !important;
+  }
+}

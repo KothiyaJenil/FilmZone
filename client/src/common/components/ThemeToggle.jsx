@@ -14,7 +14,7 @@ export default function ThemeToggle({ className = "", showLabel = false }) {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className={`btn btn-sm d-inline-flex align-items-center justify-content-center gap-2 fz-theme-toggle ${className}`}
+      className={`btn btn-sm d-inline-flex align-items-center justify-content-center gap-2  ${className}`}
       style={{
         minWidth: showLabel ? undefined : "40px",
         minHeight: "40px",

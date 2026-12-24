@@ -1,0 +1,68 @@
+/* ==========================================================================
+   FILMZONE — Moviegoer Footer Styles
+   Uses ONLY --fz-* palette variables (supports light & dark themes)
+   ========================================================================== */
+
+.fz-footer {
+  background-color: var(--fz-surface);
+  border-top: 1px solid var(--fz-border);
+  padding: 3rem 0 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.fz-footer-brand {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--fz-text);
+}
+
+.fz-footer-accent {
+  color: var(--fz-purple);
+}
+
+.fz-footer-heading {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fz-text);
+}
+
+.fz-footer-link {
+  font-size: 0.85rem;
+  color: var(--fz-text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.fz-footer-link:hover,
+.fz-footer-link:focus-visible {
+  color: var(--fz-purple);
+}
+
+.fz-footer-link.is-partner {
+  color: var(--fz-purple);
+}
+
+.fz-footer-link.is-partner:hover {
+  color: var(--fz-purple-hover);
+}
+
+.fz-footer-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--fz-radius-btn);
+  border: 1px solid var(--fz-border);
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.fz-footer-social-btn:hover,
+.fz-footer-social-btn:focus-visible {
+  border-color: var(--fz-purple-border);
+  background-color: var(--fz-purple-soft);
+  color: var(--fz-purple);
+}

@@ -32,8 +32,6 @@ const stateSchema = new mongoose.Schema(
   }
 );
 
-stateSchema.index({ name: 1 }, { unique: true });
-
 const State = mongoose.model("State", stateSchema);
 
 export default State;

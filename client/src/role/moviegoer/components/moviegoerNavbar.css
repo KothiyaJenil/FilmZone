@@ -1,0 +1,243 @@
+/* ==========================================================================
+   FILMZONE — Moviegoer Navbar Styles
+   Uses ONLY --fz-* palette variables (supports light & dark themes)
+   ========================================================================== */
+
+.fz-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  border-bottom: 1px solid var(--fz-border);
+  box-shadow: var(--fz-shadow-xs);
+}
+
+.fz-header-inner {
+  min-height: 68px;
+}
+
+.fz-logo {
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+  color: var(--fz-text);
+}
+
+.fz-logo-text {
+  color: var(--fz-text);
+}
+
+.fz-logo-accent {
+  color: var(--fz-purple);
+}
+
+.fz-logo-mark {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--fz-purple);
+  color: var(--bs-white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fz-logo-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--fz-yellow);
+  border: 2px solid var(--fz-surface);
+}
+
+.fz-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--fz-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fz-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fz-nav-link:hover {
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+.fz-nav-link.is-active {
+  background-color: var(--fz-purple-soft);
+  color: var(--fz-purple);
+}
+
+.fz-search-bar {
+  position: relative;
+  max-width: 300px;
+  min-width: 180px;
+}
+
+.fz-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fz-text-secondary);
+  pointer-events: none;
+}
+
+.fz-search-input {
+  padding-left: 34px;
+  min-height: 40px;
+  background-color: var(--fz-bg);
+}
+
+.fz-city-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border-radius: var(--fz-radius-sm);
+  background-color: var(--fz-bg);
+  border: 1px solid var(--fz-border);
+  color: var(--fz-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fz-city-btn:hover {
+  border-color: var(--fz-purple-border);
+}
+
+.fz-city-pin {
+  color: var(--fz-purple);
+}
+
+.fz-nav-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--fz-radius-btn);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--fz-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.fz-nav-icon-btn:hover {
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+.fz-notif-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--fz-pink);
+  border: 2px solid var(--fz-surface);
+}
+
+.fz-user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 0.65rem;
+  border-radius: var(--fz-radius-btn);
+  background-color: var(--fz-surface-alt);
+  border: 1px solid var(--fz-border);
+  color: var(--fz-text);
+  transition: border-color 0.15s ease;
+}
+
+.fz-user-btn:hover {
+  border-color: var(--fz-purple-border);
+}
+
+.fz-user-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--fz-purple-soft);
+  color: var(--fz-purple);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fz-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 210px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1050;
+  background-color: var(--fz-surface);
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--fz-radius-card);
+  animation: fzSlideUp 0.16s ease both;
+}
+
+.fz-nav-dropdown.is-end {
+  left: auto;
+  right: 0;
+}
+
+.fz-nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--fz-text);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fz-nav-dropdown-item:hover {
+  background-color: var(--fz-surface-alt);
+}
+
+.fz-nav-dropdown-item.is-active {
+  background-color: var(--fz-purple-soft);
+  color: var(--fz-purple);
+  font-weight: 600;
+}
+
+.fz-nav-dropdown-item.is-danger {
+  color: var(--fz-error);
+}
+
+.fz-mobile-menu {
+  background-color: var(--fz-surface);
+  border-color: var(--fz-border);
+}
+
+.fz-mobile-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: var(--fz-pink-soft);
+  color: var(--fz-pink);
+}
