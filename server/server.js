@@ -25,12 +25,16 @@ const PORT = process.env.PORT || 3000;
 app.disable("x-powered-by");
 app.use(helmet());
 
+const allowedOrigins = [
+    process.env.CLIENT_URI,
+    process.env.HOST_CLIENT_URI,
+];
+
 app.use(cors({
-    origin: process.env.CLIENT_URI,
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
-
 }));
 
 if (process.env.NODE_ENV === "development")
