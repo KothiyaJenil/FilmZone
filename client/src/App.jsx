@@ -10,6 +10,7 @@ export default function App() {
 
   const checkAuth = useAuthStore((state) => state.checkAuth);
   const initTheme = useThemeStore((state) => state.initTheme);
+  const theme = useThemeStore((state) => state.theme);
 
   useEffect(() => {
     checkAuth();
@@ -30,6 +31,7 @@ export default function App() {
         draggable
         pauseOnHover
         limit={ 3 }
+        theme={ theme === "dark" ? "dark" : "light" }
       />
 
     </>

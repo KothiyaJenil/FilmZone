@@ -20,6 +20,7 @@ for (const key of ["MONGO_URI", "JWT_SECRET", "GOOGLE_CLIENT_ID", "CLIENT_URI"])
 }
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 
 app.disable("x-powered-by");
