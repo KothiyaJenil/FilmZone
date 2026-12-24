@@ -2,19 +2,19 @@ import State from "../models/city.model.js";
 import { ApiError, ApiResponse } from "../utils/ApiResponse.js";
 import AsyncHandler from "../utils/AsyncHandler.js";
 
-export const getCity = (req, res) => {
-  try {
+export const getCity = AsyncHandler(async (req, res) => {
+  const cities = await State.find()
+    .select("_id name cities._id cities.name")
+    .sort({ name: 1 })
+    .lean()
 
-    res.status(200).json({ data: "cities data" })
+  return res.status(200).json(new ApiResponse(200, "Cities fetched successfully", cities))
+})
 
-  } catch (error) {
-    console.log(error);
 
-  }
-}
 
 export const addCity = AsyncHandler(async (req, res) => {
-  const { state, city, isActive } = req.body;
+  const { state, city } = req.body;
 
   if (!state?.trim()) {
     throw new ApiError(400, "State name is required");
@@ -38,7 +38,6 @@ export const addCity = AsyncHandler(async (req, res) => {
 
     formattedCities.set(cityName.toLowerCase(), {
       name: cityName,
-      isActive: item.isActive ?? true,
     });
   }
 
@@ -58,28 +57,32 @@ export const addCity = AsyncHandler(async (req, res) => {
       )
     );
 
-    // Check if any requested city already exists
-    const availableCity = cities.find((item) =>
+
+    const alreadyAvailableCities = cities.filter((item) =>
       existingCityNames.has(item.name.toLowerCase())
     );
 
-    if (availableCity) {
-      throw new ApiError(
-        409,
-        `you entered cities is already available in ${ existingState.name }`
-      );
+    const newCities = cities.filter(
+      (item) => !existingCityNames.has(item.name.toLowerCase())
+    );
+
+
+    if (newCities.length > 0) {
+      existingState.cities.push(...newCities);
+      await existingState.save();
     }
-
-    // Add cities if none already exist
-    existingState.cities.push(...cities);
-
-    await existingState.save();
 
     return res.status(200).json(
       new ApiResponse(
         200,
-        existingState,
-        "Cities added successfully"
+        newCities.length > 0
+          ? "Cities added successfully"
+          : "All entered cities are already available",
+        {
+          state: existingState,
+          addedCities: newCities,
+          alreadyAvailableCities,
+        },
       )
     );
   }
@@ -87,10 +90,88 @@ export const addCity = AsyncHandler(async (req, res) => {
   const newState = await State.create({
     name: state.trim(),
     cities,
-    isActive: isActive ?? true,
   });
 
   return res.status(201).json(
     new ApiResponse(201, newState, "State created and cities added successfully")
   );
 })
+
+
+export const updateCity = AsyncHandler(async (req, res) => {
+  const { stateId, cityId } = req.params;
+  const { state: newStateName, city: newCityName } = req.body;
+
+  if (!stateId || !cityId) {
+    throw new ApiError(400, "State ID and City ID are required");
+  }
+
+  if (
+    typeof newStateName !== "string" ||
+    !newStateName.trim() ||
+    typeof newCityName !== "string" ||
+    !newCityName.trim()
+  ) {
+    throw new ApiError(400, "State name and city name are required");
+  }
+
+  const stateName = newStateName.trim();
+  const cityName = newCityName.trim();
+
+  const existingState = await State.findById(stateId);
+
+  if (!existingState) {
+    throw new ApiError(404, "State not found");
+  }
+
+  const existingCity = existingState.cities.id(cityId);
+
+  if (!existingCity) {
+    throw new ApiError(404, "City not found");
+  }
+
+  const duplicateState = await State.findOne({
+    _id: { $ne: stateId },
+    name: {
+      $regex: `^${ stateName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") }$`,
+      $options: "i",
+    },
+  });
+
+  if (duplicateState) {
+    throw new ApiError(409, `${ stateName } state is already available`);
+  }
+
+  const duplicateCity = existingState.cities.find(
+    (item) =>
+      item._id.toString() !== cityId &&
+      item.name.toLowerCase() === cityName.toLowerCase()
+  );
+
+  if (duplicateCity) {
+    throw new ApiError(
+      409,
+      `${ cityName } city is already available in ${ stateName }`
+    );
+  }
+
+  existingState.name = stateName;
+  existingCity.name = cityName;
+
+  await existingState.save();
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      {
+        _id: existingState._id,
+        name: existingState.name,
+        city: {
+          _id: existingCity._id,
+          name: existingCity.name,
+        },
+      },
+      "State and city updated successfully"
+    )
+  );
+});

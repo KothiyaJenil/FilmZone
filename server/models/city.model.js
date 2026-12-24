@@ -6,12 +6,7 @@ const citySchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-    },
-
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
+    }
   },
   {
     timestamps: true,
@@ -30,12 +25,7 @@ const stateSchema = new mongoose.Schema(
     cities: {
       type: [citySchema],
       default: [],
-    },
-
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
+    }
   },
   {
     timestamps: true,

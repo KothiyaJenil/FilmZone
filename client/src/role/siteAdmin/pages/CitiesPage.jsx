@@ -1,41 +1,48 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowUpDown,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  Pencil,
-  PlusCircle,
-  Search,
-  Trash2,
-} from "lucide-react";
+import { MapPin, Pencil, PlusCircle, Search } from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "react-toastify";
 import {
-  createCity,
-  deleteCity,
+  addCities,
   getCities,
-  toggleCityStatus,
   updateCity,
 } from "../../../service/cityService";
 import CityFormModal from "../components/CityFormModal";
 
-const PAGE_SIZE = 6;
+function flattenCities(stateList) {
+  if (!Array.isArray(stateList)) return [];
+  const rows = [];
 
-function getCityId(city) {
-  return city?._id ?? city?.id;
+  stateList.forEach((stateDoc) => {
+    const stateId = stateDoc?._id ?? "";
+    const stateName = String(stateDoc?.name ?? "").trim();
+    const list = Array.isArray(stateDoc?.cities) ? stateDoc.cities : [];
+
+    list.forEach((cityDoc) => {
+      const cityId = cityDoc?._id ?? `${ stateId }-${ cityDoc?.name ?? "" }`;
+      const cityName = String(cityDoc?.name ?? "").trim();
+      if (!cityName) return;
+
+      rows.push({
+        id: cityId,
+        name: cityName,
+        stateId,
+        stateName,
+      });
+    });
+  });
+
+  return rows;
 }
 
 export default function CitiesPage() {
-  const [cities, setCities] = useState([]);
+  const [stateGroups, setStateGroups] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [sortBy, setSortBy] = useState("name");
-  const [sortOrder, setSortOrder] = useState("asc");
-  const [page, setPage] = useState(1);
+  const [selectedState, setSelectedState] = useState("all");
+  const [sortMode, setSortMode] = useState("city"); // "state" | "city"
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCity, setEditingCity] = useState(null);
@@ -46,12 +53,12 @@ export default function CitiesPage() {
     setError("");
     try {
       const data = await getCities();
-      setCities(Array.isArray(data) ? data : []);
+      setStateGroups(Array.isArray(data) ? data : []);
     } catch (err) {
       setError(
         err?.response?.data?.message ||
         err?.message ||
-        "Failed to load cities from server."
+        "Failed to load cities."
       );
     } finally {
       setLoading(false);
@@ -62,14 +69,14 @@ export default function CitiesPage() {
     let active = true;
     getCities()
       .then((data) => {
-        if (active) setCities(Array.isArray(data) ? data : []);
+        if (active) setStateGroups(Array.isArray(data) ? data : []);
       })
       .catch((err) => {
         if (active) {
           setError(
             err?.response?.data?.message ||
             err?.message ||
-            "Failed to load cities from server."
+            "Failed to load cities."
           );
         }
       })
@@ -82,51 +89,41 @@ export default function CitiesPage() {
     };
   }, []);
 
+  const allCities = useMemo(() => flattenCities(stateGroups), [stateGroups]);
+
   const availableStates = useMemo(() => {
-    const map = new Map();
-    cities.forEach((item) => {
-      const st = String(item?.state || "").trim();
-      if (st && !map.has(st.toLowerCase())) {
-        map.set(st.toLowerCase(), st);
-      }
-    });
-    return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
-  }, [cities]);
+    return stateGroups
+      .map((s) => String(s?.name ?? "").trim())
+      .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b));
+  }, [stateGroups]);
 
-  const filteredAndSorted = useMemo(() => {
+  const filteredCities = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const filtered = cities.filter((item) => {
-      const matchesStatus = statusFilter === "all" || item.status === statusFilter;
-      const matchesQuery =
-        !q ||
-        String(item.name || "").toLowerCase().includes(q) ||
-        String(item.state || "").toLowerCase().includes(q);
-      return matchesStatus && matchesQuery;
-    });
 
-    return [...filtered].sort((a, b) => {
-      const av = String(a[sortBy] || "").toLowerCase();
-      const bv = String(b[sortBy] || "").toLowerCase();
-      const cmp = av.localeCompare(bv);
-      return sortOrder === "asc" ? cmp : -cmp;
-    });
-  }, [cities, search, statusFilter, sortBy, sortOrder]);
+    return allCities
+      .filter((item) => {
+        const matchesSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.stateName.toLowerCase().includes(q);
 
-  const totalPages = Math.max(1, Math.ceil(filteredAndSorted.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageRows = filteredAndSorted.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
-  );
+        const matchesState =
+          selectedState === "all" ||
+          item.stateName.toLowerCase() === selectedState.toLowerCase();
 
-  const handleSort = (column) => {
-    if (sortBy === column) {
-      setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
-    } else {
-      setSortBy(column);
-      setSortOrder("asc");
-    }
-  };
+        return matchesSearch && matchesState;
+      })
+      .sort((a, b) => {
+        const cityCmp = a.name.localeCompare(b.name);
+        const stateCmp = a.stateName.localeCompare(b.stateName);
+
+        if (sortMode === "state") {
+          return stateCmp !== 0 ? stateCmp : cityCmp;
+        }
+        return cityCmp !== 0 ? cityCmp : stateCmp;
+      });
+  }, [allCities, search, selectedState, sortMode]);
 
   const openAddModal = () => {
     setEditingCity(null);
@@ -141,34 +138,21 @@ export default function CitiesPage() {
   const handleSave = async (payload) => {
     setSubmitting(true);
     try {
-      if (payload.mode === "edit" && payload.id) {
-        await updateCity(payload.id, {
-          name: payload.name,
+      if (payload.mode === "edit") {
+        await updateCity(payload.stateId, payload.cityId, {
           state: payload.state,
-          status: payload.status,
+          city: payload.city,
         });
-        toast.success(`${ payload.name } updated successfully.`);
+        toast.success("State and city updated successfully.");
       } else {
-        const results = await Promise.allSettled(
-          payload.cities.map((cityName) =>
-            createCity({
-              name: cityName,
-              state: payload.state,
-              status: payload.status,
-            })
-          )
+        await addCities({
+          state: payload.state,
+          city: payload.city,
+        });
+        const count = payload.city.length;
+        toast.success(
+          `Added ${ count } ${ count === 1 ? "city" : "cities" } to ${ payload.state }.`
         );
-        const succeeded = results.filter((r) => r.status === "fulfilled").length;
-        const failed = results.length - succeeded;
-
-        if (succeeded > 0) {
-          toast.success(
-            `Added ${ succeeded } ${ succeeded === 1 ? "city" : "cities" } to ${ payload.state }.`
-          );
-        }
-        if (failed > 0) {
-          toast.error(`${ failed } ${ failed === 1 ? "city" : "cities" } failed to save.`);
-        }
       }
 
       setModalOpen(false);
@@ -183,45 +167,18 @@ export default function CitiesPage() {
     }
   };
 
-  const handleToggleStatus = async (city) => {
-    const id = getCityId(city);
-    const nextStatus = city.status === "active" ? "inactive" : "active";
-    try {
-      await toggleCityStatus(id, nextStatus);
-      await loadCities();
-      toast.success(
-        `${ city.name } marked as ${ nextStatus === "active" ? "Active" : "Inactive" }.`
-      );
-    } catch (err) {
-      toast.error(
-        err?.response?.data?.message ||
-        err?.message ||
-        "Could not update city status."
-      );
-    }
+  const handleResetFilters = () => {
+    setSearch("");
+    setSelectedState("all");
+    setSortMode("city");
   };
 
-  const handleDelete = async (city) => {
-    const id = getCityId(city);
-    const confirmed = window.confirm(
-      `Delete "${ city.name }" (${ city.state }) from the platform?`
-    );
-    if (!confirmed) return;
-
-    try {
-      await deleteCity(id);
-      await loadCities();
-      toast.success(`${ city.name } deleted.`);
-    } catch (err) {
-      toast.error(
-        err?.response?.data?.message || err?.message || "Could not delete city."
-      );
-    }
-  };
+  const hasActiveFilters =
+    search.trim() !== "" || selectedState !== "all" || sortMode !== "city";
 
   return (
     <div className="fz-page-enter">
-      {/* Page Header */ }
+      {/* Header */ }
       <div className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
         <div className="min-w-0">
           <nav aria-label="breadcrumb" className="mb-1">
@@ -233,15 +190,17 @@ export default function CitiesPage() {
               </li>
               <li className="breadcrumb-item fz-meta">Master Data</li>
               <li className="breadcrumb-item active" aria-current="page">
-                City Management
+                Cities
               </li>
             </ol>
           </nav>
-          <h1 className="fz-h2">City Management</h1>
-          <p className="fz-meta mb-0 mt-1">
-            Select an existing state or add a new one, then add multiple cities
-            under it for theatre onboarding and moviegoer discovery.
-          </p>
+          <div className="d-flex align-items-baseline gap-2 flex-wrap">
+            <p className="fz-h2 mb-0">Cities</p>
+            <span className="fz-xs tabular-nums">
+              ({ filteredCities.length }{ " " }
+              { filteredCities.length === 1 ? "city" : "cities" })
+            </span>
+          </div>
         </div>
 
         <button
@@ -254,18 +213,11 @@ export default function CitiesPage() {
         </button>
       </div>
 
-      {/* Card */ }
-      <div className="fz-surface overflow-hidden">
-        {/* Toolbar */ }
-        <div
-          className="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 border-bottom"
-          style={ { borderColor: "var(--fz-border)" } }
-        >
-          <div className="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
-            <div
-              className="position-relative flex-grow-1"
-              style={ { maxWidth: "280px", minWidth: "180px" } }
-            >
+      {/* Filters Card */ }
+      <div className="fz-surface p-3 mb-4">
+        <div className="row g-2 align-items-center">
+          <div className="col-12 col-md-5">
+            <div className="position-relative">
               <Search
                 size={ 15 }
                 className="position-absolute top-50 translate-middle-y fz-meta"
@@ -275,75 +227,97 @@ export default function CitiesPage() {
               <input
                 type="search"
                 className="form-control form-control-sm"
-                style={ { paddingLeft: "34px", minHeight: "38px" } }
+                style={ { paddingLeft: "34px", minHeight: "40px" } }
                 placeholder="Search city or state..."
                 value={ search }
-                onChange={ (e) => {
-                  setSearch(e.target.value);
-                  setPage(1);
-                } }
-                aria-label="Search cities by name or state"
+                onChange={ (e) => setSearch(e.target.value) }
+                aria-label="Search city or state"
               />
             </div>
+          </div>
 
+          <div className="col-12 col-sm-6 col-md-3">
             <select
-              className="form-select form-select-sm"
-              style={ { width: "auto", minHeight: "38px" } }
-              value={ statusFilter }
-              onChange={ (e) => {
-                setStatusFilter(e.target.value);
-                setPage(1);
-              } }
-              aria-label="Filter by status"
+              className="form-select form-select-sm text-capitalize"
+              style={ { minHeight: "40px" } }
+              value={ selectedState }
+              onChange={ (e) => setSelectedState(e.target.value) }
+              aria-label="Filter by state"
             >
-              <option value="all">All Statuses</option>
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
+              <option value="all">All States</option>
+              { availableStates.map((st) => (
+                <option key={ st } value={ st } className="text-capitalize">
+                  { st }
+                </option>
+              )) }
             </select>
           </div>
 
-          <span className="fz-xs tabular-nums">
-            { filteredAndSorted.length }{ " " }
-            { filteredAndSorted.length === 1 ? "city" : "cities" }
-          </span>
-        </div>
-
-        {/* Content States */ }
-        { loading ? (
-          <div className="p-4">
-            <div className="fz-skeleton mb-2" style={ { height: "42px" } } />
-            <div className="fz-skeleton mb-2" style={ { height: "42px" } } />
-            <div className="fz-skeleton" style={ { height: "42px" } } />
+          <div className="col-12 col-sm-6 col-md-4">
+            <select
+              className="form-select form-select-sm"
+              style={ { minHeight: "40px" } }
+              value={ sortMode }
+              onChange={ (e) => setSortMode(e.target.value) }
+              aria-label="Sort cities alphabetically"
+            >
+              <option value="state">Alphabets by State</option>
+              <option value="city">Alphabets by Cities</option>
+            </select>
           </div>
-        ) : error ? (
-          <div className="p-5 text-center">
-            <p className="fz-alert-error-text fw-semibold mb-2">{ error }</p>
+        </div>
+      </div>
+
+      {/* Loading / Error / Empty / Card Grid */ }
+      {/* Loading / Error / Empty / Card Grid */ }
+      { loading ? (
+        <div className="row g-2">
+          { [1, 2, 3, 4, 5, 6].map((n) => (
+            <div key={ n } className="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+              <div className="fz-skeleton" style={ { height: "64px" } } />
+            </div>
+          )) }
+        </div>
+      ) : error ? (
+        <div className="fz-surface p-5 text-center">
+          <p className="fz-alert-error-text fw-semibold mb-2">{ error }</p>
+          <button
+            type="button"
+            className="fz-btn-outline-purple fz-btn-sm"
+            onClick={ loadCities }
+          >
+            Retry
+          </button>
+        </div>
+      ) : filteredCities.length === 0 ? (
+        <div className="fz-surface p-5 text-center">
+          <div
+            className="d-inline-flex align-items-center justify-content-center mb-3"
+            style={ {
+              width: "48px",
+              height: "48px",
+              borderRadius: "50%",
+              backgroundColor: "var(--fz-purple-soft)",
+              color: "var(--fz-purple)",
+            } }
+          >
+            <MapPin size={ 22 } aria-hidden="true" />
+          </div>
+          <p className="h6 fw-semibold mb-1">No Cities Found</p>
+          <p className="fz-meta mb-3">
+            { hasActiveFilters
+              ? "Try another state or search term."
+              : "Click Add City to add your first state and cities." }
+          </p>
+          { hasActiveFilters ? (
             <button
               type="button"
               className="fz-btn-outline-purple fz-btn-sm"
-              onClick={ loadCities }
+              onClick={ handleResetFilters }
             >
-              Retry
+              Clear Filters
             </button>
-          </div>
-        ) : pageRows.length === 0 ? (
-          <div className="p-5 text-center">
-            <div
-              className="d-inline-flex align-items-center justify-content-center mb-3"
-              style={ {
-                width: "48px",
-                height: "48px",
-                borderRadius: "50%",
-                backgroundColor: "var(--fz-purple-soft)",
-                color: "var(--fz-purple)",
-              } }
-            >
-              <MapPin size={ 22 } aria-hidden="true" />
-            </div>
-            <h2 className="h6 fw-semibold mb-1">No Cities Added Yet</h2>
-            <p className="fz-meta mb-3">
-              Add a state and its cities or clear active filters.
-            </p>
+          ) : (
             <button
               type="button"
               className="fz-btn-primary fz-btn-sm"
@@ -352,141 +326,62 @@ export default function CitiesPage() {
               <PlusCircle size={ 16 } aria-hidden="true" />
               <span>Add City</span>
             </button>
-          </div>
-        ) : (
-          <div className="fz-scroll-box">
-            <table className="table table-hover align-middle mb-0">
-              <thead>
-                <tr className="small fz-meta text-uppercase">
-                  { [
-                    { key: "name", label: "City Name" },
-                    { key: "state", label: "State Name" },
-                    { key: "status", label: "Status" },
-                  ].map((col) => (
-                    <th key={ col.key } className="px-3 py-3 text-nowrap">
-                      <button
-                        type="button"
-                        className="btn btn-link p-0 text-decoration-none text-reset d-inline-flex align-items-center gap-1 fw-semibold small text-uppercase"
-                        onClick={ () => handleSort(col.key) }
-                      >
-                        <span>{ col.label }</span>
-                        <ArrowUpDown size={ 13 } aria-hidden="true" />
-                      </button>
-                    </th>
-                  )) }
-                  <th className="px-3 py-3 text-end text-nowrap fw-semibold small text-uppercase">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                { pageRows.map((city) => {
-                  const rowId = getCityId(city);
-                  const isActive = city.status === "active";
-                  return (
-                    <tr key={ rowId }>
-                      <td className="px-3 py-3 fw-semibold text-nowrap">
-                        { city.name }
-                      </td>
-                      <td className="px-3 py-3 text-nowrap fz-meta">
-                        { city.state }
-                      </td>
-                      <td className="px-3 py-3 text-nowrap">
-                        <span
-                          className="badge rounded-pill fw-semibold px-2 py-1"
-                          style={ {
-                            backgroundColor: isActive
-                              ? "var(--fz-success-soft)"
-                              : "var(--fz-surface-alt)",
-                            color: isActive
-                              ? "var(--fz-success)"
-                              : "var(--fz-text-secondary)",
-                            border: `1px solid ${ isActive
-                                ? "var(--fz-success-soft)"
-                                : "var(--fz-border)"
-                              }`,
-                          } }
-                        >
-                          { isActive ? "Active" : "Inactive" }
-                        </span>
-                      </td>
-                      <td className="px-3 py-3 text-end text-nowrap">
-                        <div className="d-inline-flex align-items-center gap-1">
-                          <button
-                            type="button"
-                            className="fz-btn-secondary fz-btn-sm px-2"
-                            onClick={ () => openEditModal(city) }
-                            title="Edit city"
-                            aria-label={ `Edit ${ city.name }` }
-                          >
-                            <Pencil size={ 14 } aria-hidden="true" />
-                          </button>
+          ) }
+        </div>
+      ) : (
+        <div className="row g-2">
+          { filteredCities.map((city) => (
+            <div
+              key={ city.id }
+              className="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2"
+            >
+              <div className="fz-surface fz-surface-hover h-100 px-3 py-2 d-flex align-items-center justify-content-between gap-2">
+                <div className="min-w-0">
+                  <h1
+                    className="mb-0 fw-bold text-truncate text-capitalize"
+                    style={ {
+                      fontSize: "0.95rem",
+                      lineHeight: 1.25,
+                      color: "var(--fz-text)",
+                    } }
+                  >
+                    { city.name }
+                  </h1>
+                  <h3
+                    className="mb-0 fw-medium text-truncate text-capitalize"
+                    style={ {
+                      fontSize: "0.75rem",
+                      lineHeight: 1.3,
+                      color: "var(--fz-text-secondary)",
+                    } }
+                  >
+                    { city.stateName }
+                  </h3>
+                </div>
 
-                          <button
-                            type="button"
-                            className="fz-btn-outline-purple fz-btn-sm"
-                            onClick={ () => handleToggleStatus(city) }
-                          >
-                            { isActive ? "Deactivate" : "Activate" }
-                          </button>
-
-                          <button
-                            type="button"
-                            className="fz-btn-ghost fz-btn-sm px-2"
-                            style={ { color: "var(--fz-error)" } }
-                            onClick={ () => handleDelete(city) }
-                            title="Delete city"
-                            aria-label={ `Delete ${ city.name }` }
-                          >
-                            <Trash2 size={ 14 } aria-hidden="true" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                }) }
-              </tbody>
-            </table>
-          </div>
-        ) }
-
-        {/* Pagination */ }
-        { !loading && !error && filteredAndSorted.length > 0 && (
-          <div
-            className="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2 border-top"
-            style={ { borderColor: "var(--fz-border)" } }
-          >
-            <span className="fz-xs tabular-nums">
-              Page { currentPage } of { totalPages }
-            </span>
-
-            <div className="d-inline-flex align-items-center gap-1">
-              <button
-                type="button"
-                className="fz-btn-secondary fz-btn-sm px-2"
-                disabled={ currentPage <= 1 }
-                onClick={ () => setPage((p) => Math.max(1, p - 1)) }
-                aria-label="Previous page"
-              >
-                <ChevronLeft size={ 16 } aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="fz-btn-secondary fz-btn-sm px-2"
-                disabled={ currentPage >= totalPages }
-                onClick={ () => setPage((p) => Math.min(totalPages, p + 1)) }
-                aria-label="Next page"
-              >
-                <ChevronRight size={ 16 } aria-hidden="true" />
-              </button>
+                <button
+                  type="button"
+                  className="fz-btn-ghost fz-btn-sm p-1 flex-shrink-0"
+                  onClick={ () => openEditModal(city) }
+                  title={ `Edit ${ city.name }` }
+                  aria-label={ `Edit ${ city.name }` }
+                  style={ {
+                    minWidth: "32px",
+                    minHeight: "32px",
+                    color: "var(--fz-purple)",
+                  } }
+                >
+                  <Pencil size={ 14 } aria-hidden="true" />
+                </button>
+              </div>
             </div>
-          </div>
-        ) }
-      </div>
+          )) }
+        </div>
+      ) }
 
-      {/* Add / Edit City Modal */ }
+      {/* Add / Edit Modal */ }
       <CityFormModal
-        key={ getCityId(editingCity) || (modalOpen ? "add-open" : "closed") }
+        key={ editingCity?.id || (modalOpen ? "add-open" : "closed") }
         open={ modalOpen }
         existing={ editingCity }
         availableStates={ availableStates }

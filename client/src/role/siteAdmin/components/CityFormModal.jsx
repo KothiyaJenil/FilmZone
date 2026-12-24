@@ -4,28 +4,20 @@ import { MapPin, Plus, X } from "lucide-react";
 const NEW_STATE_VALUE = "__new__";
 
 function buildInitialState(existing, availableStates) {
-  const existingState = existing?.state ?? "";
-
-  if (availableStates.length === 0) {
+  if (existing) {
     return {
-      selectedState: NEW_STATE_VALUE,
-      newStateName: existingState,
-      cityInput: existing?.name ?? "",
+      selectedState: existing.stateName ?? "",
+      newStateName: existing.stateName ?? "",
+      cityInput: existing.name ?? "",
       cities: [],
-      status: existing?.status === "inactive" ? "inactive" : "active",
     };
   }
 
-  const matched = availableStates.find(
-    (s) => s.toLowerCase() === existingState.toLowerCase()
-  );
-
   return {
-    selectedState: existingState ? matched || NEW_STATE_VALUE : "",
-    newStateName: existingState && !matched ? existingState : "",
-    cityInput: existing?.name ?? "",
+    selectedState: availableStates.length === 0 ? NEW_STATE_VALUE : "",
+    newStateName: "",
+    cityInput: "",
     cities: [],
-    status: existing?.status === "inactive" ? "inactive" : "active",
   };
 }
 
@@ -54,7 +46,7 @@ export default function CityFormModal({
 
   if (!open) return null;
 
-  const isAddingNewState = form.selectedState === NEW_STATE_VALUE;
+  const isAddingNewState = isEdit || form.selectedState === NEW_STATE_VALUE;
   const resolvedStateName = isAddingNewState
     ? form.newStateName.trim()
     : form.selectedState.trim();
@@ -109,7 +101,7 @@ export default function CityFormModal({
   };
 
   const handleCityKeyDown = (e) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !isEdit) {
       e.preventDefault();
       handleAddCityChip();
     }
@@ -121,7 +113,7 @@ export default function CityFormModal({
 
     if (!resolvedStateName) {
       nextErrors.stateName = isAddingNewState
-        ? "Enter the new state name."
+        ? "State name is required."
         : 'Select a state or choose "+ Add New State".';
     }
 
@@ -130,6 +122,7 @@ export default function CityFormModal({
       if (!cityTrimmed) {
         nextErrors.cities = "City name is required.";
       }
+
       if (Object.keys(nextErrors).length > 0) {
         setErrors(nextErrors);
         return;
@@ -137,10 +130,10 @@ export default function CityFormModal({
 
       onSubmit?.({
         mode: "edit",
-        id: existing?._id ?? existing?.id ?? null,
-        name: cityTrimmed,
+        stateId: existing.stateId,
+        cityId: existing.id,
         state: resolvedStateName,
-        status: form.status,
+        city: cityTrimmed,
       });
       return;
     }
@@ -166,8 +159,7 @@ export default function CityFormModal({
     onSubmit?.({
       mode: "create",
       state: resolvedStateName,
-      cities: finalCities,
-      status: form.status,
+      city: finalCities.map((name) => ({ city: name })),
     });
   };
 
@@ -222,7 +214,7 @@ export default function CityFormModal({
               <MapPin size={18} aria-hidden="true" />
             </span>
             <h2 id="city-modal-title" className="h6 fw-bold mb-0">
-              {isEdit ? "Edit City" : "Add Cities by State"}
+              {isEdit ? "Edit State & City" : "Add State & Cities"}
             </h2>
           </div>
 
@@ -241,40 +233,44 @@ export default function CityFormModal({
         {/* Form */}
         <form onSubmit={handleSubmit} noValidate>
           <div className="p-4 row g-3">
-            {/* Step 1: Always-visible State dropdown + New State input */}
+            {/* State Field */}
             <div className="col-12">
               <label
-                htmlFor="city-state-select"
+                htmlFor={isEdit ? "city-state-edit" : "city-state-select"}
                 className="form-label small fw-semibold mb-1"
               >
                 State *
               </label>
 
-              <select
-                id="city-state-select"
-                className={`form-select ${
-                  !isAddingNewState && errors.stateName ? "is-invalid" : ""
-                }`}
-                value={form.selectedState}
-                onChange={handleStateSelectChange}
-                disabled={submitting}
-              >
-                <option value="">Select a state...</option>
-                {availableStates.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-                <option value={NEW_STATE_VALUE}>+ Add New State</option>
-              </select>
+              {!isEdit && (
+                <select
+                  id="city-state-select"
+                  className={`form-select text-capitalize ${
+                    !isAddingNewState && errors.stateName ? "is-invalid" : ""
+                  }`}
+                  value={form.selectedState}
+                  onChange={handleStateSelectChange}
+                  disabled={submitting}
+                >
+                  <option value="">Select a state...</option>
+                  {availableStates.map((st) => (
+                    <option key={st} value={st} className="text-capitalize">
+                      {st}
+                    </option>
+                  ))}
+                  <option value={NEW_STATE_VALUE}>+ Add New State</option>
+                </select>
+              )}
 
               {isAddingNewState && (
-                <div className="mt-2 fz-fade-in">
-                  <label htmlFor="city-state-new" className="visually-hidden">
-                    New State Name
-                  </label>
+                <div className={!isEdit ? "mt-2 fz-fade-in" : ""}>
+                  {!isEdit && (
+                    <label htmlFor="city-state-new" className="visually-hidden">
+                      New State Name
+                    </label>
+                  )}
                   <input
-                    id="city-state-new"
+                    id={isEdit ? "city-state-edit" : "city-state-new"}
                     type="text"
                     className={`form-control ${
                       errors.stateName ? "is-invalid" : ""
@@ -287,7 +283,9 @@ export default function CityFormModal({
                       }));
                       clearError("stateName");
                     }}
-                    placeholder="Enter new state name"
+                    placeholder={
+                      isEdit ? "Enter state name" : "Enter new state name"
+                    }
                     disabled={submitting}
                     autoFocus
                   />
@@ -299,9 +297,16 @@ export default function CityFormModal({
                   {errors.stateName}
                 </div>
               )}
+
+              {isEdit && (
+                <div className="fz-xs mt-1">
+                  Note: Changing the state name updates it for all cities in
+                  this state.
+                </div>
+              )}
             </div>
 
-            {/* Step 2: City Name(s) under that state */}
+            {/* City Field(s) */}
             <div className="col-12">
               <label
                 htmlFor="city-name"
@@ -314,7 +319,9 @@ export default function CityFormModal({
                 <input
                   id="city-name"
                   type="text"
-                  className={`form-control ${errors.cities ? "is-invalid" : ""}`}
+                  className={`form-control ${
+                    errors.cities ? "is-invalid" : ""
+                  }`}
                   value={form.cityInput}
                   onChange={(e) => {
                     setForm((prev) => ({ ...prev, cityInput: e.target.value }));
@@ -360,7 +367,7 @@ export default function CityFormModal({
                       {form.cities.map((cityName) => (
                         <span
                           key={cityName}
-                          className="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill small fw-medium fz-fade-in"
+                          className="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill small fw-medium text-capitalize fz-fade-in"
                           style={{
                             backgroundColor: "var(--fz-purple-soft)",
                             color: "var(--fz-purple)",
@@ -391,32 +398,10 @@ export default function CityFormModal({
               {!isEdit && (
                 <div className="fz-xs mt-1">
                   {availableStates.length === 0
-                    ? "No states yet — enter your first state, then add cities."
-                    : 'Select a state (or choose "+ Add New State"), then add cities.'}
+                    ? "No states yet — enter a new state and add cities."
+                    : 'Select an existing state or choose "+ Add New State", then add cities.'}
                 </div>
               )}
-            </div>
-
-            {/* Status */}
-            <div className="col-12">
-              <label
-                htmlFor="city-status"
-                className="form-label small fw-semibold mb-1"
-              >
-                Status
-              </label>
-              <select
-                id="city-status"
-                className="form-select"
-                value={form.status}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, status: e.target.value }))
-                }
-                disabled={submitting}
-              >
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
-              </select>
             </div>
           </div>
 
