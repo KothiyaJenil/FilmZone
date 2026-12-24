@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
-   server: {
+  server: {
     host: '0.0.0.0',
     allowedHosts: [
       'filmzone-c50i.onrender.com',

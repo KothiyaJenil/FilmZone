@@ -1,0 +1,379 @@
+/* ==========================================================================
+   FILMZONE — Site Admin Layout Shell
+   Uses ONLY --fz-* palette variables (supports light & dark themes automatically)
+   ========================================================================== */
+
+.fz-sa-shell {
+  min-height: 100vh;
+  background-color: var(--fz-bg);
+  color: var(--fz-text);
+}
+
+/* Sidebar */
+.fz-sa-sidebar {
+  width: var(--fz-sidebar-w);
+  flex-shrink: 0;
+  background-color: var(--fz-surface);
+  color: var(--fz-text);
+  border-right: 1px solid var(--fz-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1040;
+  transition: width 0.2s ease, transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.fz-sa-sidebar.is-collapsed {
+  width: var(--fz-sidebar-collapsed-w);
+}
+
+.fz-sa-sidebar.is-collapsed .fz-sa-hide-collapsed {
+  display: none !important;
+}
+
+.fz-sa-sidebar.is-collapsed .fz-sa-brand,
+.fz-sa-sidebar.is-collapsed .fz-sa-nav-link,
+.fz-sa-sidebar.is-collapsed .fz-sa-logout-btn {
+  justify-content: center;
+  padding-inline: 0.625rem;
+}
+
+.fz-sa-brand {
+  height: var(--fz-topbar-h);
+  border-bottom: 1px solid var(--fz-border);
+  flex-shrink: 0;
+}
+
+.fz-sa-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--fz-radius-btn);
+  background-color: var(--fz-purple);
+  color: var(--bs-white);
+  display: grid;
+  place-items: center;
+}
+
+.fz-sa-brand-title {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--fz-text);
+}
+
+.fz-sa-brand-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fz-text-secondary);
+}
+
+.fz-sa-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fz-text-secondary);
+  padding: 12px 10px 6px;
+}
+
+.fz-sa-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  margin-bottom: 3px;
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--fz-radius-sm);
+  background: transparent;
+  color: var(--fz-text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fz-sa-nav-link:hover {
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+.fz-sa-nav-link.is-active {
+  background-color: var(--fz-purple);
+  color: var(--bs-white);
+  font-weight: 600;
+}
+
+.fz-sa-nav-link.is-group-active:not(.is-active) {
+  background-color: var(--fz-purple-soft);
+  color: var(--fz-purple);
+}
+
+.fz-sa-nav-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: var(--fz-yellow-soft);
+  color: var(--fz-yellow-ink);
+  border: 1px solid var(--fz-yellow-border);
+}
+
+.fz-sa-nav-link.is-active .fz-sa-nav-badge {
+  background-color: color-mix(in srgb, var(--bs-white) 24%, transparent);
+  border-color: transparent;
+  color: var(--bs-white);
+}
+
+.fz-sa-caret {
+  transition: transform 0.18s ease;
+}
+
+.fz-sa-nav-group.is-open .fz-sa-caret {
+  transform: rotate(180deg);
+}
+
+.fz-sa-sublist {
+  margin: 2px 0 6px 18px;
+  padding-left: 12px;
+  border-left: 1px solid var(--fz-border-strong);
+}
+
+.fz-sa-sublink {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  margin-bottom: 2px;
+  min-height: 36px;
+  border-radius: var(--fz-radius-xs);
+  color: var(--fz-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fz-sa-sublink:hover {
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+.fz-sa-sublink.is-active {
+  background-color: var(--fz-purple-soft);
+  color: var(--fz-purple);
+  font-weight: 600;
+}
+
+.fz-sa-foot {
+  border-top: 1px solid var(--fz-border);
+  flex-shrink: 0;
+}
+
+.fz-sa-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  min-height: 40px;
+  border-radius: var(--fz-radius-sm);
+  border: 1px solid var(--fz-error-soft);
+  background-color: var(--fz-error-soft);
+  color: var(--fz-error-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.fz-sa-logout-btn:hover {
+  border-color: var(--fz-error);
+}
+
+/* Mobile drawer */
+.fz-sa-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1035;
+  background-color: color-mix(in srgb, var(--bs-black) 45%, transparent);
+  animation: fzFadeIn 0.2s ease both;
+}
+
+@media (max-width: 991.98px) {
+  .fz-sa-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(var(--fz-sidebar-w), 85vw);
+    transform: translateX(-100%);
+    box-shadow: var(--fz-shadow-lg);
+  }
+
+  .fz-sa-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  .fz-sa-sidebar.is-collapsed {
+    width: min(var(--fz-sidebar-w), 85vw);
+  }
+
+  .fz-sa-sidebar.is-collapsed .fz-sa-hide-collapsed {
+    display: initial !important;
+  }
+}
+
+/* Topbar */
+.fz-sa-topbar {
+  position: sticky;
+  top: 0;
+  height: var(--fz-topbar-h);
+  z-index: 1020;
+  border-bottom: 1px solid var(--fz-border);
+}
+
+.fz-sa-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--fz-radius-btn);
+  border: 1px solid var(--fz-border);
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.fz-sa-icon-btn:hover {
+  border-color: var(--fz-purple-border);
+  color: var(--fz-purple);
+}
+
+.fz-sa-search {
+  max-width: 340px;
+  min-width: 0;
+}
+
+.fz-sa-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fz-text-secondary);
+  pointer-events: none;
+}
+
+.fz-sa-search-input {
+  padding-left: 34px;
+  min-height: 40px;
+}
+
+.fz-sa-search-menu,
+.fz-sa-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 1050;
+  background-color: var(--fz-surface);
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--fz-radius-card);
+  overflow: hidden;
+  animation: fzSlideUp 0.18s ease both;
+}
+
+.fz-sa-dropdown {
+  left: auto;
+  min-width: 220px;
+}
+
+.fz-sa-search-item,
+.fz-sa-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--fz-text);
+  text-decoration: none;
+  font-size: 13px;
+  transition: background-color 0.14s ease;
+}
+
+.fz-sa-dropdown-item {
+  justify-content: flex-start;
+}
+
+.fz-sa-search-item:hover,
+.fz-sa-dropdown-item:hover {
+  background-color: var(--fz-surface-alt);
+}
+
+.fz-sa-dropdown-item.is-danger {
+  color: var(--fz-error);
+}
+
+.fz-sa-bell-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--fz-error);
+  color: var(--bs-white);
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.fz-sa-profile-btn {
+  min-height: 40px;
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radius-btn);
+}
+
+.fz-sa-profile-btn:hover {
+  border-color: var(--fz-purple-border);
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+.fz-sa-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--fz-purple);
+  color: var(--bs-white);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fz-sa-role-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--fz-purple-soft);
+  color: var(--fz-purple);
+}
+
+/* Main workspace */
+.fz-sa-main {
+  min-height: 100vh;
+}
+
+.fz-sa-content {
+  background-color: var(--fz-bg);
+}

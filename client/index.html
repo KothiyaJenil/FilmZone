@@ -10,14 +10,7 @@
 
 <body>
   <div id="root"></div>
-  <script>
-    try {
-      var toggle = localStorage.getItem("fz_theme");
-      if (toggle === "dark" || toggle === "light") {
-        document.documentElement.dataset.theme = toggle;
-      }
-    } catch (_) { }
-  </script>
+  
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

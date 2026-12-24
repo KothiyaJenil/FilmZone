@@ -29,7 +29,6 @@ const useAuthStore = create((set) => ({
     try {
       const { data } = await api.post("/auth/google", { credential });
       const { user } = data.data;
-      // localStorage.setItem(TOKEN_KEY, token);
 
       set({ user: user, loading: false });
       return user;
@@ -47,7 +46,6 @@ const useAuthStore = create((set) => ({
     }
     finally {
       googleLogout();
-      // localStorage.removeItem(TOKEN_KEY);
       set({ user: null });
     }
   }

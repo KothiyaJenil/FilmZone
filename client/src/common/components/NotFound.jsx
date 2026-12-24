@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Link } from "react-router";
-import { Home, Search, Ticket, Clapperboard } from "lucide-react";
+import { Home, Ticket, Clapperboard, ArrowLeft } from "lucide-react";
 import useAuthStore, { ROLE_HOME } from "../../store/useAuthStore";
 import "./notFound.css";
 
@@ -15,6 +15,7 @@ export function NotFound() {
   const zoneRef = useRef(null);
   const stageRef = useRef(null);
   const rafRef = useRef(null);
+
 
   useEffect(() => {
     return () => {
@@ -131,14 +132,20 @@ export function NotFound() {
             The page or showtime you&apos;re looking for has moved, expired, or never existed in this projection room.
           </p>
 
-          <div className="d-flex flex-wrap justify-center gap-3 mt-5">
+          <div className="d-flex flex-wrap justify-content-center gap-3 mt-5">
             <Link to={ homeRoute } replace className="fz-btn fz-btn-primary fz-btn-lg">
               <Home size={ 17 } />
               { homeLabel }
             </Link>
-            <Link to="/movies" replace className="fz-btn fz-btn-outline-purple fz-btn-lg">
-              <Search size={ 17 } />
-              Browse Now Showing
+
+            <Link
+              // to={ () => navigate(-1) }
+              to={ -1 }
+              className="fz-btn fz-btn-outline-purple fz-btn-lg"
+              replace
+            >
+              <ArrowLeft size={ 17 } />
+              Go Back
             </Link>
           </div>
 

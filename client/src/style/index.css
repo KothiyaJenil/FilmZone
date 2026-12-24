@@ -1,41 +1,57 @@
 /* ==========================================================================
-   FILM ZONE — Global Design System (Bootstrap 5.3.9 Compatible, 1rem = 16px)
-   Layout, containers, grids & breakpoints are handled by Bootstrap 5.
+   FILMZONE — Main Global Stylesheet (React + Bootstrap 5)
+   Single Palette: --fz-* variables (light default, dark via data-theme/data-bs-theme)
+   Shared across Moviegoer, Theater Admin (/theatre), and Site Admin (/site-admin)
    ========================================================================== */
 
-:root {
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS — LIGHT THEME (DEFAULT)
+   Exact values from original css/filmzone.css
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"],
+[data-bs-theme="light"] {
+  color-scheme: light;
+
   /* Brand Palette */
-  --fz-purple: #6c3ce9;
-  --fz-purple-hover: #5828d6;
-  --fz-purple-soft: #f1ecfe;
-  --fz-purple-border: #d4c5fa;
+  --fz-purple: #6C3CE9;
+  --fz-purple-rgb: 108, 60, 233;
+  --fz-purple-hover: #5828D6;
+  --fz-purple-soft: #F1ECFE;
+  --fz-purple-border: #D4C5FA;
 
-  --fz-pink: #e83e8c;
-  --fz-pink-hover: #d22b78;
-  --fz-pink-soft: #fdf0f6;
-  --fz-pink-border: #f5bbd6;
+  --fz-pink: #E83E8C;
+  --fz-pink-rgb: 232, 62, 140;
+  --fz-pink-hover: #D22B78;
+  --fz-pink-soft: #FDF0F6;
+  --fz-pink-border: #F5BBD6;
 
-  --fz-yellow: #ffc857;
-  --fz-yellow-soft: #fff8e6;
-  --fz-yellow-border: #fbe09f;
-  --fz-yellow-ink: #7a4e00;
+  --fz-yellow: #FFC857;
+  --fz-yellow-rgb: 255, 200, 87;
+  --fz-yellow-soft: #FFF8E6;
+  --fz-yellow-border: #FBE09F;
+  --fz-yellow-ink: #7A4E00;
 
   /* Neutrals */
-  --fz-bg: #f8f7fc;
-  --fz-surface: #ffffff;
-  --fz-surface-alt: #f3f1fa;
-  --fz-text: #17151f;
-  --fz-text-secondary: #6b6875;
-  --fz-border: #e8e5ef;
-  --fz-border-strong: #d4cfe2;
+  --fz-bg: #F8F7FC;
+  --fz-surface: #FFFFFF;
+  --fz-surface-alt: #F3F1FA;
+  --fz-text: #17151F;
+  --fz-text-rgb: 23, 21, 31;
+  --fz-text-secondary: #6B6875;
+  --fz-border: #E8E5EF;
+  --fz-border-strong: #D4CFE2;
 
-  /* Status */
-  --fz-success: #22a06b;
-  --fz-success-soft: #e9f8f1;
-  --fz-error: #d64545;
-  --fz-error-soft: #fdeeee;
+  /* Semantic */
+  --fz-success: #22A06B;
+  --fz-success-rgb: 34, 160, 107;
+  --fz-success-soft: #E9F8F1;
+  --fz-error: #D64545;
+  --fz-error-rgb: 214, 69, 69;
+  --fz-error-soft: #FDEEEE;
+  --fz-error-ink: #842020;
 
-  /* Radii */
+  /* Radius */
   --fz-radius-card: 14px;
   --fz-radius-lg: 16px;
   --fz-radius-btn: 9px;
@@ -48,76 +64,192 @@
   --fz-shadow-md: 0 6px 20px rgba(23, 21, 31, 0.07);
   --fz-shadow-lg: 0 14px 36px rgba(23, 21, 31, 0.12);
 
-  /* Focus & Font */
+  /* Focus, Typography & Layout Dimensions */
   --fz-focus: 0 0 0 3px rgba(108, 60, 233, 0.22);
   --fz-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --fz-sidebar-w: 256px;
+  --fz-sidebar-collapsed-w: 76px;
+  --fz-topbar-h: 64px;
 
-  /* Bootstrap 5 Theme Sync */
+  /* Extra Surface/Seat Tokens (light) */
+  --fz-seat-booked-bg: #ECE9F4;
+  --fz-seat-booked-border: #DFDAE9;
+  --fz-seat-booked-bottom: #D2CCE0;
+  --fz-seat-booked-text: #A7A2B4;
+  --fz-seat-disabled-bg: #F4F3F8;
+  --fz-wishlist-bg: rgba(255, 255, 255, 0.92);
+  --fz-wishlist-hover-bg: #FFFFFF;
+  --fz-hero-glow-purple: rgba(108, 60, 233, 0.28);
+  --fz-hero-glow-pink: rgba(232, 62, 140, 0.18);
+  --fz-reel-a: #1E1A2B;
+  --fz-reel-b: #2E2744;
+  --fz-yellow-deep: #FFB020;
+
+  /* ------------------------------------------------------------------------
+     BOOTSTRAP 5 VARIABLE MAPPING -> --fz-*
+     ------------------------------------------------------------------------ */
+  --bs-font-sans-serif: var(--fz-font);
   --bs-body-font-family: var(--fz-font);
   --bs-body-font-size: 0.9375rem;
   --bs-body-line-height: 1.55;
-  --bs-body-bg: var(--fz-bg);
   --bs-body-color: var(--fz-text);
+  --bs-body-color-rgb: var(--fz-text-rgb);
+  --bs-body-bg: var(--fz-bg);
+  --bs-body-bg-rgb: 248, 247, 252;
+
+  --bs-emphasis-color: var(--fz-text);
   --bs-secondary-color: var(--fz-text-secondary);
   --bs-tertiary-bg: var(--fz-surface-alt);
-  --bs-border-color: var(--fz-border);
+  --bs-secondary-bg: var(--fz-surface-alt);
+
   --bs-primary: var(--fz-purple);
-  --bs-primary-rgb: 108, 60, 233;
+  --bs-primary-rgb: var(--fz-purple-rgb);
+  --bs-primary-bg-subtle: var(--fz-purple-soft);
+  --bs-primary-border-subtle: var(--fz-purple-border);
+  --bs-primary-text-emphasis: var(--fz-purple-hover);
+
+  --bs-secondary: var(--fz-text-secondary);
+  --bs-success: var(--fz-success);
+  --bs-success-rgb: var(--fz-success-rgb);
+  --bs-success-bg-subtle: var(--fz-success-soft);
+  --bs-danger: var(--fz-error);
+  --bs-danger-rgb: var(--fz-error-rgb);
+  --bs-danger-bg-subtle: var(--fz-error-soft);
+  --bs-danger-text-emphasis: var(--fz-error-ink);
+  --bs-warning: var(--fz-yellow);
+  --bs-warning-rgb: var(--fz-yellow-rgb);
+  --bs-warning-bg-subtle: var(--fz-yellow-soft);
+  --bs-warning-border-subtle: var(--fz-yellow-border);
+  --bs-warning-text-emphasis: var(--fz-yellow-ink);
+
+  --bs-border-color: var(--fz-border);
+  --bs-border-color-translucent: var(--fz-border-strong);
+  --bs-border-radius: var(--fz-radius-btn);
+  --bs-border-radius-sm: var(--fz-radius-xs);
+  --bs-border-radius-lg: var(--fz-radius-card);
+
   --bs-link-color: var(--fz-purple);
   --bs-link-hover-color: var(--fz-purple-hover);
+  --bs-focus-ring-color: rgba(108, 60, 233, 0.22);
+
+  --bs-card-bg: var(--fz-surface);
+  --bs-card-border-color: var(--fz-border);
+  --bs-card-color: var(--fz-text);
+  --bs-modal-bg: var(--fz-surface);
+  --bs-modal-border-color: var(--fz-border-strong);
+  --bs-modal-color: var(--fz-text);
+  --bs-dropdown-bg: var(--fz-surface);
+  --bs-dropdown-border-color: var(--fz-border);
+  --bs-dropdown-color: var(--fz-text);
+  --bs-dropdown-link-color: var(--fz-text);
+  --bs-dropdown-link-hover-bg: var(--fz-surface-alt);
+  --bs-dropdown-link-hover-color: var(--fz-text);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--fz-text);
+  --bs-table-border-color: var(--fz-border);
+  --bs-table-hover-bg: var(--fz-surface-alt);
+  --bs-table-hover-color: var(--fz-text);
+
+  /* React-Toastify Theme Alignment */
+  --toastify-color-light: var(--fz-surface);
+  --toastify-color-dark: var(--fz-surface);
+  --toastify-color-success: var(--fz-success);
+  --toastify-color-error: var(--fz-error);
+  --toastify-color-warning: var(--fz-yellow);
+  --toastify-color-info: var(--fz-purple);
+  --toastify-text-color-light: var(--fz-text);
+  --toastify-text-color-dark: var(--fz-text);
+  --toastify-font-family: var(--fz-font);
 }
 
-/* Dark Theme Overrides */
-[data-theme="dark"] {
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKENS — DARK THEME
+   Exact values from original css/filmzone.css [data-theme="dark"]
+   -------------------------------------------------------------------------- */
+[data-theme="dark"],
+[data-bs-theme="dark"] {
   color-scheme: dark;
-  --fz-bg: #0f0d16;
-  --fz-surface: #181523;
-  --fz-surface-alt: #221e32;
-  --fz-text: #f4f2fa;
-  --fz-text-secondary: #a7a1bc;
-  --fz-border: #2d2840;
-  --fz-border-strong: #3e3758;
 
-  --fz-purple-soft: rgba(108, 60, 233, 0.2);
+  --fz-bg: #0F0D16;
+  --fz-surface: #181523;
+  --fz-surface-alt: #221E32;
+  --fz-text: #F4F2FA;
+  --fz-text-rgb: 244, 242, 250;
+  --fz-text-secondary: #A7A1BC;
+  --fz-border: #2D2840;
+  --fz-border-strong: #3E3758;
+
+  --fz-purple-soft: rgba(108, 60, 233, 0.20);
   --fz-purple-border: rgba(145, 108, 245, 0.42);
   --fz-pink-soft: rgba(232, 62, 140, 0.18);
   --fz-pink-border: rgba(232, 62, 140, 0.42);
   --fz-yellow-soft: rgba(255, 200, 87, 0.15);
   --fz-yellow-border: rgba(255, 200, 87, 0.38);
-  --fz-yellow-ink: #ffd97d;
+  --fz-yellow-ink: #FFD97D;
   --fz-success-soft: rgba(34, 160, 107, 0.16);
   --fz-error-soft: rgba(214, 69, 69, 0.16);
+  --fz-error-ink: #FCA5A5;
 
   --fz-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --fz-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --fz-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.40);
   --fz-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
   --fz-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.62);
 
-  /* Bootstrap Dark Sync */
-  --bs-body-bg: var(--fz-bg);
+  /* Extra Surface/Seat Tokens (dark) */
+  --fz-seat-booked-bg: #231F32;
+  --fz-seat-booked-border: #2E2940;
+  --fz-seat-booked-bottom: #1A1725;
+  --fz-seat-booked-text: #5E5775;
+  --fz-seat-disabled-bg: #14111E;
+  --fz-wishlist-bg: rgba(24, 21, 35, 0.86);
+  --fz-wishlist-hover-bg: #241F36;
+
+  /* Bootstrap Dark Variable Sync */
+  --bs-body-bg-rgb: 15, 13, 22;
   --bs-body-color: var(--fz-text);
+  --bs-body-color-rgb: var(--fz-text-rgb);
+  --bs-body-bg: var(--fz-bg);
+  --bs-emphasis-color: var(--fz-text);
   --bs-secondary-color: var(--fz-text-secondary);
   --bs-tertiary-bg: var(--fz-surface-alt);
+  --bs-secondary-bg: var(--fz-surface-alt);
   --bs-border-color: var(--fz-border);
+  --bs-border-color-translucent: var(--fz-border-strong);
+  --bs-card-bg: var(--fz-surface);
+  --bs-card-border-color: var(--fz-border);
+  --bs-modal-bg: var(--fz-surface);
+  --bs-modal-border-color: var(--fz-border-strong);
+  --bs-dropdown-bg: var(--fz-surface);
+  --bs-dropdown-border-color: var(--fz-border);
+  --bs-dropdown-link-hover-bg: var(--fz-surface-alt);
+  --bs-table-hover-bg: var(--fz-surface-alt);
 }
 
-/* ==========================================================================
-   BASE
-   ========================================================================== */
-
+/* --------------------------------------------------------------------------
+   3. BASE & GLOBAL SAFEGUARDS
+   -------------------------------------------------------------------------- */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
+  margin: 0;
   font-family: var(--fz-font);
   background-color: var(--fz-bg);
   color: var(--fz-text);
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
@@ -130,10 +262,20 @@ a {
   box-shadow: var(--fz-focus);
 }
 
-/* ==========================================================================
-   BRAND TYPOGRAPHY
-   ========================================================================== */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
 
+/* Keep wide tables & seat maps scrolling inside their own box */
+.fz-scroll-box {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --------------------------------------------------------------------------
+   4. TYPOGRAPHY HIERARCHY (original fluid scale)
+   -------------------------------------------------------------------------- */
 .fz-h1 {
   margin: 0;
   font-size: clamp(22px, 3vw, 36px);
@@ -175,155 +317,284 @@ a {
   color: var(--fz-text-secondary);
 }
 
-.fz-page {
-  padding-top: 24px;
-  padding-bottom: 56px;
-}
-
-/* ==========================================================================
-   BRAND CARDS & BUTTONS
-   ========================================================================== */
-
-.fz-card {
-  background: var(--fz-surface);
+/* --------------------------------------------------------------------------
+   5. SHARED SURFACES, BUTTONS & INPUTS (unified across all 3 panels)
+   -------------------------------------------------------------------------- */
+.fz-surface {
+  background-color: var(--fz-surface);
   border: 1px solid var(--fz-border);
   border-radius: var(--fz-radius-card);
-  box-shadow: var(--fz-shadow-sm);
-  overflow: hidden;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--fz-shadow-xs);
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
 
-.fz-card-pad {
-  padding: 20px;
-}
-
-.fz-card-hover:hover {
-  border-color: var(--fz-border-strong);
+.fz-surface-hover:hover {
+  border-color: var(--fz-purple-border);
   box-shadow: var(--fz-shadow-md);
+  transform: translateY(-3px);
 }
 
-.fz-btn {
+/* Shared base layout for all custom buttons (works with OR without .btn) */
+.fz-btn-primary,
+.fz-btn-pink,
+.fz-btn-soft,
+.fz-btn-secondary,
+.fz-btn-outline,
+.fz-btn-outline-purple,
+.fz-btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 10px 18px;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.55rem 1.15rem;
   border-radius: var(--fz-radius-btn);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease,
-    box-shadow 0.16s ease, transform 0.12s ease;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.16s ease,
+    box-shadow 0.18s ease;
 }
 
-.fz-btn:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.fz-btn:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
+.fz-btn-primary:active,
+.fz-btn-pink:active,
+.fz-btn-soft:active,
+.fz-btn-secondary:active,
+.fz-btn-outline:active,
+.fz-btn-outline-purple:active,
+.fz-btn-ghost:active {
+  transform: scale(0.98);
 }
 
 .fz-btn-primary {
-  background: var(--fz-purple);
-  color: #ffffff;
+  background-color: var(--fz-purple);
+  border: 1px solid var(--fz-purple);
+  color: var(--bs-white);
 }
 
-.fz-btn-primary:hover:not(:disabled) {
-  background: var(--fz-purple-hover);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(108, 60, 233, 0.25);
-}
-
-.fz-btn-pink {
-  background: var(--fz-pink);
-  color: #ffffff;
-}
-
-.fz-btn-pink:hover:not(:disabled) {
-  background: var(--fz-pink-hover);
-  color: #ffffff;
-}
-
-.fz-btn-secondary {
-  background: var(--fz-surface);
-  color: var(--fz-text);
-  border-color: var(--fz-border);
-}
-
-.fz-btn-secondary:hover:not(:disabled) {
-  background: var(--fz-surface-alt);
-  border-color: var(--fz-border-strong);
+.fz-btn-primary:hover,
+.fz-btn-primary:focus-visible {
+  background-color: var(--fz-purple-hover);
+  border-color: var(--fz-purple-hover);
+  color: var(--bs-white);
+  box-shadow: 0 6px 16px rgba(var(--fz-purple-rgb), 0.28);
 }
 
 .fz-btn-outline-purple {
-  background: var(--fz-surface);
+  background-color: var(--fz-surface);
   color: var(--fz-purple);
-  border-color: var(--fz-purple-border);
+  border: 1px solid var(--fz-purple-border);
 }
 
-.fz-btn-outline-purple:hover:not(:disabled) {
-  background: var(--fz-purple-soft);
+.fz-btn-outline-purple:hover:not(:disabled),
+.fz-btn-outline-purple:focus-visible:not(:disabled) {
+  background-color: var(--fz-purple-soft);
   border-color: var(--fz-purple);
   color: var(--fz-purple);
 }
 
-.fz-btn-ghost {
-  background: transparent;
-  color: var(--fz-text-secondary);
+.fz-btn-pink {
+  background-color: var(--fz-pink);
+  border: 1px solid var(--fz-pink);
+  color: var(--bs-white);
 }
 
-.fz-btn-ghost:hover:not(:disabled) {
-  background: var(--fz-surface-alt);
+.fz-btn-pink:hover,
+.fz-btn-pink:focus-visible {
+  background-color: var(--fz-pink-hover);
+  border-color: var(--fz-pink-hover);
+  color: var(--bs-white);
+}
+
+.fz-btn-soft {
+  background-color: var(--fz-purple-soft);
+  border: 1px solid var(--fz-purple-border);
+  color: var(--fz-purple);
+}
+
+.fz-btn-soft:hover,
+.fz-btn-soft:focus-visible {
+  background-color: var(--fz-purple);
+  border-color: var(--fz-purple);
+  color: var(--bs-white);
+}
+
+.fz-btn-secondary,
+.fz-btn-outline {
+  background-color: var(--fz-surface);
+  border: 1px solid var(--fz-border-strong);
   color: var(--fz-text);
 }
 
-.fz-btn-danger {
-  background: var(--fz-error-soft);
-  color: var(--fz-error);
-  border-color: rgba(214, 69, 69, 0.25);
+.fz-btn-secondary:hover,
+.fz-btn-secondary:focus-visible,
+.fz-btn-outline:hover,
+.fz-btn-outline:focus-visible {
+  background-color: var(--fz-surface-alt);
+  border-color: var(--fz-purple-border);
+  color: var(--fz-text);
 }
 
-.fz-btn-danger:hover:not(:disabled) {
-  background: var(--fz-error);
-  color: #ffffff;
+.fz-btn-ghost {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--fz-text-secondary);
+}
+
+.fz-btn-ghost:hover,
+.fz-btn-ghost:focus-visible {
+  background-color: var(--fz-surface-alt);
+  color: var(--fz-text);
+}
+
+/* Size modifiers */
+.fz-btn-lg {
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
 }
 
 .fz-btn-sm {
-  font-size: 13px;
-  padding: 7px 13px;
-  border-radius: 8px;
+  min-height: 34px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
 }
 
-.fz-btn-lg {
-  font-size: 15px;
-  padding: 13px 24px;
-  border-radius: 10px;
+.fz-alert-error-text {
+  color: var(--fz-error-ink);
 }
 
-.fz-btn-icon {
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 9px;
+/* Smooth theme transition on shared shell elements */
+.fz-header,
+.fz-footer,
+.fz-sidebar,
+.fz-topbar,
+.card,
+.modal-content,
+.dropdown-menu,
+.form-control,
+.form-select {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
-/* ==========================================================================
-   GLOBAL ANIMATIONS
-   ========================================================================== */
+.form-control,
+.form-select {
+  background-color: var(--fz-surface);
+  color: var(--fz-text);
+  border-color: var(--fz-border);
+  border-radius: var(--fz-radius-btn);
+}
 
+.form-control::placeholder {
+  color: var(--fz-text-secondary);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--fz-surface);
+  color: var(--fz-text);
+  border-color: var(--fz-purple);
+  box-shadow: var(--fz-focus);
+}
+
+/* Glass Header / Topbar Support */
+.fz-glass {
+  background-color: color-mix(in srgb, var(--fz-surface) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--fz-border);
+}
+
+/* --------------------------------------------------------------------------
+   6. SKELETON & LOADER (kept from original css/filmzone.css)
+   -------------------------------------------------------------------------- */
+.fz-skeleton {
+  background: linear-gradient(
+    110deg,
+    var(--fz-surface-alt) 25%,
+    var(--fz-surface) 42%,
+    var(--fz-purple-soft) 52%,
+    var(--fz-surface-alt) 72%
+  );
+  background-size: 240% 100%;
+  animation: fzSkeleton 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-radius: 12px;
+}
+
+.fz-loader-reel {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--fz-reel-a) 0deg 60deg,
+    var(--fz-reel-b) 60deg 120deg,
+    var(--fz-reel-a) 120deg 180deg,
+    var(--fz-reel-b) 180deg 240deg,
+    var(--fz-reel-a) 240deg 300deg,
+    var(--fz-reel-b) 300deg 360deg
+  );
+  border: 4px solid var(--fz-purple);
+  box-shadow: 0 12px 26px rgba(var(--fz-purple-rgb), 0.28);
+  display: grid;
+  place-items: center;
+  animation: fzLoaderSpin 2.2s linear infinite;
+}
+
+.fz-loader-reel-hub {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fz-yellow) 0%, var(--fz-yellow-deep) 100%);
+  border: 2.5px solid var(--bs-white);
+  box-shadow: 0 0 14px rgba(var(--fz-yellow-rgb), 0.6);
+}
+
+.fz-loader-bar {
+  position: relative;
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--fz-surface-alt);
+  border: 1px solid var(--fz-border);
+  overflow: hidden;
+}
+
+.fz-loader-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fz-purple), var(--fz-pink), var(--fz-yellow));
+  animation: fzLoaderBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.fz-loader-mini-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--fz-purple-border);
+  border-top-color: var(--fz-purple);
+  border-right-color: var(--fz-pink);
+  animation: fzMiniSpin 0.8s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   7. ANIMATIONS (original + subtle React helpers)
+   -------------------------------------------------------------------------- */
 @keyframes fzFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes fzFadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fzSlideUp {
@@ -331,27 +602,107 @@ a {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes fzFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes fzSeatPop {
-  0% { transform: scale(0.85); }
-  60% { transform: scale(1.12); }
-  100% { transform: scale(1); }
+  0% { transform: scale(0.92); }
+  60% { transform: translateY(-3px) scale(1.14); }
+  100% { transform: translateY(-2px) scale(1.08); }
 }
 
-.fz-animate-fade {
-  animation: fzFadeIn 0.25s ease forwards;
+@keyframes fzSkeleton {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
 }
 
-.fz-animate-up {
-  animation: fzFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes fzLoaderSpin {
+  from { transform: rotateY(14deg) rotate(0deg); }
+  to { transform: rotateY(14deg) rotate(360deg); }
 }
 
+@keyframes fzLoaderBar {
+  0% { left: -45%; }
+  100% { left: 105%; }
+}
+
+@keyframes fzMiniSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fzHeroGlow {
+  0% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+/* Reusable animation utility classes */
+.fz-page-enter {
+  animation: fzFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fz-fade-in {
+  animation: fzFadeIn 0.24s ease both;
+}
+
+.fz-slide-up {
+  animation: fzSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fz-seat-pop {
+  animation: fzSeatPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll reveal (toggled by IntersectionObserver hook later) */
+.fz-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fz-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* React-Toastify card polish */
+.Toastify__toast {
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radius-card);
+  box-shadow: var(--fz-shadow-md);
+}
+
+/* Print safeguard (for e-ticket pass & reports) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: var(--bs-white) !important;
+    color: var(--bs-black) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. REDUCED MOTION ACCESSIBILITY
+   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  }
+
+  .fz-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

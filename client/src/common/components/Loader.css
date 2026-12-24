@@ -1,55 +1,51 @@
 /* ==========================================================================
-   FILM ZONE — Main Loading Screen, 3D Dual-Reel Projector & Shimmer Skeletons
+   FILMZONE — Main 3D Projector Loader
+   Uses ONLY --fz-* palette variables (supports light & dark themes)
    ========================================================================== */
 
-@keyframes fzSkeleton {
-  0% { background-position: 120% 0; }
-  100% { background-position: -120% 0; }
-}
-
-.fz-skeleton {
-  background: linear-gradient(
-    110deg,
-    var(--fz-surface-alt) 25%,
-    var(--fz-surface) 42%,
-    var(--fz-purple-soft) 52%,
-    var(--fz-surface-alt) 72%
-  );
-  background-size: 240% 100%;
-  animation: fzSkeleton 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  border-radius: 12px;
-}
-
 .fz-loader-screen {
-  min-height: calc(100vh - 120px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-  text-align: center;
-  background: var(--fz-bg);
+  min-height: 280px;
+  background-color: var(--fz-bg);
+  color: var(--fz-text);
+}
+
+.fz-loader-screen.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at 30% 25%,
+    var(--fz-purple-soft) 0%,
+    var(--fz-bg) 52%,
+    var(--fz-pink-soft) 100%
+  );
 }
 
 .fz-loader-card {
   position: relative;
+  max-width: 480px;
+  padding: 2.25rem 1.75rem 1.875rem;
+  border-radius: 22px;
   background: linear-gradient(155deg, var(--fz-surface) 0%, var(--fz-surface-alt) 100%);
   border: 1px solid var(--fz-purple-border);
-  border-radius: 22px;
-  padding: 36px 32px 30px;
-  width: 100%;
-  max-width: 480px;
-  box-shadow: 0 22px 54px rgba(23, 21, 31, 0.08), 0 8px 24px rgba(108, 60, 233, 0.10);
+  box-shadow: var(--fz-shadow-lg);
   overflow: hidden;
+  perspective: 900px;
 }
 
 .fz-loader-card::before {
   content: "";
   position: absolute;
   inset: -40% -20%;
-  background: radial-gradient(circle at 50% 35%, rgba(108, 60, 233, 0.14), transparent 55%),
-              radial-gradient(circle at 70% 70%, rgba(232, 62, 140, 0.10), transparent 55%);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(var(--fz-purple-rgb), 0.14), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(var(--fz-pink-rgb), 0.1), transparent 55%);
   pointer-events: none;
+}
+
+.fz-loader-card-content {
+  z-index: 1;
 }
 
 .fz-loader-projector {
@@ -58,163 +54,71 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin: 0 auto 14px;
+  margin: 0 auto 1rem;
   transform: rotateX(8deg);
   transform-style: preserve-3d;
-  perspective: 600px;
-}
-
-.fz-loader-projector.is-compact {
-  transform: rotateX(8deg) scale(0.72);
-  margin: 0 auto;
-}
-
-.fz-loader-reel {
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    #1E1A2B 0deg 60deg,
-    #2E2744 60deg 120deg,
-    #1E1A2B 120deg 180deg,
-    #2E2744 180deg 240deg,
-    #1E1A2B 240deg 300deg,
-    #2E2744 300deg 360deg
-  );
-  border: 4px solid var(--fz-purple);
-  box-shadow: 0 12px 26px rgba(108, 60, 233, 0.28), inset 0 0 0 3px rgba(255, 255, 255, 0.12);
-  display: grid;
-  place-items: center;
-  animation: fzLoaderSpin 2.2s linear infinite;
 }
 
 .fz-loader-reel.is-sm {
-  width: 54px;
-  height: 54px;
+  width: 50px;
+  height: 50px;
   border-width: 3px;
-}
-
-@keyframes fzLoaderSpin {
-  from { transform: rotateY(14deg) rotate(0deg); }
-  to { transform: rotateY(14deg) rotate(360deg); }
-}
-
-.fz-loader-reel-hub {
-  width: 30%;
-  height: 30%;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--fz-yellow) 0%, #FFB020 100%);
-  border: 2.5px solid #FFFFFF;
-  box-shadow: 0 0 14px rgba(255, 200, 87, 0.6);
 }
 
 .fz-loader-beam {
   width: 64px;
   height: 38px;
-  background: linear-gradient(90deg, rgba(108, 60, 233, 0.42) 0%, rgba(232, 62, 140, 0.16) 60%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(var(--fz-purple-rgb), 0.42) 0%,
+    rgba(var(--fz-pink-rgb), 0.16) 60%,
+    transparent 100%
+  );
   clip-path: polygon(0 32%, 100% 0%, 100% 100%, 0 68%);
   border-radius: 4px;
   animation: fzBeamPulse 1.8s ease-in-out infinite alternate;
 }
 
 @keyframes fzBeamPulse {
-  0% { opacity: 0.6; transform: scaleX(0.95); }
-  100% { opacity: 1; transform: scaleX(1.06); }
+  0% {
+    opacity: 0.6;
+    transform: scaleX(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1.06);
+  }
+}
+
+.fz-loader-brand {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--fz-text);
+}
+
+.fz-loader-brand-accent {
+  color: var(--fz-purple);
 }
 
 .fz-loader-trivia {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  max-width: 100%;
+  padding: 0.5rem 0.875rem;
   border-radius: 12px;
-  background: var(--fz-yellow-soft);
+  background-color: var(--fz-yellow-soft);
   border: 1px solid var(--fz-yellow-border);
   color: var(--fz-yellow-ink);
   font-size: 12.5px;
   font-weight: 600;
-  margin-top: 14px;
-  max-width: 520px;
+  line-height: 1.4;
 }
 
-.fz-skel-card {
-  background: var(--fz-surface);
-  border-color: var(--fz-purple-border);
-  box-shadow: 0 8px 24px rgba(108, 60, 233, 0.06);
-}
-
-.fz-skel-poster {
-  display: grid;
-  place-items: center;
-}
-
-[data-theme="dark"] .fz-loader-card {
-  background: linear-gradient(155deg, var(--fz-surface) 0%, var(--fz-bg) 100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fz-skeleton,
-  .fz-loader-reel,
-  .fz-loader-beam {
-    animation: none !important;
-  }
-}
-
-/* Seatmap Skeleton Responsive Grid */
-.fz-seat-layout-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 24px;
-  align-items: start;
-}
-
-.fz-screen-bar {
-  position: relative;
-  max-width: 580px;
-  margin: 0 auto 24px;
-  padding-top: 8px;
-  text-align: center;
-  perspective: 720px;
-}
-
-.fz-screen-curve {
-  height: 18px;
-  border-radius: 50% 50% 10px 10px / 100% 100% 0 0;
-  background: linear-gradient(180deg, #FFFFFF 0%, #E9E2FD 45%, var(--fz-purple) 100%);
-  border-top: 3px solid var(--fz-purple);
-  transform: rotateX(-28deg);
-}
-
-.fz-screen-text {
-  margin-top: 12px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.28em;
-  color: var(--fz-purple);
-  text-transform: uppercase;
-}
-
-@media (max-width: 992px) {
-  .fz-seat-layout-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .fz-loader-screen {
-    padding: 24px 12px;
-    min-height: calc(100vh - 140px);
-  }
+@media (max-width: 400px) {
   .fz-loader-card {
-    padding: 26px 18px 22px;
-    border-radius: 16px;
+    padding: 1.75rem 1.25rem 1.5rem;
   }
-  .fz-loader-projector {
-    transform: rotateX(8deg) scale(0.84);
-  }
-  .fz-loader-trivia {
-    font-size: 12px;
-    padding: 7px 11px;
+
+  .fz-loader-beam {
+    width: 44px;
+    height: 30px;
   }
 }

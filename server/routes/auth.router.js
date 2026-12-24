@@ -8,6 +8,6 @@ const authRouter = express.Router();
 
 authRouter.post('/google', googleLogin);
 authRouter.get("/me", protect, getMe);
-authRouter.post("/logout", protect, logout)
+authRouter.post("/logout", protect, logout);
 
 export default authRouter;
