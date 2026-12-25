@@ -11,6 +11,7 @@ import { MoviegoerLayout } from "../role/moviegoer/layout/MoviegoerLayout";
 import SiteAdminLayout from "../role/siteAdmin/layout/SiteAdminLayout";
 import CitiesPage from "../role/siteAdmin/pages/CitiesPage";
 import MoviesPage from "../role/moviegoer/pages/MoviePage";
+import ProfilePage from "../role/moviegoer/pages/ProfilePage";
 
 
 
@@ -47,7 +48,7 @@ export const appRouter = createBrowserRouter([
       {
         element: <MoviegoerLayout />,
         children: [
-          { path: "/profile", element: <TempProfile /> },
+          { path: "/profile", element: <ProfilePage /> },
           { path: "/my-bookings", element: <TempProfile /> },
           { path: "/checkout", element: <h1>Checkout</h1> },
         ],

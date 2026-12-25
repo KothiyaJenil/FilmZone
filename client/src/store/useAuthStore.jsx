@@ -48,7 +48,9 @@ const useAuthStore = create((set) => ({
       googleLogout();
       set({ user: null });
     }
-  }
+  },
+
+  setUser: (user) => set({ user }),
 }))
 
 

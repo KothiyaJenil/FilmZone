@@ -13,13 +13,13 @@ import {
   X,
 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import ThemeToggle from "../../../common/components/ThemeToggle";
+import { getCities } from "../../../service/cityService";
+import { updateUserLocation } from "../../../service/profileService";
+import useAuthStore from "../../../store/useAuthStore";
 import CityPickerModal from "./CityPickerModal";
 import "./moviegoerNavbar.css";
-import ThemeToggle from "../../../common/components/ThemeToggle";
-import useAuthStore from "../../../store/useAuthStore";
-import { getCities } from "../../../service/cityService";
-
-const CITY_STORAGE_KEY = "fz_selected_city";
 
 const NAV_LINKS = [
   { label: "Movies", to: "/movies" },
@@ -49,14 +49,6 @@ function flattenCityList(stateGroups) {
   return result.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function getSavedCity() {
-  try {
-    return localStorage.getItem(CITY_STORAGE_KEY) || "";
-  } catch {
-    return "";
-  }
-}
-
 export default function MoviegoerNavbar({
   selectedCity: controlledCity,
   cities: controlledCities,
@@ -66,13 +58,15 @@ export default function MoviegoerNavbar({
 }) {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
   const storeLogout = useAuthStore((state) => state.logout);
 
   const [fetchedCities, setFetchedCities] = useState([]);
   const [citiesLoading, setCitiesLoading] = useState(
     !Array.isArray(controlledCities)
   );
-  const [localCity, setLocalCity] = useState(getSavedCity);
+  // Guest-only in-memory city (logged-in users always read/save from DB)
+  const [guestCity, setGuestCity] = useState("");
 
   const [searchQuery, setSearchQuery] = useState("");
   const [cityModalOpen, setCityModalOpen] = useState(false);
@@ -116,12 +110,17 @@ export default function MoviegoerNavbar({
     return fetchedCities;
   }, [controlledCities, fetchedCities]);
 
-  const selectedCity = controlledCity ?? localCity;
-
   const isLoggedIn = Boolean(user);
+  const selectedCity =
+    controlledCity ??
+    (isLoggedIn
+      ? user?.moviegoerProfile?.location || user?.location || ""
+      : guestCity);
+
   const displayName = user?.name || user?.fullName || "User";
   const firstName = displayName.split(" ")[0];
-  const avatarUrl = user?.avatar || firstName[0]?.toUpperCase() || "U";
+  const avatarUrl =
+    user?.avatarUrl || user?.avatar || user?.profileImage || user?.picture || "";
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -141,15 +140,34 @@ export default function MoviegoerNavbar({
     }
   };
 
-  const handleCityPick = (cityName) => {
-    setLocalCity(cityName);
-    try {
-      localStorage.setItem(CITY_STORAGE_KEY, cityName);
-    } catch {
-      // Ignore storage errors
-    }
-    onSelectCity?.(cityName);
+  const handleCityPick = async (cityName) => {
     setCityModalOpen(false);
+
+    if (isLoggedIn) {
+      try {
+        await updateUserLocation(cityName);
+
+        setUser({
+          ...user,
+          moviegoerProfile: {
+            ...(user?.moviegoerProfile || {}),
+            location: cityName,
+          },
+        });
+
+        toast.success(`City change to ${ cityName }.`);
+      } catch (err) {
+        toast.error(
+          err?.response?.data?.message ||
+          err?.message ||
+          "Could not update city."
+        );
+      }
+    } else {
+      setGuestCity(cityName);
+    }
+
+    onSelectCity?.(cityName);
   };
 
   return (
@@ -390,7 +408,6 @@ export default function MoviegoerNavbar({
         { mobileMenuOpen && (
           <div className="fz-mobile-menu d-lg-none border-top fz-slide-up">
             <div className="container-xl py-3 d-flex flex-column gap-3">
-              {/* Mobile Search */ }
               <form
                 onSubmit={ handleSearchSubmit }
                 className="position-relative"
@@ -407,7 +424,6 @@ export default function MoviegoerNavbar({
                 />
               </form>
 
-              {/* Mobile City Trigger (opens same centered modal) */ }
               <button
                 type="button"
                 className="fz-city-btn w-100 justify-content-between d-sm-none"
@@ -429,7 +445,6 @@ export default function MoviegoerNavbar({
                 <ChevronDown size={ 14 } className="flex-shrink-0" aria-hidden="true" />
               </button>
 
-              {/* Mobile Links */ }
               <nav
                 className="d-flex flex-column gap-1"
                 aria-label="Mobile navigation"
@@ -488,7 +503,6 @@ export default function MoviegoerNavbar({
         ) }
       </header>
 
-      {/* Centered City Picker Modal */ }
       <CityPickerModal
         key={ cityModalOpen ? "city-modal-open" : "city-modal-closed" }
         open={ cityModalOpen }

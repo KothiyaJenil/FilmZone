@@ -6,11 +6,14 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 
+import connectDB from "./config/db.js";
+
 import errorHandler from "./middleware/error.middleware.js";
 import notFound from "./middleware/notFound.middleware.js";
+
 import authRouter from "./routes/auth.router.js";
-import connectDB from "./config/db.js";
-import { siteAdminRoute } from "./routes/siteAdminRoute.js";
+import siteAdminRouter from "./routes/siteAdmin.route.js";
+import moviegoerRouter from "./routes/moviegoer.route.js";
 
 for (const key of ["MONGO_URI", "JWT_SECRET", "GOOGLE_CLIENT_ID", "CLIENT_URI"]) {
     if (!process.env[key]) {
@@ -51,7 +54,8 @@ app.use(express.urlencoded({ extended: false, limit: "10kb" }));
 app.use(cookieParser());
 
 app.use("/api/auth", authRouter)
-app.use("/api/site-admin", siteAdminRoute)
+app.use("/api/site-admin", siteAdminRouter)
+app.use("/api/moviegoer", moviegoerRouter)
 
 
 app.use(notFound);

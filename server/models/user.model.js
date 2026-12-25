@@ -2,6 +2,42 @@ import mongoose from "mongoose";
 
 import { generateToken } from "../service/auth.service.js";
 
+
+const moviegoerProfileSchema = new mongoose.Schema(
+  {
+    dateOfBirth: {
+      type: Date,
+      default: null,
+    },
+
+    gender: {
+      type: String,
+      enum: ["MALE", "FEMALE", "OTHER"],
+      default: null,
+    },
+
+    marriedStatus: {
+      type: String,
+      enum: ["married", "unmarried"],
+      default: null,
+    },
+
+    anniversaryDate: {
+      type: Date,
+      default: null,
+    },
+
+    location: {
+      type: String,
+      default: ""
+    }
+
+  },
+  { timestamps: true }
+);
+
+
+
 const userSchema = new mongoose.Schema(
   {
     username: {
@@ -46,6 +82,11 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    moviegoerProfile: {
+      type: moviegoerProfileSchema,
+      default: undefined
+    }
   },
   {
     timestamps: true,
