@@ -1,11 +1,10 @@
-
 import { Schema, model } from "mongoose";
 
-const theatreRegistrationSchema = new Schema(
+const theaterSchema = new Schema(
   {
     theatreName: {
       type: String,
-      required: [true, "Theatre name is required"],
+      required: [true, "theater name is required"],
       trim: true,
     },
 
@@ -94,7 +93,7 @@ const theatreRegistrationSchema = new Schema(
 
     owner: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: "user",
       required: true,
     },
 
@@ -112,7 +111,7 @@ const theatreRegistrationSchema = new Schema(
 
     approvedBy: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: "user",
       default: null,
     },
 
@@ -126,12 +125,12 @@ const theatreRegistrationSchema = new Schema(
   }
 );
 
-theatreRegistrationSchema.index({ owner: 1 });
-theatreRegistrationSchema.index({ status: 1, createdAt: -1 });
+theaterSchema.index({ owner: 1 });
+theaterSchema.index({ status: 1, createdAt: -1 });
 
-const TheatreRegistration = model(
-  "TheatreRegistration",
-  theatreRegistrationSchema
+const Theater = model(
+  "theater",
+  theaterSchema
 );
 
-export default TheatreRegistration;
+export default Theater;

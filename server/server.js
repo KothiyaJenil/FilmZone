@@ -14,6 +14,7 @@ import notFound from "./middleware/notFound.middleware.js";
 import authRouter from "./routes/auth.router.js";
 import siteAdminRouter from "./routes/siteAdmin.route.js";
 import moviegoerRouter from "./routes/moviegoer.route.js";
+import theaterAdminRouter from "./routes/theaterAdmin.route.js";
 
 for (const key of ["MONGO_URI", "JWT_SECRET", "GOOGLE_CLIENT_ID", "CLIENT_URI"]) {
     if (!process.env[key]) {
@@ -56,6 +57,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRouter)
 app.use("/api/site-admin", siteAdminRouter)
 app.use("/api/moviegoer", moviegoerRouter)
+app.use("/api/theater-admin", theaterAdminRouter)
 
 
 app.use(notFound);

@@ -1,11 +1,9 @@
 import { Router } from "express"
 import { cityRoute } from "./siteAdminRoutes/cities.route.js";
-import movieRouter from "./siteAdminRoutes/movie.route.js";
-
+import siteAdminTheaterRouter from "./siteAdminRoutes/siteAdminTheater.router.js";
 const siteAdminRouter = Router();
 
-// cities
 siteAdminRouter.use("/cities", cityRoute);
-siteAdminRouter.use("/movies", movieRouter)
+siteAdminRouter.use("/theater", siteAdminTheaterRouter);
 
-export default siteAdminRouter
+export default siteAdminRouter;

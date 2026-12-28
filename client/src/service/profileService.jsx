@@ -1,9 +1,9 @@
 import api from "./api";
 
-const PROFILE_PATH = "/moviegoer/profile";
+const BASE_PATH = "/moviegoer/profile";
 
 export async function getProfile() {
-  const res = await api.get(PROFILE_PATH);
+  const res = await api.get(BASE_PATH);
   return res.data.data.user ?? [];
 }
 
@@ -20,12 +20,12 @@ export async function updateProfile(payload) {
         : null,
   };
 
-  const res = await api.post(PROFILE_PATH, body);
+  const res = await api.post(BASE_PATH, body);
   return res.data?.data?.user ?? res.data?.data ?? res.data;
 }
 
 export async function updateUserLocation(cityName) {
-  const res = await api.post(PROFILE_PATH, {
+  const res = await api.post(BASE_PATH, {
     location: String(cityName || "").trim(),
   });
   return res.data?.data?.user ?? res.data?.data ?? res.data;

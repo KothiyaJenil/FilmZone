@@ -15,6 +15,8 @@ import ProfilePage from "../role/moviegoer/pages/ProfilePage";
 import { MoviegoerHomePage } from "../role/moviegoer/pages/MoviegoerHomePage";
 import TheaterLayout from "../role/theaterAdmin/layout/TheaterLayout";
 import TheaterRegistrationPage from "../role/moviegoer/pages/TheaterRegistrationPage";
+import TheaterApprovalsPage from "../role/siteAdmin/pages/TheaterApprovalsPage";
+import TheaterProfilePage from "../role/siteAdmin/pages/TheaterProfilePage";
 
 
 
@@ -69,6 +71,7 @@ export const appRouter = createBrowserRouter([
         element: <TheaterLayout />,
         children: [
           { path: "dashboard", element: <TempProfile /> },
+          { path: "profile", element: <TheaterProfilePage /> },
         ],
       }
     ]
@@ -88,6 +91,10 @@ export const appRouter = createBrowserRouter([
         {
           path: "master-data/cities",
           element: <CitiesPage />,
+        },
+        {
+          path: "approvals",
+          element: <TheaterApprovalsPage />,
         },
       ],
     }]
