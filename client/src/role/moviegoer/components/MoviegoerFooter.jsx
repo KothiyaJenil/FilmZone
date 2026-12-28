@@ -130,7 +130,7 @@ export default function MoviegoerFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/help" className="fz-footer-link">
+                <Link to="/register-theater" className="fz-footer-link">
                   Join as a Theatre Partner
                 </Link>
               </li>

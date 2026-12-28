@@ -14,7 +14,8 @@ const serializeUser = (user) => ({
   email: user.email,
   avatar: user.profilePicture,
   role: user.role,
-  location: user.moviegoerProfile.location || null
+  location: user.moviegoerProfile?.location ?? null,
+  phoneNumber: user?.phoneNumber ?? null
 });
 
 const cookieOptions = {

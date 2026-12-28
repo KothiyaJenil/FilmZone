@@ -12,6 +12,9 @@ import SiteAdminLayout from "../role/siteAdmin/layout/SiteAdminLayout";
 import CitiesPage from "../role/siteAdmin/pages/CitiesPage";
 import MoviesPage from "../role/moviegoer/pages/MoviePage";
 import ProfilePage from "../role/moviegoer/pages/ProfilePage";
+import { MoviegoerHomePage } from "../role/moviegoer/pages/MoviegoerHomePage";
+import TheaterLayout from "../role/theaterAdmin/layout/TheaterLayout";
+import TheaterRegistrationPage from "../role/moviegoer/pages/TheaterRegistrationPage";
 
 
 
@@ -32,7 +35,7 @@ export const appRouter = createBrowserRouter([
       {
         element: <MoviegoerLayout />,
         children: [
-          { path: "/", element: <h1>Home page</h1> },
+          { path: "/", element: <MoviegoerHomePage /> },
           { path: "/movies", element: <MoviesPage /> },
           { path: "/movies/:id", element: <h1>movies:id</h1> },
           { path: "/theaters", element: <h1>theaters</h1> },
@@ -51,6 +54,7 @@ export const appRouter = createBrowserRouter([
           { path: "/profile", element: <ProfilePage /> },
           { path: "/my-bookings", element: <TempProfile /> },
           { path: "/checkout", element: <h1>Checkout</h1> },
+          { path: "/register-theater", element: <TheaterRegistrationPage /> },
         ],
       },
     ],
@@ -62,7 +66,7 @@ export const appRouter = createBrowserRouter([
     element: <ProtectedRoute allowedRoles={ ["THEATER_ADMIN"] } />,
     children: [
       {
-        element: <MoviegoerLayout />,
+        element: <TheaterLayout />,
         children: [
           { path: "dashboard", element: <TempProfile /> },
         ],

@@ -1,6 +1,6 @@
-import mongoose from "mongoose";
+import { Schema, model } from "mongoose";
 
-const citySchema = new mongoose.Schema(
+const citySchema = new Schema(
   {
     name: {
       type: String,
@@ -13,7 +13,7 @@ const citySchema = new mongoose.Schema(
   }
 );
 
-const stateSchema = new mongoose.Schema(
+const stateSchema = new Schema(
   {
     name: {
       type: String,
@@ -32,6 +32,6 @@ const stateSchema = new mongoose.Schema(
   }
 );
 
-const State = mongoose.model("State", stateSchema);
+const State = model("State", stateSchema);
 
 export default State;

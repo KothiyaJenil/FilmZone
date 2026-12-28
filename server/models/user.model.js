@@ -1,9 +1,10 @@
-import mongoose from "mongoose";
+import { Schema, model } from "mongoose";
+
 
 import { generateToken } from "../service/auth.service.js";
 
 
-const moviegoerProfileSchema = new mongoose.Schema(
+const moviegoerProfileSchema = new Schema(
   {
     dateOfBirth: {
       type: Date,
@@ -38,7 +39,7 @@ const moviegoerProfileSchema = new mongoose.Schema(
 
 
 
-const userSchema = new mongoose.Schema(
+const userSchema = new Schema(
   {
     username: {
       type: String,
@@ -99,6 +100,6 @@ userSchema.methods.generateAccessToken = function () {
   return generateToken(this)
 }
 
-const User = mongoose.model("user", userSchema);
+const User = model("user", userSchema);
 
 export default User;

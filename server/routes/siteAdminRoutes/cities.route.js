@@ -1,9 +1,9 @@
-import express from "express"
+import { Router } from "express"
 import { protect } from "../../middleware/auth.middleware.js";
 import { addCity, getCity, updateCity } from "../../controllers/cities.controller.js";
 
 
-export const cityRoute = express.Router();
+export const cityRoute = Router();
 
 // cities
 cityRoute.get("/get-cities", protect, getCity)

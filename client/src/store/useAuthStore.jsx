@@ -30,6 +30,9 @@ const useAuthStore = create((set) => ({
       const { data } = await api.post("/auth/google", { credential });
       const { user } = data.data;
 
+      console.log(user);
+
+
       set({ user: user, loading: false });
       return user;
     } catch (error) {
