@@ -1,4 +1,4 @@
-import { ExternalLink, Film, LogOut, X } from "lucide-react";
+import { Film, LogOut, X } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { THEATER_ADMIN_NAV_ITEMS } from "../config/theaterAdminNav";
 
@@ -99,18 +99,6 @@ export default function TheaterSidebar({
 
         {/* Footer Actions */ }
         <div className="fz-ta-foot p-2 d-flex flex-column gap-2">
-          <Link
-            to="/"
-            className="fz-ta-customer-link w-100"
-            title="Customer Website"
-            onClick={ onCloseMobile }
-          >
-            <ExternalLink size={ 16 } className="flex-shrink-0" aria-hidden="true" />
-            <span className="fz-ta-hide-collapsed text-truncate">
-              Customer Website
-            </span>
-          </Link>
-
           <button
             type="button"
             className="fz-ta-logout-btn w-100"

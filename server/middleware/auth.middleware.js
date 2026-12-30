@@ -15,10 +15,6 @@ export const protect = AsyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Unauthorized: Access token is missing");
   }
 
-  // const token = authHeader.split(' ')[1];
-
-  // const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
   let decoded;
   try {
     decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -42,3 +38,25 @@ export const authorize = (...roles) => (req, res, next) => {
   }
   next();
 };
+
+export const optionalProtect = AsyncHandler(async (req, _res, next) => {
+  const bearerHeader = req.header("Authorization");
+  const token =
+    req.cookies?.filmZone_token ||
+    (bearerHeader?.startsWith("Bearer ") ? bearerHeader.split(" ")[1] : null);
+
+  if (!token) {
+    req.user = null;
+    return next();
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id).select("-__v");
+    req.user = user || null;
+  } catch {
+    req.user = null;
+  }
+
+  next();
+});

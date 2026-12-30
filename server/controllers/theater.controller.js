@@ -1,11 +1,12 @@
 import AsyncHandler from "../utils/AsyncHandler.js";
 import { ApiError, ApiResponse } from "../utils/ApiResponse.js";
-import Theater from '../models/theatre.model.js';
+
 import User from "../models/user.model.js";
 
 
 import { theaterApprovedTemplate, theaterRejectedTemplate, theaterSuspendedTemplate, } from "../utils/emailTemplates.js";
 import { sendEmail } from "../service/mail.service.js";
+import Theater from "../models/theatre.model.js";
 
 export const registerTheater = AsyncHandler(async (req, res) => {
   const {

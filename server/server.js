@@ -33,7 +33,7 @@ app.use(helmet());
 const allowedOrigins = [
     process.env.CLIENT_URI,
     process.env.HOST_CLIENT_URI,
-];
+].filter(Boolean);
 
 app.use(cors({
     origin: allowedOrigins,
@@ -48,8 +48,8 @@ else
     app.use(morgan("common"));
 
 
-app.use(express.json({ limit: "10kb" }));
-app.use(express.urlencoded({ extended: false, limit: "10kb" }));
+app.use(express.json({ limit: "5mb" }));
+app.use(express.urlencoded({ extended: true, limit: "5mb" }));
 
 
 app.use(cookieParser());

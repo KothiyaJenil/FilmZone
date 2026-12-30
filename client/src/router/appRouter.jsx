@@ -12,11 +12,19 @@ import SiteAdminLayout from "../role/siteAdmin/layout/SiteAdminLayout";
 import CitiesPage from "../role/siteAdmin/pages/CitiesPage";
 import MoviesPage from "../role/moviegoer/pages/MoviePage";
 import ProfilePage from "../role/moviegoer/pages/ProfilePage";
-import { MoviegoerHomePage } from "../role/moviegoer/pages/MoviegoerHomePage";
 import TheaterLayout from "../role/theaterAdmin/layout/TheaterLayout";
 import TheaterRegistrationPage from "../role/moviegoer/pages/TheaterRegistrationPage";
 import TheaterApprovalsPage from "../role/siteAdmin/pages/TheaterApprovalsPage";
 import TheaterProfilePage from "../role/siteAdmin/pages/TheaterProfilePage";
+import ScreensPage from "../role/theaterAdmin/pages/ScreensPage";
+import SeatLayoutDesignerPage from "../role/theaterAdmin/pages/SeatLayoutDesignerPage";
+import MovieFormPage from "../role/siteAdmin/pages/MovieFormPage";
+import SiteMoviesPage from "../role/siteAdmin/pages/SiteMoviesPage";
+import HomePage from "../role/moviegoer/pages/HomePage";
+import TheaterMoviesPage from "../role/theaterAdmin/pages/TheaterMoviesPage";
+import TheaterShowsPage from "../role/theaterAdmin/pages/TheaterShowsPage";
+import TheaterDetailPage from "../role/moviegoer/pages/TheaterDetailPage";
+import MoviegoerTheatersPage from "../role/moviegoer/pages/MoviegoerTheatersPage";
 
 
 
@@ -37,11 +45,11 @@ export const appRouter = createBrowserRouter([
       {
         element: <MoviegoerLayout />,
         children: [
-          { path: "/", element: <MoviegoerHomePage /> },
+          { path: "/", element: <HomePage /> },
           { path: "/movies", element: <MoviesPage /> },
           { path: "/movies/:id", element: <h1>movies:id</h1> },
-          { path: "/theaters", element: <h1>theaters</h1> },
-          { path: "/theaters/:id", element: <h1>theaters:id</h1> },
+          { path: "/theatres", element: <MoviegoerTheatersPage /> },
+          { path: "theaters/:theaterId", element: <TheaterDetailPage /> },
         ],
       },
     ],
@@ -72,6 +80,12 @@ export const appRouter = createBrowserRouter([
         children: [
           { path: "dashboard", element: <TempProfile /> },
           { path: "profile", element: <TheaterProfilePage /> },
+          { path: "screens", element: <ScreensPage />, },
+          {
+            path: "screens/:screenId/layout", element: <SeatLayoutDesignerPage />,
+          },
+          { path: "movies", element: <TheaterMoviesPage /> },
+          { path: "shows", element: <TheaterShowsPage /> },
         ],
       }
     ]
@@ -84,6 +98,18 @@ export const appRouter = createBrowserRouter([
       element: <SiteAdminLayout />,
       children: [
         { path: "dashboard", element: <TempProfile /> },
+        {
+          path: "movies",
+          element: <SiteMoviesPage />,
+        },
+        {
+          path: "movies/add",
+          element: <MovieFormPage />,
+        },
+        {
+          path: "movies/edit/:movieId",
+          element: <MovieFormPage />,
+        },
         {
           path: "master-data",
           element: <Navigate to="/site-admin/master-data/cities" replace />,
@@ -101,6 +127,5 @@ export const appRouter = createBrowserRouter([
   },
 
   { path: '*', element: <NotFound /> },
-  { path: '*', element: <Navigate to="/404" replace /> }
 
 ])

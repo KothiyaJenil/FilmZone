@@ -93,7 +93,7 @@ export const addCity = AsyncHandler(async (req, res) => {
   });
 
   return res.status(201).json(
-    new ApiResponse(201, newState, "State created and cities added successfully")
+    new ApiResponse(201, "State created and cities added successfully", newState)
   );
 })
 
@@ -163,6 +163,7 @@ export const updateCity = AsyncHandler(async (req, res) => {
   return res.status(200).json(
     new ApiResponse(
       200,
+      "State and city updated successfully",
       {
         _id: existingState._id,
         name: existingState.name,
@@ -171,7 +172,6 @@ export const updateCity = AsyncHandler(async (req, res) => {
           name: existingCity.name,
         },
       },
-      "State and city updated successfully"
     )
   );
 });

@@ -1,13 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  Building2,
-  CheckCircle2,
-  FileText,
-  MapPin,
-  Send,
-  Sparkles,
-  User,
-} from "lucide-react";
+import {Building2,CheckCircle2,FileText,MapPin,Send,Sparkles,User,} from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "react-toastify";
 import { getCities } from "../../../service/cityService";

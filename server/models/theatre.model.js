@@ -128,9 +128,6 @@ const theaterSchema = new Schema(
 theaterSchema.index({ owner: 1 });
 theaterSchema.index({ status: 1, createdAt: -1 });
 
-const Theater = model(
-  "theater",
-  theaterSchema
-);
+const Theater = model("theater", theaterSchema);
 
 export default Theater;

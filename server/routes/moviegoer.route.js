@@ -2,6 +2,7 @@ import { Router } from "express";
 import { protect } from "../middleware/auth.middleware.js";
 import { getMoviegoerProfile, updateMoviegoerProfile } from "../controllers/moviegoerProfile.controller.js";
 import moviegoerTheaterRouter from "./moviegoerRoutes/moviegoerTheater.router.js";
+import moviegoerMovieRouter from "./moviegoerRoutes/moviegoerMovie.router.js";
 
 const moviegoerRouter = Router();
 
@@ -10,6 +11,8 @@ moviegoerRouter
   .get(protect, getMoviegoerProfile)
   .post(protect, updateMoviegoerProfile)
 
-moviegoerRouter.use("/theater", moviegoerTheaterRouter)
+moviegoerRouter.use("/theaters", moviegoerTheaterRouter)
+
+moviegoerRouter.use("/movies", moviegoerMovieRouter)
 
 export default moviegoerRouter;

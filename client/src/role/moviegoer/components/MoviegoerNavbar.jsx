@@ -18,6 +18,11 @@ import ThemeToggle from "../../../common/components/ThemeToggle";
 import { getCities } from "../../../service/cityService";
 import { updateUserLocation } from "../../../service/profileService";
 import useAuthStore from "../../../store/useAuthStore";
+import {
+  clearGuestCity,
+  getGuestCity,
+  setGuestCity,
+} from "../../../utils/guestCity";
 import CityPickerModal from "./CityPickerModal";
 import "./moviegoerNavbar.css";
 
@@ -39,7 +44,7 @@ function flattenCityList(stateGroups) {
       const name = String(cityDoc?.name ?? "").trim();
       if (!name) return;
       result.push({
-        id: cityDoc?._id ?? `${ stateName }-${ name }`,
+        id: cityDoc?._id ?? `${stateName}-${name}`,
         name,
         stateName,
       });
@@ -65,8 +70,8 @@ export default function MoviegoerNavbar({
   const [citiesLoading, setCitiesLoading] = useState(
     !Array.isArray(controlledCities)
   );
-  // Guest-only in-memory city (logged-in users always read/save from DB)
-  const [guestCity, setGuestCity] = useState("");
+  // Guest-only city persisted in localStorage (cleared automatically on login)
+  const [guestCity, setGuestCityState] = useState(() => getGuestCity());
 
   const [searchQuery, setSearchQuery] = useState("");
   const [cityModalOpen, setCityModalOpen] = useState(false);
@@ -126,7 +131,7 @@ export default function MoviegoerNavbar({
     e.preventDefault();
     const q = searchQuery.trim();
     setMobileMenuOpen(false);
-    navigate(q ? `/movies?q=${ encodeURIComponent(q) }` : "/movies");
+    navigate(q ? `/movies?q=${encodeURIComponent(q)}` : "/movies");
   };
 
   const handleLogoutClick = () => {
@@ -146,25 +151,28 @@ export default function MoviegoerNavbar({
     if (isLoggedIn) {
       try {
         await updateUserLocation(cityName);
+        clearGuestCity();
 
         setUser({
           ...user,
+          location: cityName,
           moviegoerProfile: {
             ...(user?.moviegoerProfile || {}),
             location: cityName,
           },
         });
 
-        toast.success(`City change to ${ cityName }.`);
+        toast.success(`City changed to ${cityName}.`);
       } catch (err) {
         toast.error(
           err?.response?.data?.message ||
-          err?.message ||
-          "Could not update city."
+            err?.message ||
+            "Could not update city."
         );
       }
     } else {
       setGuestCity(cityName);
+      setGuestCityState(cityName);
     }
 
     onSelectCity?.(cityName);
@@ -174,15 +182,15 @@ export default function MoviegoerNavbar({
     <>
       <header className="fz-header fz-glass no-print">
         <div className="container-xl fz-header-inner d-flex align-items-center justify-content-between gap-2 gap-xl-3">
-          {/* Left: Logo + City Modal Trigger */ }
+          {/* Left: Logo + City Modal Trigger */}
           <div className="d-flex align-items-center gap-2 gap-md-3 min-w-0">
             <Link
               to="/"
               className="fz-logo text-decoration-none d-inline-flex align-items-center gap-2 flex-shrink-0"
-              onClick={ () => setMobileMenuOpen(false) }
+              onClick={() => setMobileMenuOpen(false)}
             >
               <span className="fz-logo-mark" aria-hidden="true">
-                <Film size={ 18 } />
+                <Film size={18} />
                 <span className="fz-logo-dot" />
               </span>
               <span className="fw-bold fz-logo-text">
@@ -193,65 +201,65 @@ export default function MoviegoerNavbar({
             <button
               type="button"
               className="fz-city-btn d-none d-sm-inline-flex"
-              onClick={ () => setCityModalOpen(true) }
+              onClick={() => setCityModalOpen(true)}
               aria-haspopup="dialog"
-              aria-expanded={ cityModalOpen }
+              aria-expanded={cityModalOpen}
             >
               <MapPin
-                size={ 15 }
+                size={15}
                 className="fz-city-pin flex-shrink-0"
                 aria-hidden="true"
               />
               <span
                 className="text-truncate text-capitalize"
-                style={ { maxWidth: "110px" } }
+                style={{ maxWidth: "110px" }}
               >
-                { selectedCity || "Select City" }
+                {selectedCity || "Select City"}
               </span>
               <ChevronDown
-                size={ 14 }
+                size={14}
                 className="flex-shrink-0"
                 aria-hidden="true"
               />
             </button>
           </div>
 
-          {/* Center: Primary Navigation (lg+) */ }
+          {/* Center: Primary Navigation (lg+) */}
           <nav
             className="d-none d-lg-flex align-items-center gap-1"
             aria-label="Primary navigation"
           >
-            { NAV_LINKS.map((link) => (
+            {NAV_LINKS.map((link) => (
               <NavLink
-                key={ link.to }
-                to={ link.to }
-                className={ ({ isActive }) =>
-                  `fz-nav-link ${ isActive ? "is-active" : "" }`
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `fz-nav-link ${isActive ? "is-active" : ""}`
                 }
               >
-                { link.label }
+                {link.label}
               </NavLink>
-            )) }
+            ))}
           </nav>
 
-          {/* Search Bar (xl+) */ }
+          {/* Search Bar (xl+) */}
           <form
-            onSubmit={ handleSearchSubmit }
+            onSubmit={handleSearchSubmit}
             className="fz-search-bar d-none d-xl-block flex-grow-1"
             role="search"
           >
-            <Search size={ 15 } className="fz-search-icon" aria-hidden="true" />
+            <Search size={15} className="fz-search-icon" aria-hidden="true" />
             <input
               type="search"
-              value={ searchQuery }
-              onChange={ (e) => setSearchQuery(e.target.value) }
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search movies, theatres..."
               className="form-control form-control-sm fz-search-input"
               aria-label="Search movies or theatres"
             />
           </form>
 
-          {/* Right: Actions */ }
+          {/* Right: Actions */}
           <div className="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
             <ThemeToggle />
 
@@ -261,7 +269,7 @@ export default function MoviegoerNavbar({
               title="Search Movies"
               aria-label="Search Movies"
             >
-              <Search size={ 18 } aria-hidden="true" />
+              <Search size={18} aria-hidden="true" />
             </Link>
 
             <Link
@@ -270,7 +278,7 @@ export default function MoviegoerNavbar({
               title="Wishlist"
               aria-label="Wishlist"
             >
-              <Heart size={ 18 } aria-hidden="true" />
+              <Heart size={18} aria-hidden="true" />
             </Link>
 
             <Link
@@ -279,145 +287,145 @@ export default function MoviegoerNavbar({
               title="Notifications"
               aria-label="Notifications"
             >
-              <Bell size={ 18 } aria-hidden="true" />
-              { unreadNotifications > 0 && (
+              <Bell size={18} aria-hidden="true" />
+              {unreadNotifications > 0 && (
                 <span className="fz-notif-dot" aria-hidden="true" />
-              ) }
+              )}
             </Link>
 
-            {/* Auth / User Menu */ }
-            { isLoggedIn ? (
-              <div className="position-relative" ref={ userMenuRef }>
+            {/* Auth / User Menu */}
+            {isLoggedIn ? (
+              <div className="position-relative" ref={userMenuRef}>
                 <button
                   type="button"
                   className="fz-user-btn"
-                  onClick={ () => setUserMenuOpen((prev) => !prev) }
-                  aria-expanded={ userMenuOpen }
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  aria-expanded={userMenuOpen}
                   aria-haspopup="menu"
                 >
                   <span className="fz-user-avatar overflow-hidden">
-                    { avatarUrl ? (
+                    {avatarUrl ? (
                       <img
-                        src={ avatarUrl }
-                        alt={ displayName }
+                        src={avatarUrl}
+                        alt={displayName}
                         className="w-100 h-100 object-fit-cover"
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <User size={ 14 } aria-hidden="true" />
-                    ) }
+                      <User size={14} aria-hidden="true" />
+                    )}
                   </span>
                   <span
                     className="d-none d-md-inline small fw-semibold text-truncate"
-                    style={ { maxWidth: "90px" } }
+                    style={{ maxWidth: "90px" }}
                   >
-                    { firstName }
+                    {firstName}
                   </span>
                   <ChevronDown
-                    size={ 14 }
+                    size={14}
                     className="d-none d-md-inline"
                     aria-hidden="true"
                   />
                 </button>
 
-                { userMenuOpen && (
+                {userMenuOpen && (
                   <div className="fz-nav-dropdown is-end shadow-sm" role="menu">
                     <div
                       className="px-3 py-2 border-bottom"
-                      style={ { borderColor: "var(--fz-border)" } }
+                      style={{ borderColor: "var(--fz-border)" }}
                     >
                       <div className="fw-semibold small text-truncate">
-                        { displayName }
+                        {displayName}
                       </div>
-                      { user?.email && (
-                        <div className="fz-xs text-truncate">{ user.email }</div>
-                      ) }
+                      {user?.email && (
+                        <div className="fz-xs text-truncate">{user.email}</div>
+                      )}
                     </div>
                     <Link
                       to="/my-tickets"
                       className="fz-nav-dropdown-item"
-                      onClick={ () => setUserMenuOpen(false) }
+                      onClick={() => setUserMenuOpen(false)}
                       role="menuitem"
                     >
-                      <Ticket size={ 15 } aria-hidden="true" />
+                      <Ticket size={15} aria-hidden="true" />
                       <span>My Tickets</span>
                     </Link>
                     <Link
                       to="/wishlist"
                       className="fz-nav-dropdown-item"
-                      onClick={ () => setUserMenuOpen(false) }
+                      onClick={() => setUserMenuOpen(false)}
                       role="menuitem"
                     >
-                      <Heart size={ 15 } aria-hidden="true" />
+                      <Heart size={15} aria-hidden="true" />
                       <span>Wishlist</span>
                     </Link>
                     <Link
                       to="/profile"
                       className="fz-nav-dropdown-item"
-                      onClick={ () => setUserMenuOpen(false) }
+                      onClick={() => setUserMenuOpen(false)}
                       role="menuitem"
                     >
-                      <User size={ 15 } aria-hidden="true" />
+                      <User size={15} aria-hidden="true" />
                       <span>Profile</span>
                     </Link>
                     <div
                       className="border-top"
-                      style={ { borderColor: "var(--fz-border)" } }
+                      style={{ borderColor: "var(--fz-border)" }}
                     >
                       <button
                         type="button"
                         className="fz-nav-dropdown-item is-danger w-100 text-start"
-                        onClick={ handleLogoutClick }
+                        onClick={handleLogoutClick}
                         role="menuitem"
                       >
-                        <LogOut size={ 15 } aria-hidden="true" />
+                        <LogOut size={15} aria-hidden="true" />
                         <span>Logout</span>
                       </button>
                     </div>
                   </div>
-                ) }
+                )}
               </div>
             ) : (
               <Link
                 to="/login"
                 className="fz-btn-primary fz-btn-sm d-none d-sm-inline-flex"
               >
-                <User size={ 15 } aria-hidden="true" />
+                <User size={15} aria-hidden="true" />
                 <span>Sign In</span>
               </Link>
-            ) }
+            )}
 
-            {/* Mobile Hamburger (< lg) */ }
+            {/* Mobile Hamburger (< lg) */}
             <button
               type="button"
               className="fz-nav-icon-btn d-inline-flex d-lg-none"
-              onClick={ () => setMobileMenuOpen((prev) => !prev) }
-              aria-expanded={ mobileMenuOpen }
-              aria-label={ mobileMenuOpen ? "Close menu" : "Open menu" }
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             >
-              { mobileMenuOpen ? (
-                <X size={ 20 } aria-hidden="true" />
+              {mobileMenuOpen ? (
+                <X size={20} aria-hidden="true" />
               ) : (
-                <Menu size={ 20 } aria-hidden="true" />
-              ) }
+                <Menu size={20} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* Collapsible Mobile Drawer Panel (< lg) */ }
-        { mobileMenuOpen && (
+        {/* Collapsible Mobile Drawer Panel (< lg) */}
+        {mobileMenuOpen && (
           <div className="fz-mobile-menu d-lg-none border-top fz-slide-up">
             <div className="container-xl py-3 d-flex flex-column gap-3">
               <form
-                onSubmit={ handleSearchSubmit }
+                onSubmit={handleSearchSubmit}
                 className="position-relative"
                 role="search"
               >
-                <Search size={ 15 } className="fz-search-icon" aria-hidden="true" />
+                <Search size={15} className="fz-search-icon" aria-hidden="true" />
                 <input
                   type="search"
-                  value={ searchQuery }
-                  onChange={ (e) => setSearchQuery(e.target.value) }
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search movies, theatres..."
                   className="form-control fz-search-input"
                   aria-label="Search movies or theatres"
@@ -427,90 +435,90 @@ export default function MoviegoerNavbar({
               <button
                 type="button"
                 className="fz-city-btn w-100 justify-content-between d-sm-none"
-                onClick={ () => {
+                onClick={() => {
                   setMobileMenuOpen(false);
                   setCityModalOpen(true);
-                } }
+                }}
               >
                 <span className="d-inline-flex align-items-center gap-2 min-w-0">
                   <MapPin
-                    size={ 15 }
+                    size={15}
                     className="fz-city-pin flex-shrink-0"
                     aria-hidden="true"
                   />
                   <span className="text-truncate text-capitalize">
-                    { selectedCity || "Select City" }
+                    {selectedCity || "Select City"}
                   </span>
                 </span>
-                <ChevronDown size={ 14 } className="flex-shrink-0" aria-hidden="true" />
+                <ChevronDown size={14} className="flex-shrink-0" aria-hidden="true" />
               </button>
 
               <nav
                 className="d-flex flex-column gap-1"
                 aria-label="Mobile navigation"
               >
-                { NAV_LINKS.map((link) => (
+                {NAV_LINKS.map((link) => (
                   <NavLink
-                    key={ link.to }
-                    to={ link.to }
-                    onClick={ () => setMobileMenuOpen(false) }
-                    className={ ({ isActive }) =>
-                      `fz-nav-link ${ isActive ? "is-active" : "" }`
+                    key={link.to}
+                    to={link.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `fz-nav-link ${isActive ? "is-active" : ""}`
                     }
                   >
-                    { link.label }
+                    {link.label}
                   </NavLink>
-                )) }
+                ))}
                 <NavLink
                   to="/wishlist"
-                  onClick={ () => setMobileMenuOpen(false) }
-                  className={ ({ isActive }) =>
-                    `fz-nav-link d-sm-none ${ isActive ? "is-active" : "" }`
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `fz-nav-link d-sm-none ${isActive ? "is-active" : ""}`
                   }
                 >
-                  <Heart size={ 16 } aria-hidden="true" />
+                  <Heart size={16} aria-hidden="true" />
                   <span>Wishlist</span>
                 </NavLink>
                 <NavLink
                   to="/notifications"
-                  onClick={ () => setMobileMenuOpen(false) }
-                  className={ ({ isActive }) =>
-                    `fz-nav-link d-sm-none ${ isActive ? "is-active" : "" }`
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `fz-nav-link d-sm-none ${isActive ? "is-active" : ""}`
                   }
                 >
-                  <Bell size={ 16 } aria-hidden="true" />
+                  <Bell size={16} aria-hidden="true" />
                   <span>Notifications</span>
-                  { unreadNotifications > 0 && (
+                  {unreadNotifications > 0 && (
                     <span className="fz-mobile-badge ms-auto">
-                      { unreadNotifications }
+                      {unreadNotifications}
                     </span>
-                  ) }
+                  )}
                 </NavLink>
               </nav>
 
-              { !isLoggedIn && (
+              {!isLoggedIn && (
                 <Link
                   to="/login"
                   className="fz-btn-primary w-100 d-sm-none"
-                  onClick={ () => setMobileMenuOpen(false) }
+                  onClick={() => setMobileMenuOpen(false)}
                 >
-                  <User size={ 16 } aria-hidden="true" />
+                  <User size={16} aria-hidden="true" />
                   <span>Sign In</span>
                 </Link>
-              ) }
+              )}
             </div>
           </div>
-        ) }
+        )}
       </header>
 
       <CityPickerModal
-        key={ cityModalOpen ? "city-modal-open" : "city-modal-closed" }
-        open={ cityModalOpen }
-        cities={ cities }
-        loading={ citiesLoading }
-        selectedCity={ selectedCity }
-        onSelect={ handleCityPick }
-        onClose={ () => setCityModalOpen(false) }
+        key={cityModalOpen ? "city-modal-open" : "city-modal-closed"}
+        open={cityModalOpen}
+        cities={cities}
+        loading={citiesLoading}
+        selectedCity={selectedCity}
+        onSelect={handleCityPick}
+        onClose={() => setCityModalOpen(false)}
       />
     </>
   );

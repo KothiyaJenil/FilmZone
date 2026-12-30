@@ -1,4 +1,6 @@
-import { Schema, model } from "mongoose";
+import mongoose from "mongoose";
+
+const { Schema, model } = mongoose;
 
 const castSchema = new Schema(
   {
@@ -12,13 +14,13 @@ const castSchema = new Schema(
       trim: true,
       default: "",
     },
-    profileURI: {
+    profile: {
       type: String,
       trim: true,
       default: null,
     },
   },
-  { _id: false },
+  { _id: false }
 );
 
 const ratingSchema = new Schema(
@@ -52,13 +54,11 @@ const movieSchema = new Schema(
       sparse: true,
       index: true,
     },
-
     title: {
       type: String,
       required: true,
       trim: true,
     },
-
     slug: {
       type: String,
       required: true,
@@ -66,98 +66,80 @@ const movieSchema = new Schema(
       lowercase: true,
       trim: true,
     },
-
     description: {
       type: String,
       trim: true,
       default: "",
     },
-
     posterUrl: {
       type: String,
       default: null,
     },
-
     backdropUrl: {
       type: String,
       default: null,
     },
-
     trailerUrl: {
       type: String,
       default: null,
     },
-
     durationMinutes: {
       type: Number,
       min: 1,
       required: true,
     },
-
     releaseDate: {
       type: Date,
       required: true,
     },
-
     certification: {
       type: String,
       trim: true,
       default: "Not Rated",
     },
-
     originalLanguage: {
       type: String,
       required: true,
       trim: true,
     },
-
     languages: {
       type: [String],
       default: [],
     },
-
     genres: {
       type: [String],
       default: [],
     },
-
     formats: {
       type: [String],
       default: [],
     },
-
     rating: {
       type: ratingSchema,
       default: () => ({}),
     },
-
     director: {
       type: String,
       trim: true,
       default: "",
     },
-
     cast: {
       type: [castSchema],
       default: [],
     },
-
     status: {
       type: String,
       enum: ["upcoming", "now-showing", "released", "archived"],
       default: "upcoming",
     },
-
     isFeatured: {
       type: Boolean,
       default: false,
     },
-
     isRecommended: {
       type: Boolean,
       default: false,
     },
-
     source: {
       type: String,
       enum: ["tmdb", "manual"],
@@ -169,7 +151,6 @@ const movieSchema = new Schema(
     versionKey: false,
   }
 );
-
 
 movieSchema.index({ title: "text", description: "text" });
 movieSchema.index({ status: 1, releaseDate: 1 });
