@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  Building2,
   Database,
   Film,
   IndianRupee,
@@ -36,19 +35,10 @@ export const SITE_ADMIN_NAV_ITEMS = [
       "Search, filter, inspect booking history, and activate or deactivate moviegoer accounts.",
   },
   {
-    key: "theatres",
-    section: "OPERATIONS",
-    label: "Theatre Management",
-    route: "/site-admin/theatres",
-    icon: Building2,
-    description:
-      "Manage registered theatres, managers, screens, seating, booking stats, and approval history.",
-  },
-  {
     key: "approvals",
     section: "OPERATIONS",
-    label: "Theatre Approvals",
-    route: "/site-admin/approvals",
+    label: "Theatre management",
+    route: "/site-admin/management",
     icon: BadgeCheck,
     badgeKey: "pendingApprovals",
     description:

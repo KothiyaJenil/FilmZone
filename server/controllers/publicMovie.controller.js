@@ -1,5 +1,7 @@
 import Movie from "../models/movie.model.js";
-import { ApiResponse } from "../utils/ApiResponse.js";
+import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
+import Theater from "../models/theatre.model.js";
+import Show from "../models/show.model.js";
 
 const SORT_MAP = {
   latest: { releaseDate: -1 },
@@ -119,6 +121,158 @@ export const getHomeMovies = async (req, res, next) => {
         nowShowing,
         recommended,
         upcoming,
+      })
+    );
+  } catch (error) {
+    next(error);
+  }
+};
+
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const getTodayDateStr = () => {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${ y }-${ m }-${ d }`;
+};
+
+// GET /api/moviegoer/movies/:slug?city=...&date=YYYY-MM-DD
+export const getPublicMovieDetails = async (req, res, next) => {
+  try {
+    const rawSlug = String(req.params.slug || "").trim().toLowerCase();
+    if (!rawSlug) {
+      throw new ApiError(400, "Movie slug is required.");
+    }
+
+    const movie = await Movie.findOne({
+      slug: rawSlug,
+      status: { $ne: "archived" },
+    }).lean();
+
+    if (!movie) {
+      throw new ApiError(404, "Movie not found.");
+    }
+
+    // City precedence: logged-in DB city -> ?city query param
+    const dbCity = String(
+      req.user?.moviegoerProfile?.location || ""
+    ).trim();
+    const queryCity = String(req.query.city || "").trim();
+    const resolvedCity = dbCity || queryCity;
+
+    const todayStr = getTodayDateStr();
+    let availableDates = [];
+    let selectedDate = "";
+    let theatersWithShows = [];
+    let showLanguages = [];
+    let showFormats = [];
+
+    if (resolvedCity) {
+      const theaterFilter = {
+        status: "approved",
+        city: { $regex: `^${ escapeRegex(resolvedCity) }$`, $options: "i" },
+      };
+
+      const cityTheaters = await Theater.find(theaterFilter)
+        .select(
+          "theatreName address city state pincode totalScreens amenities"
+        )
+        .lean();
+
+      if (cityTheaters.length > 0) {
+        const theaterIds = cityTheaters.map((t) => t._id);
+
+        const allUpcomingShows = await Show.find({
+          movie: movie._id,
+          theater: { $in: theaterIds },
+          status: "active",
+          showDate: { $gte: todayStr },
+        })
+          .sort({ showDate: 1, startMinutes: 1 })
+          .populate("screen", "name screenNumber soundSystem totalSeats")
+          .lean();
+
+        const dateSet = new Set();
+        const langSet = new Set();
+        const formatSet = new Set();
+
+        for (const s of allUpcomingShows) {
+          dateSet.add(s.showDate);
+          if (s.language) langSet.add(s.language);
+          if (s.format) formatSet.add(s.format);
+        }
+
+        availableDates = Array.from(dateSet).sort();
+        showLanguages = Array.from(langSet).sort();
+        showFormats = Array.from(formatSet).sort();
+
+        const requestedDate = String(req.query.date || "").trim();
+        selectedDate =
+          requestedDate && dateSet.has(requestedDate)
+            ? requestedDate
+            : availableDates[0] || "";
+
+        if (selectedDate) {
+          const theaterMap = new Map(
+            cityTheaters.map((t) => [String(t._id), t])
+          );
+          const grouped = new Map();
+
+          for (const show of allUpcomingShows) {
+            if (show.showDate !== selectedDate) continue;
+            const tid = String(show.theater);
+            const theaterDoc = theaterMap.get(tid);
+            if (!theaterDoc) continue;
+
+            if (!grouped.has(tid)) {
+              grouped.set(tid, { theater: theaterDoc, shows: [] });
+            }
+            grouped.get(tid).shows.push(show);
+          }
+
+          theatersWithShows = Array.from(grouped.values()).sort((a, b) =>
+            a.theater.theatreName.localeCompare(b.theater.theatreName)
+          );
+        }
+      }
+    }
+
+    // Similar movies (matching genre or original language)
+    const similarOr = [];
+    if (Array.isArray(movie.genres) && movie.genres.length > 0) {
+      similarOr.push({ genres: { $in: movie.genres } });
+    }
+    if (movie.originalLanguage) {
+      similarOr.push({ originalLanguage: movie.originalLanguage });
+    }
+
+    const similarMovies =
+      similarOr.length > 0
+        ? await Movie.find({
+          _id: { $ne: movie._id },
+          status: { $ne: "archived" },
+          $or: similarOr,
+        })
+          .sort({ "rating.filmZoneRating": -1, releaseDate: -1 })
+          .limit(4)
+          .select(
+            "title slug posterUrl durationMinutes releaseDate certification originalLanguage genres formats rating status"
+          )
+          .lean()
+        : [];
+
+    return res.status(200).json(
+      new ApiResponse(200, "Movie details fetched successfully.", {
+        movie,
+        city: resolvedCity,
+        availableDates,
+        selectedDate,
+        showLanguages,
+        showFormats,
+        theatersWithShows,
+        similarMovies,
       })
     );
   } catch (error) {

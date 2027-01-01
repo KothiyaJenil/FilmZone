@@ -39,3 +39,11 @@ export const deleteMovie = async (movieId) => {
   const res = await api.delete(`${ BASE_PATH }/${ encodeURIComponent(movieId) }`);
   return res.data;
 };
+
+export const getPublicMovieDetails = async (slug, params = {}) => {
+  const res = await api.get(
+    `/moviegoer/movies/${ encodeURIComponent(slug) }`,
+    { params }
+  );
+  return res.data;
+};

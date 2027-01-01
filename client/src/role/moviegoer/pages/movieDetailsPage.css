@@ -1,0 +1,255 @@
+/* ==========================================================================
+   FILMZONE MOVIEGOER — MOVIE DETAILS PAGE
+   ========================================================================== */
+
+.fz-md-hero {
+  position: relative;
+  overflow: hidden;
+  background: #120e21;
+  border-bottom: 1px solid var(--fz-border);
+}
+
+.fz-md-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) saturate(1.15);
+  transform: scale(1.08);
+  opacity: 0.42;
+}
+
+.fz-md-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 14, 33, 0.72) 0%,
+    rgba(18, 14, 33, 0.88) 65%,
+    rgba(18, 14, 33, 0.96) 100%
+  );
+}
+
+.fz-md-back-link {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.fz-md-back-link:hover {
+  color: #ffffff;
+}
+
+.fz-md-poster-wrap {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  background: #1d1733;
+}
+
+.fz-md-poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fz-md-poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.fz-md-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.fz-md-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.fz-md-pill-accent {
+  background: var(--fz-purple);
+  border-color: var(--fz-purple);
+}
+
+.fz-md-rating-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(246, 196, 83, 0.18);
+  border: 1px solid rgba(246, 196, 83, 0.45);
+  color: #f6c453;
+  font-size: 0.9rem;
+}
+
+.fz-md-genre-tag {
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.fz-md-btn-trailer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.fz-md-btn-trailer:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Cast cards */
+.fz-md-cast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.fz-md-cast-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--fz-border);
+  background: var(--fz-purple-soft);
+  color: var(--fz-purple);
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fz-md-cast-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Date pills */
+.fz-md-date-pill {
+  min-width: 72px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--fz-border);
+  background: var(--fz-surface);
+  color: var(--fz-text);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.fz-md-date-pill:hover {
+  border-color: var(--fz-purple);
+}
+
+.fz-md-date-pill.is-active {
+  background: var(--fz-purple);
+  border-color: var(--fz-purple);
+  color: #ffffff;
+}
+
+.fz-md-date-day {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.fz-md-date-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Showtime buttons */
+.fz-md-show-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 14px;
+  min-width: 104px;
+  border-radius: 9px;
+  border: 1px solid var(--fz-purple);
+  background: var(--fz-surface);
+  color: var(--fz-purple);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.fz-md-show-btn:hover {
+  background: var(--fz-purple);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.fz-md-show-meta {
+  font-size: 0.68rem;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* Trailer Modal */
+.fz-md-trailer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(12, 9, 22, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fz-md-trailer-dialog {
+  width: 100%;
+  max-width: 880px;
+  background: var(--fz-surface);
+  border: 1px solid var(--fz-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}

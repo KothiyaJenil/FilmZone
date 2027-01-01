@@ -30,6 +30,7 @@ import SiteAdminDashboardPage from "../role/siteAdmin/pages/SiteAdminDashboardPa
 import LanguagesPage from "../role/siteAdmin/pages/LanguagesPage";
 import GenresPage from "../role/siteAdmin/pages/GenresPage";
 import FormatsPage from "../role/siteAdmin/pages/FormatsPage";
+import MovieDetailsPage from "../role/moviegoer/pages/MovieDetailsPage";
 
 
 export const appRouter = createBrowserRouter([
@@ -51,7 +52,7 @@ export const appRouter = createBrowserRouter([
         children: [
           { path: "/", element: <HomePage /> },
           { path: "/movies", element: <MoviesPage /> },
-          { path: "/movies/:id", element: <h1>movies:id</h1> },
+          {path: "movies/:slug",element: <MovieDetailsPage />,},
           { path: "/theatres", element: <MoviegoerTheatersPage /> },
           { path: "theaters/:theaterId", element: <TheaterDetailPage /> },
           { path: "/about", element: <AboutPage /> },
@@ -128,7 +129,7 @@ export const appRouter = createBrowserRouter([
           { path: "master-data/genres", element: <GenresPage /> },
           { path: "master-data/formats", element: <FormatsPage /> },
           {
-            path: "approvals",
+            path: "management",
             element: <TheaterApprovalsPage />,
           },
         ],
