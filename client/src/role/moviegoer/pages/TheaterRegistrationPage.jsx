@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import {Building2,CheckCircle2,FileText,MapPin,Send,Sparkles,User,} from "lucide-react";
+import { Building2, CheckCircle2, FileText, MapPin, Send, Sparkles, User, } from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "react-toastify";
 import { getCities } from "../../../service/cityService";
@@ -144,6 +144,16 @@ export default function TheaterRegistrationPage() {
     }
     if (!/^[0-9+\-\s]{7,15}$/.test(form.contactPhone.trim())) {
       next.contactPhone = "Enter a valid phone number.";
+    }
+
+    const gst = form.gstNumber.trim().toUpperCase();
+    if (!gst) {
+      next.gstNumber = "GST number is required.";
+    } else if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gst)) {
+      next.gstNumber = "Enter a valid 15-character GST number (e.g., 24ABCDE1234F1Z5).";
+    }
+    if (!form.licenseNumber.trim()) {
+      next.licenseNumber = "Cinema license number is required.";
     }
     return next;
   };
@@ -527,32 +537,43 @@ export default function TheaterRegistrationPage() {
           <div className="row g-3">
             <div className="col-12 col-md-6">
               <label htmlFor="tr-gst" className="form-label small fw-semibold mb-1">
-                GST Number <span className="fz-xs fw-normal">(Optional)</span>
+                GST Number
               </label>
               <input
                 id="tr-gst"
                 type="text"
-                className="form-control text-uppercase"
+                maxLength={ 15 }
+                className={ `form-control text-uppercase ${ errors.gstNumber ? "is-invalid" : ""
+                  }` }
                 value={ form.gstNumber }
                 onChange={ handleChange("gstNumber") }
                 placeholder="e.g., 24ABCDE1234F1Z5"
                 disabled={ submitting }
+                required
               />
+              { errors.gstNumber && (
+                <div className="invalid-feedback">{ errors.gstNumber }</div>
+              ) }
             </div>
 
             <div className="col-12 col-md-6">
               <label htmlFor="tr-lic" className="form-label small fw-semibold mb-1">
-                Cinema License No. <span className="fz-xs fw-normal">(Optional)</span>
+                Cinema License No.
               </label>
               <input
                 id="tr-lic"
                 type="text"
-                className="form-control"
+                className={ `form-control ${ errors.licenseNumber ? "is-invalid" : ""
+                  }` }
                 value={ form.licenseNumber }
                 onChange={ handleChange("licenseNumber") }
                 placeholder="Enter license or registration number"
                 disabled={ submitting }
+                required
               />
+              { errors.licenseNumber && (
+                <div className="invalid-feedback">{ errors.licenseNumber }</div>
+              ) }
             </div>
           </div>
         </section>

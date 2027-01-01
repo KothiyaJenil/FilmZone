@@ -61,7 +61,7 @@ export default function MoviegoerFooter() {
             <h4 className="fz-footer-heading mb-3">Explore</h4>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
               <li>
-                <Link to="/" className="fz-footer-link">
+                <Link to="/about" className="fz-footer-link">
                   About FilmZone
                 </Link>
               </li>

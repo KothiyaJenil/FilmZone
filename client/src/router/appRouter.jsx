@@ -1,6 +1,5 @@
 import { createBrowserRouter, Navigate } from "react-router";
 
-
 import GuestRoute from "./GuestRoute";
 import ProtectedRoute from "./ProtectedRoute";
 import LoginPage from "../common/pages/LoginPage";
@@ -25,7 +24,9 @@ import TheaterMoviesPage from "../role/theaterAdmin/pages/TheaterMoviesPage";
 import TheaterShowsPage from "../role/theaterAdmin/pages/TheaterShowsPage";
 import TheaterDetailPage from "../role/moviegoer/pages/TheaterDetailPage";
 import MoviegoerTheatersPage from "../role/moviegoer/pages/MoviegoerTheatersPage";
-
+import AboutPage from "../role/moviegoer/pages/AboutPage";
+import TheaterAdminDashboardPage from "../role/theaterAdmin/pages/TheaterAdminDashboardPage";
+import SiteAdminDashboardPage from "../role/siteAdmin/pages/SiteAdminDashboardPage";
 
 
 export const appRouter = createBrowserRouter([
@@ -50,6 +51,7 @@ export const appRouter = createBrowserRouter([
           { path: "/movies/:id", element: <h1>movies:id</h1> },
           { path: "/theatres", element: <MoviegoerTheatersPage /> },
           { path: "theaters/:theaterId", element: <TheaterDetailPage /> },
+          { path: "/about", element: <AboutPage /> },
         ],
       },
     ],
@@ -70,7 +72,6 @@ export const appRouter = createBrowserRouter([
     ],
   },
 
-
   {
     path: "/theater-admin",
     element: <ProtectedRoute allowedRoles={ ["THEATER_ADMIN"] } />,
@@ -78,54 +79,56 @@ export const appRouter = createBrowserRouter([
       {
         element: <TheaterLayout />,
         children: [
-          { path: "dashboard", element: <TempProfile /> },
+          { path: "dashboard", element: <TheaterAdminDashboardPage /> },
           { path: "profile", element: <TheaterProfilePage /> },
-          { path: "screens", element: <ScreensPage />, },
+          { path: "screens", element: <ScreensPage /> },
           {
-            path: "screens/:screenId/layout", element: <SeatLayoutDesignerPage />,
+            path: "screens/:screenId/layout",
+            element: <SeatLayoutDesignerPage />,
           },
           { path: "movies", element: <TheaterMoviesPage /> },
           { path: "shows", element: <TheaterShowsPage /> },
         ],
-      }
-    ]
+      },
+    ],
   },
 
   {
     path: "/site-admin",
     element: <ProtectedRoute allowedRoles={ ["SITE_ADMIN"] } />,
-    children: [{
-      element: <SiteAdminLayout />,
-      children: [
-        { path: "dashboard", element: <TempProfile /> },
-        {
-          path: "movies",
-          element: <SiteMoviesPage />,
-        },
-        {
-          path: "movies/add",
-          element: <MovieFormPage />,
-        },
-        {
-          path: "movies/edit/:movieId",
-          element: <MovieFormPage />,
-        },
-        {
-          path: "master-data",
-          element: <Navigate to="/site-admin/master-data/cities" replace />,
-        },
-        {
-          path: "master-data/cities",
-          element: <CitiesPage />,
-        },
-        {
-          path: "approvals",
-          element: <TheaterApprovalsPage />,
-        },
-      ],
-    }]
+    children: [
+      {
+        element: <SiteAdminLayout />,
+        children: [
+          { path: "dashboard", element: <SiteAdminDashboardPage /> },
+          {
+            path: "movies",
+            element: <SiteMoviesPage />,
+          },
+          {
+            path: "movies/add",
+            element: <MovieFormPage />,
+          },
+          {
+            path: "movies/edit/:movieId",
+            element: <MovieFormPage />,
+          },
+          {
+            path: "master-data",
+            element: <Navigate to="/site-admin/master-data/cities" replace />,
+          },
+          {
+            path: "master-data/cities",
+            element: <CitiesPage />,
+          },
+          {
+            path: "approvals",
+            element: <TheaterApprovalsPage />,
+          },
+        ],
+      },
+    ],
   },
 
-  { path: '*', element: <NotFound /> },
-
-])
+  { path: "*", element: <NotFound /> },
+]);

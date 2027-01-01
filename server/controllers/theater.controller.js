@@ -43,6 +43,18 @@ export const registerTheater = AsyncHandler(async (req, res) => {
     );
   }
 
+  const cleanedGst = String(gstNumber || "").trim().toUpperCase();
+  const cleanedLicense = String(licenseNumber || "").trim();
+
+  if (!cleanedGst) {
+    throw new ApiError(400, "GST number is required");
+  }
+  if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(cleanedGst)) {
+    throw new ApiError(400, "Please enter a valid 15-character GST number");
+  }
+  if (!cleanedLicense) {
+    throw new ApiError(400, "Cinema license number is required");
+  }
 
   const theater = await Theater.create({
     theatreName,
@@ -57,8 +69,8 @@ export const registerTheater = AsyncHandler(async (req, res) => {
     contactEmail,
     contactPhone,
     amenities: Array.isArray(amenities) ? amenities : [],
-    gstNumber,
-    licenseNumber,
+    gstNumber: cleanedGst,
+    licenseNumber: cleanedLicense,
     owner: req.user._id,
     status: "pending",
   });
@@ -353,10 +365,17 @@ export const updateMyTheaterProfile = AsyncHandler(async (req, res) => {
       : [];
   }
   if (gstNumber !== undefined) {
-    theater.gstNumber = String(gstNumber).trim().toUpperCase();
+    const val = String(gstNumber).trim().toUpperCase();
+    if (!val) throw new ApiError(400, "GST number is required");
+    if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(val)) {
+      throw new ApiError(400, "Please enter a valid 15-character GST number");
+    }
+    theater.gstNumber = val;
   }
   if (licenseNumber !== undefined) {
-    theater.licenseNumber = String(licenseNumber).trim();
+    const val = String(licenseNumber).trim();
+    if (!val) throw new ApiError(400, "Cinema license number is required");
+    theater.licenseNumber = val;
   }
 
   await theater.save();

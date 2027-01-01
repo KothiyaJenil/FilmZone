@@ -1,7 +1,7 @@
 import api from "./api";
 
 const MOVIEGOER_BASE_PATH = "/moviegoer/theater/";
-const SITE_ADMIN_BASE_PATH = "/site-admin/theater/";
+const SITE_ADMIN_BASE_PATH = "/site-admin/theaters/";
 
 export async function submitTheaterRegistration(payload) {
   const res = await api.post(`${ MOVIEGOER_BASE_PATH }theater-registration`, payload);

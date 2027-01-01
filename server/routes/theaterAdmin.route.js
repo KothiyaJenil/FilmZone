@@ -11,11 +11,12 @@ import {
 import { authorize, protect } from "../middleware/auth.middleware.js";
 import theaterScreenRoute from "./theaterAdminRouts/theaterScreen.route.js";
 import theaterSHowRouter from "./theaterAdminRouts/theaterShowRoute.js";
+import { getTheaterAdminDashboard } from "../controllers/dashboard.controller.js";
 
 const theaterAdminRouter = Router();
 
 theaterAdminRouter.use(protect, authorize("THEATER_ADMIN"));
-
+theaterAdminRouter.get("/dashboard", getTheaterAdminDashboard);
 theaterAdminRouter
   .route("/profile")
   .get(getMyTheaterProfile)

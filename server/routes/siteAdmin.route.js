@@ -7,16 +7,19 @@ import {
 } from "../controllers/theater.controller.js";
 import { authorize, protect } from "../middleware/auth.middleware.js";
 import { cityRoute } from "./siteAdminRoutes/cities.route.js";
+import { getSiteAdminDashboard } from "../controllers/dashboard.controller.js";
+import siteAdminTheaterRouter from "./siteAdminRoutes/siteAdminTheater.router.js";
+import siteMovieRouter from "./siteAdminRoutes/movies.route.js";
 
-const siteAdminTheaterRouter = Router();
+const siteAdminRouter = Router();
 
-siteAdminTheaterRouter.use("/cities", cityRoute)
+siteAdminRouter.use("/cities", cityRoute)
 
-siteAdminTheaterRouter.use(protect, authorize("SITE_ADMIN"));
+siteAdminRouter.use(protect, authorize("SITE_ADMIN"));
+siteAdminRouter.get("/dashboard", getSiteAdminDashboard)
 
-siteAdminTheaterRouter.get("/theater-approvals", getTheaterApprovals);
-siteAdminTheaterRouter.patch("/theater-approvals/:id/approve", approveTheater);
-siteAdminTheaterRouter.patch("/theater-approvals/:id/reject-theater", rejectTheater);
-siteAdminTheaterRouter.patch("/theater-approvals/:id/suspend-theater", suspendTheater);
+siteAdminRouter.use("/movies", siteMovieRouter)
+siteAdminRouter.use("/theaters", siteAdminTheaterRouter)
 
-export default siteAdminTheaterRouter;
+
+export default siteAdminRouter;
