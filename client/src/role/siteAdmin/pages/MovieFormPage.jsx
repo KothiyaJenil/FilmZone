@@ -8,9 +8,9 @@ import {
   getMovieById,
   updateMovie,
 } from "../../../service/movieService";
+import { getMasterItems } from "../../../service/masterDataService";
 import "./movies.css";
 
-const ALL_FORMATS = ["2D", "3D", "IMAX 2D", "IMAX 3D", "4DX", "Dolby Atmos"];
 const CERTIFICATIONS = ["Not Rated", "U", "UA", "A", "S"];
 
 const toSlug = (text) =>
@@ -20,6 +20,21 @@ const toSlug = (text) =>
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
+
+const mergeUnique = (masterNames, selectedNames) => {
+  const seen = new Set();
+  const list = [];
+  for (const raw of [...masterNames, ...selectedNames]) {
+    const val = String(raw || "").trim();
+    if (!val) continue;
+    const key = val.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      list.push(val);
+    }
+  }
+  return list;
+};
 
 const INITIAL_FORM = {
   title: "",
@@ -51,63 +66,87 @@ export default function MovieFormPage() {
 
   const [form, setForm] = useState(INITIAL_FORM);
   const [slugTouched, setSlugTouched] = useState(false);
-  const [loading, setLoading] = useState(isEdit);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  const [langInput, setLangInput] = useState("");
-  const [genreInput, setGenreInput] = useState("");
+  const [master, setMaster] = useState({
+    languages: [],
+    genres: [],
+    formats: [],
+  });
 
   useEffect(() => {
-    if (!isEdit) return;
-
     let active = true;
 
-    getMovieById(movieId)
-      .then((res) => {
-        if (!active) return;
-        const m = res?.data?.movie;
-        if (!m) throw new Error("Movie not found.");
+    const requests = [
+      getMasterItems("languages", { status: "active" }),
+      getMasterItems("genres", { status: "active" }),
+      getMasterItems("formats", { status: "active" }),
+    ];
 
-        setForm({
-          title: m.title || "",
-          slug: m.slug || "",
-          description: m.description || "",
-          durationMinutes: m.durationMinutes ?? "",
-          releaseDate: m.releaseDate
-            ? new Date(m.releaseDate).toISOString().slice(0, 10)
-            : "",
-          certification: m.certification || "Not Rated",
-          originalLanguage: m.originalLanguage || "",
-          languages: Array.isArray(m.languages) ? m.languages : [],
-          genres: Array.isArray(m.genres) ? m.genres : [],
-          formats: Array.isArray(m.formats) ? m.formats : [],
-          director: m.director || "",
-          cast: Array.isArray(m.cast)
-            ? m.cast.map((c) => ({
+    if (isEdit) {
+      requests.push(getMovieById(movieId));
+    }
+
+    Promise.all(requests)
+      .then(([langRes, genreRes, formatRes, movieRes]) => {
+        if (!active) return;
+
+        setMaster({
+          languages: (langRes?.data?.items || []).map((i) => i.name),
+          genres: (genreRes?.data?.items || []).map((i) => i.name),
+          formats: (formatRes?.data?.items || []).map((i) => i.name),
+        });
+
+        if (isEdit && movieRes) {
+          const m = movieRes?.data?.movie;
+          if (!m) throw new Error("Movie not found.");
+
+          setForm({
+            title: m.title || "",
+            slug: m.slug || "",
+            description: m.description || "",
+            durationMinutes: m.durationMinutes ?? "",
+            releaseDate: m.releaseDate
+              ? new Date(m.releaseDate).toISOString().slice(0, 10)
+              : "",
+            certification: m.certification || "Not Rated",
+            originalLanguage: m.originalLanguage || "",
+            languages: Array.isArray(m.languages) ? m.languages : [],
+            genres: Array.isArray(m.genres) ? m.genres : [],
+            formats: Array.isArray(m.formats) ? m.formats : [],
+            director: m.director || "",
+            cast: Array.isArray(m.cast)
+              ? m.cast.map((c) => ({
                 name: c.name || "",
                 characterName: c.characterName || "",
                 profile: c.profile || "",
               }))
-            : [],
-          posterUrl: m.posterUrl || "",
-          backdropUrl: m.backdropUrl || "",
-          trailerUrl: m.trailerUrl || "",
-          status: m.status || "upcoming",
-          isFeatured: Boolean(m.isFeatured),
-          isRecommended: Boolean(m.isRecommended),
-          rating: m.rating || {
-            tmdbRating: 0,
-            filmZoneRating: 0,
-            reviewCount: 0,
-          },
-          source: m.source || "manual",
-        });
-        setSlugTouched(true);
+              : [],
+            posterUrl: m.posterUrl || "",
+            backdropUrl: m.backdropUrl || "",
+            trailerUrl: m.trailerUrl || "",
+            status: m.status || "upcoming",
+            isFeatured: Boolean(m.isFeatured),
+            isRecommended: Boolean(m.isRecommended),
+            rating: m.rating || {
+              tmdbRating: 0,
+              filmZoneRating: 0,
+              reviewCount: 0,
+            },
+            source: m.source || "manual",
+          });
+          setSlugTouched(true);
+        }
       })
       .catch((err) => {
         if (!active) return;
-        toast.error(err?.response?.data?.message || "Failed to load movie.");
-        navigate("/site-admin/movies");
+        toast.error(
+          err?.response?.data?.message ||
+          err?.message ||
+          "Failed to load form data."
+        );
+        if (isEdit) navigate("/site-admin/movies");
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -117,6 +156,26 @@ export default function MovieFormPage() {
       active = false;
     };
   }, [isEdit, movieId, navigate]);
+
+  // Keep existing values selectable even if a master item was deactivated later
+  const languageOptions = useMemo(
+    () =>
+      mergeUnique(master.languages, [
+        form.originalLanguage,
+        ...form.languages,
+      ]),
+    [master.languages, form.originalLanguage, form.languages]
+  );
+
+  const genreOptions = useMemo(
+    () => mergeUnique(master.genres, form.genres),
+    [master.genres, form.genres]
+  );
+
+  const formatOptions = useMemo(
+    () => mergeUnique(master.formats, form.formats),
+    [master.formats, form.formats]
+  );
 
   const missingFields = useMemo(() => {
     const missing = [];
@@ -144,33 +203,29 @@ export default function MovieFormPage() {
     }));
   };
 
-  const handleAddChip = (key, value, clearInput) => {
-    const cleaned = value.trim();
-    if (!cleaned) return;
+  const handleOriginalLanguageChange = (value) => {
     setForm((prev) => {
-      const exists = prev[key].some(
-        (item) => item.toLowerCase() === cleaned.toLowerCase()
-      );
-      if (exists) return prev;
-      return { ...prev, [key]: [...prev[key], cleaned] };
+      const nextLanguages = value
+        ? mergeUnique([value], prev.languages)
+        : prev.languages;
+      return {
+        ...prev,
+        originalLanguage: value,
+        languages: nextLanguages,
+      };
     });
-    clearInput("");
   };
 
-  const handleRemoveChip = (key, index) => {
-    setForm((prev) => ({
-      ...prev,
-      [key]: prev[key].filter((_, i) => i !== index),
-    }));
-  };
-
-  const handleToggleFormat = (fmt) => {
-    setForm((prev) => ({
-      ...prev,
-      formats: prev.formats.includes(fmt)
-        ? prev.formats.filter((item) => item !== fmt)
-        : [...prev.formats, fmt],
-    }));
+  const handleToggleItem = (key, value) => {
+    setForm((prev) => {
+      const exists = prev[key].includes(value);
+      return {
+        ...prev,
+        [key]: exists
+          ? prev[key].filter((item) => item !== value)
+          : [...prev[key], value],
+      };
+    });
   };
 
   const handleAddCast = () => {
@@ -199,7 +254,7 @@ export default function MovieFormPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (missingFields.length > 0) {
-      toast.warning(`Please complete: ${missingFields.join(", ")}`);
+      toast.warning(`Please complete: ${ missingFields.join(", ") }`);
       return;
     }
 
@@ -213,7 +268,7 @@ export default function MovieFormPage() {
         releaseDate: form.releaseDate,
         certification: form.certification,
         originalLanguage: form.originalLanguage.trim(),
-        languages: form.languages,
+        languages: mergeUnique([form.originalLanguage], form.languages),
         genres: form.genres,
         formats: form.formats,
         director: form.director.trim(),
@@ -234,10 +289,10 @@ export default function MovieFormPage() {
 
       if (isEdit) {
         await updateMovie(movieId, payload);
-        toast.success(`"${payload.title}" updated successfully!`);
+        toast.success(`"${ payload.title }" updated successfully!`);
       } else {
         await createMovie(payload);
-        toast.success(`"${payload.title}" added successfully!`);
+        toast.success(`"${ payload.title }" added successfully!`);
       }
 
       navigate("/site-admin/movies");
@@ -253,17 +308,21 @@ export default function MovieFormPage() {
   if (loading) {
     return (
       <div className="fz-surface overflow-hidden">
-        <Loader fullScreen={false} message="Loading movie details..." tip="" />
+        <Loader
+          fullScreen={ false }
+          message="Loading movie form & master data..."
+          tip=""
+        />
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="fz-page-enter">
-      {/* Top Header */}
+    <form onSubmit={ handleSubmit } className="fz-page-enter">
+      {/* Top Header */ }
       <div
         className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 pb-3 mb-4 border-bottom"
-        style={{ borderColor: "var(--fz-border)" }}
+        style={ { borderColor: "var(--fz-border)" } }
       >
         <div>
           <nav aria-label="breadcrumb" className="mb-1">
@@ -279,24 +338,24 @@ export default function MovieFormPage() {
                 </Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
-                {isEdit ? "Edit Movie" : "Add Movie"}
+                { isEdit ? "Edit Movie" : "Add Movie" }
               </li>
             </ol>
           </nav>
 
           <div className="d-flex flex-wrap align-items-center gap-2">
             <h1 className="fz-h2 mb-0">
-              {isEdit ? "Edit Movie" : "Add Movie"}
+              { isEdit ? "Edit Movie" : "Add Movie" }
             </h1>
             <span className="fz-movie-chip">
-              {form.source === "tmdb" ? "TMDB Import" : "Manual Entry"}
+              { form.source === "tmdb" ? "TMDB Import" : "Manual Entry" }
             </span>
           </div>
         </div>
       </div>
 
-      {/* Missing Fields Warning Banner */}
-      {missingFields.length > 0 && (
+      {/* Missing Fields Warning Banner */ }
+      { missingFields.length > 0 && (
         <div className="fz-movie-warning-banner mb-4">
           <span className="fz-movie-warning-dot">!</span>
           <div className="small">
@@ -304,22 +363,22 @@ export default function MovieFormPage() {
               Some required fields need attention
             </div>
             <div>
-              {missingFields.length} field(s) missing:{" "}
-              {missingFields.join(", ")}
+              { missingFields.length } field(s) missing:{ " " }
+              { missingFields.join(", ") }
             </div>
           </div>
         </div>
-      )}
+      ) }
 
-      {/* Main 2-Column Layout */}
+      {/* Main 2-Column Layout */ }
       <div className="row g-4 align-items-start">
-        {/* Left Column (~66%) */}
+        {/* Left Column (~66%) */ }
         <div className="col-12 col-lg-8 d-flex flex-column gap-4">
-          {/* Section 1: Basic Information */}
+          {/* Section 1: Basic Information */ }
           <section className="fz-surface p-3 p-md-4">
             <div
               className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom"
-              style={{ borderColor: "var(--fz-border)" }}
+              style={ { borderColor: "var(--fz-border)" } }
             >
               <h2 className="fz-movie-section-title">1. Basic Information</h2>
               <span className="fz-xs">Required marked *</span>
@@ -334,26 +393,26 @@ export default function MovieFormPage() {
                   type="text"
                   className="form-control fz-input"
                   placeholder="Enter movie title"
-                  value={form.title}
-                  onChange={(e) => handleTitleChange(e.target.value)}
+                  value={ form.title }
+                  onChange={ (e) => handleTitleChange(e.target.value) }
                   required
                 />
               </div>
 
               <div className="col-12">
                 <label className="form-label small fw-semibold mb-1">
-                  Slug *{" "}
+                  Slug *{ " " }
                   <span className="fw-normal fz-xs">(auto-generated)</span>
                 </label>
                 <input
                   type="text"
                   className="form-control fz-input font-monospace"
                   placeholder="kalki-2898-ad"
-                  value={form.slug}
-                  onChange={(e) => {
+                  value={ form.slug }
+                  onChange={ (e) => {
                     setSlugTouched(true);
                     setForm((prev) => ({ ...prev, slug: e.target.value }));
-                  }}
+                  } }
                   required
                 />
               </div>
@@ -366,8 +425,8 @@ export default function MovieFormPage() {
                   rows="3"
                   className="form-control fz-input"
                   placeholder="Brief movie storyline..."
-                  value={form.description}
-                  onChange={(e) =>
+                  value={ form.description }
+                  onChange={ (e) =>
                     setForm((prev) => ({
                       ...prev,
                       description: e.target.value,
@@ -385,8 +444,8 @@ export default function MovieFormPage() {
                   min="1"
                   className="form-control fz-input"
                   placeholder="e.g. 181"
-                  value={form.durationMinutes}
-                  onChange={(e) =>
+                  value={ form.durationMinutes }
+                  onChange={ (e) =>
                     setForm((prev) => ({
                       ...prev,
                       durationMinutes: e.target.value,
@@ -403,8 +462,8 @@ export default function MovieFormPage() {
                 <input
                   type="date"
                   className="form-control fz-input"
-                  value={form.releaseDate}
-                  onChange={(e) =>
+                  value={ form.releaseDate }
+                  onChange={ (e) =>
                     setForm((prev) => ({
                       ...prev,
                       releaseDate: e.target.value,
@@ -420,210 +479,204 @@ export default function MovieFormPage() {
                 </label>
                 <select
                   className="form-select fz-input"
-                  value={form.certification}
-                  onChange={(e) =>
+                  value={ form.certification }
+                  onChange={ (e) =>
                     setForm((prev) => ({
                       ...prev,
                       certification: e.target.value,
                     }))
                   }
                 >
-                  {CERTIFICATIONS.map((cert) => (
-                    <option key={cert} value={cert}>
-                      {cert}
+                  { CERTIFICATIONS.map((cert) => (
+                    <option key={ cert } value={ cert }>
+                      { cert }
                     </option>
-                  ))}
+                  )) }
                 </select>
               </div>
             </div>
           </section>
 
-          {/* Section 2: Languages, Genres & Formats */}
+          {/* Section 2: Languages, Genres & Formats (Master Data Driven) */ }
           <section className="fz-surface p-3 p-md-4">
             <h2
               className="fz-movie-section-title pb-2 mb-3 border-bottom"
-              style={{ borderColor: "var(--fz-border)" }}
+              style={ { borderColor: "var(--fz-border)" } }
             >
               2. Languages, Genres &amp; Formats
             </h2>
 
-            <div className="row g-3 mb-3">
-              <div className="col-12 col-sm-6">
-                <label className="form-label small fw-semibold mb-1">
+            {/* Original Language Dropdown */ }
+            <div className="mb-3">
+              <div className="d-flex align-items-center justify-content-between mb-1">
+                <label className="form-label small fw-semibold mb-0">
                   Original Language *
                 </label>
-                <input
-                  type="text"
-                  className="form-control fz-input"
-                  placeholder="e.g. Hindi, Telugu"
-                  value={form.originalLanguage}
-                  onChange={(e) =>
-                    setForm((prev) => ({
-                      ...prev,
-                      originalLanguage: e.target.value,
-                    }))
-                  }
-                  required
-                />
+                <Link
+                  to="/site-admin/master-data/languages"
+                  className="fz-xs text-decoration-none"
+                  style={ { color: "var(--fz-purple)" } }
+                >
+                  Manage Languages
+                </Link>
               </div>
-
-              <div className="col-12 col-sm-6">
-                <label className="form-label small fw-semibold mb-1">
-                  Add Dubbed Language
-                </label>
-                <div className="d-flex gap-2">
-                  <input
-                    type="text"
-                    className="form-control fz-input"
-                    placeholder="e.g. Tamil"
-                    value={langInput}
-                    onChange={(e) => setLangInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        handleAddChip("languages", langInput, setLangInput);
-                      }
-                    }}
-                  />
-                  <button
-                    type="button"
-                    className="fz-btn-secondary fz-btn-sm flex-shrink-0"
-                    onClick={() =>
-                      handleAddChip("languages", langInput, setLangInput)
-                    }
-                  >
-                    Add
-                  </button>
-                </div>
-              </div>
+              <select
+                className="form-select fz-input"
+                value={ form.originalLanguage }
+                onChange={ (e) => handleOriginalLanguageChange(e.target.value) }
+                required
+              >
+                <option value="">Select original language...</option>
+                { languageOptions.map((lang) => (
+                  <option key={ lang } value={ lang }>
+                    { lang }
+                  </option>
+                )) }
+              </select>
             </div>
 
+            {/* Dubbed / Available Languages Pills */ }
             <div className="mb-3">
-              <div className="fz-xs mb-1">Available Languages</div>
-              <div className="d-flex flex-wrap gap-2">
-                {form.languages.length === 0 ? (
-                  <span className="fz-xs">None added yet</span>
-                ) : (
-                  form.languages.map((lang, idx) => (
-                    <span key={lang} className="fz-movie-chip">
-                      {lang}
-                      <button
-                        type="button"
-                        className="fz-movie-chip-btn"
-                        aria-label={`Remove ${lang}`}
-                        onClick={() => handleRemoveChip("languages", idx)}
-                      >
-                        <X size={12} aria-hidden="true" />
-                      </button>
-                    </span>
-                  ))
-                )}
+              <div className="fz-xs mb-2">
+                Dubbed / Additional Languages (click to toggle)
               </div>
+              { languageOptions.length === 0 ? (
+                <div className="fz-xs">
+                  No active languages found in Master Data.
+                </div>
+              ) : (
+                <div className="d-flex flex-wrap gap-2">
+                  { languageOptions
+                    .filter((lang) => lang !== form.originalLanguage)
+                    .map((lang) => {
+                      const active = form.languages.includes(lang);
+                      return (
+                        <button
+                          key={ lang }
+                          type="button"
+                          className={
+                            active
+                              ? "fz-btn-primary fz-btn-sm"
+                              : "fz-btn-outline-purple fz-btn-sm"
+                          }
+                          onClick={ () => handleToggleItem("languages", lang) }
+                        >
+                          { lang }
+                        </button>
+                      );
+                    }) }
+                </div>
+              ) }
             </div>
 
+            {/* Genres Pills */ }
             <div
               className="pt-3 mb-3 border-top"
-              style={{ borderColor: "var(--fz-border)" }}
-            >
-              <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-2">
-                <label className="small fw-semibold mb-0">Genres</label>
-                <div className="d-flex gap-2">
-                  <input
-                    type="text"
-                    className="form-control form-control-sm fz-input"
-                    style={{ maxWidth: "160px" }}
-                    placeholder="Add genre"
-                    value={genreInput}
-                    onChange={(e) => setGenreInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        handleAddChip("genres", genreInput, setGenreInput);
-                      }
-                    }}
-                  />
-                  <button
-                    type="button"
-                    className="fz-btn-secondary fz-btn-sm"
-                    onClick={() =>
-                      handleAddChip("genres", genreInput, setGenreInput)
-                    }
-                  >
-                    Add
-                  </button>
-                </div>
-              </div>
-              <div className="d-flex flex-wrap gap-2">
-                {form.genres.length === 0 ? (
-                  <span className="fz-xs">None added yet</span>
-                ) : (
-                  form.genres.map((genre, idx) => (
-                    <span key={genre} className="fz-movie-chip">
-                      {genre}
-                      <button
-                        type="button"
-                        className="fz-movie-chip-btn"
-                        aria-label={`Remove ${genre}`}
-                        onClick={() => handleRemoveChip("genres", idx)}
-                      >
-                        <X size={12} aria-hidden="true" />
-                      </button>
-                    </span>
-                  ))
-                )}
-              </div>
-            </div>
-
-            <div
-              className="pt-3 border-top"
-              style={{ borderColor: "var(--fz-border)" }}
+              style={ { borderColor: "var(--fz-border)" } }
             >
               <div className="d-flex align-items-center justify-content-between mb-2">
-                <span className="small fw-semibold">Exhibition Formats *</span>
-                {form.formats.length === 0 && (
-                  <span
-                    className="fz-xs fw-semibold"
-                    style={{ color: "var(--fz-yellow-ink)" }}
-                  >
-                    Pick at least 1
-                  </span>
-                )}
+                <span className="small fw-semibold">Genres</span>
+                <Link
+                  to="/site-admin/master-data/genres"
+                  className="fz-xs text-decoration-none"
+                  style={ { color: "var(--fz-purple)" } }
+                >
+                  Manage Genres
+                </Link>
               </div>
-              <div className="d-flex flex-wrap gap-2">
-                {ALL_FORMATS.map((fmt) => {
-                  const active = form.formats.includes(fmt);
-                  return (
-                    <button
-                      key={fmt}
-                      type="button"
-                      className={
-                        active
-                          ? "fz-btn-primary fz-btn-sm"
-                          : "fz-btn-outline-purple fz-btn-sm"
-                      }
-                      onClick={() => handleToggleFormat(fmt)}
+              { genreOptions.length === 0 ? (
+                <div className="fz-xs">
+                  No active genres found in Master Data.
+                </div>
+              ) : (
+                <div className="d-flex flex-wrap gap-2">
+                  { genreOptions.map((genre) => {
+                    const active = form.genres.includes(genre);
+                    return (
+                      <button
+                        key={ genre }
+                        type="button"
+                        className={
+                          active
+                            ? "fz-btn-primary fz-btn-sm"
+                            : "fz-btn-outline-purple fz-btn-sm"
+                        }
+                        onClick={ () => handleToggleItem("genres", genre) }
+                      >
+                        { genre }
+                      </button>
+                    );
+                  }) }
+                </div>
+              ) }
+            </div>
+
+            {/* Formats Pills */ }
+            <div
+              className="pt-3 border-top"
+              style={ { borderColor: "var(--fz-border)" } }
+            >
+              <div className="d-flex align-items-center justify-content-between mb-2">
+                <span className="small fw-semibold">
+                  Exhibition Formats *{ " " }
+                  { form.formats.length === 0 && (
+                    <span
+                      className="fz-xs fw-semibold ms-2"
+                      style={ { color: "var(--fz-yellow-ink)" } }
                     >
-                      {fmt}
-                    </button>
-                  );
-                })}
+                      (Pick at least 1)
+                    </span>
+                  ) }
+                </span>
+                <Link
+                  to="/site-admin/master-data/formats"
+                  className="fz-xs text-decoration-none"
+                  style={ { color: "var(--fz-purple)" } }
+                >
+                  Manage Formats
+                </Link>
               </div>
+              { formatOptions.length === 0 ? (
+                <div className="fz-xs">
+                  No active formats found in Master Data.
+                </div>
+              ) : (
+                <div className="d-flex flex-wrap gap-2">
+                  { formatOptions.map((fmt) => {
+                    const active = form.formats.includes(fmt);
+                    return (
+                      <button
+                        key={ fmt }
+                        type="button"
+                        className={
+                          active
+                            ? "fz-btn-primary fz-btn-sm"
+                            : "fz-btn-outline-purple fz-btn-sm"
+                        }
+                        onClick={ () => handleToggleItem("formats", fmt) }
+                      >
+                        { fmt }
+                      </button>
+                    );
+                  }) }
+                </div>
+              ) }
             </div>
           </section>
 
-          {/* Section 3: Director & Cast */}
+          {/* Section 3: Director & Cast */ }
           <section className="fz-surface p-3 p-md-4">
             <div
               className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom"
-              style={{ borderColor: "var(--fz-border)" }}
+              style={ { borderColor: "var(--fz-border)" } }
             >
               <h2 className="fz-movie-section-title">3. Director &amp; Cast</h2>
               <button
                 type="button"
                 className="fz-btn-secondary fz-btn-sm"
-                onClick={handleAddCast}
+                onClick={ handleAddCast }
               >
-                <Plus size={14} aria-hidden="true" />
+                <Plus size={ 14 } aria-hidden="true" />
                 <span>Add Cast</span>
               </button>
             </div>
@@ -636,35 +689,35 @@ export default function MovieFormPage() {
                 type="text"
                 className="form-control fz-input"
                 placeholder="Director name"
-                value={form.director}
-                onChange={(e) =>
+                value={ form.director }
+                onChange={ (e) =>
                   setForm((prev) => ({ ...prev, director: e.target.value }))
                 }
               />
             </div>
 
             <div className="d-flex flex-column gap-2">
-              {form.cast.length === 0 ? (
+              { form.cast.length === 0 ? (
                 <div className="fz-xs text-center py-3">
-                  No cast added yet — click "+ Add Cast" to add actors.
+                  No cast added yet — click &quot;+ Add Cast&quot; to add actors.
                 </div>
               ) : (
                 form.cast.map((member, idx) => (
-                  <div key={idx} className="fz-cast-card">
+                  <div key={ idx } className="fz-cast-card">
                     <div className="row g-2 align-items-center mb-2">
                       <div className="col-auto">
                         <div className="fz-cast-avatar">
-                          {member.profile ? (
+                          { member.profile ? (
                             <img
-                              src={member.profile}
-                              alt={member.name || "Cast"}
+                              src={ member.profile }
+                              alt={ member.name || "Cast" }
                               referrerPolicy="no-referrer"
                             />
                           ) : member.name ? (
                             member.name.slice(0, 2).toUpperCase()
                           ) : (
                             "?"
-                          )}
+                          ) }
                         </div>
                       </div>
                       <div className="col-12 col-sm">
@@ -672,8 +725,8 @@ export default function MovieFormPage() {
                           type="text"
                           className="form-control form-control-sm fz-input"
                           placeholder="Actor name *"
-                          value={member.name}
-                          onChange={(e) =>
+                          value={ member.name }
+                          onChange={ (e) =>
                             handleUpdateCast(idx, "name", e.target.value)
                           }
                         />
@@ -683,8 +736,8 @@ export default function MovieFormPage() {
                           type="text"
                           className="form-control form-control-sm fz-input"
                           placeholder="Character name"
-                          value={member.characterName}
-                          onChange={(e) =>
+                          value={ member.characterName }
+                          onChange={ (e) =>
                             handleUpdateCast(
                               idx,
                               "characterName",
@@ -697,11 +750,11 @@ export default function MovieFormPage() {
                         <button
                           type="button"
                           className="fz-btn-ghost fz-btn-sm px-2"
-                          style={{ color: "var(--fz-error)" }}
+                          style={ { color: "var(--fz-error)" } }
                           aria-label="Remove cast member"
-                          onClick={() => handleRemoveCast(idx)}
+                          onClick={ () => handleRemoveCast(idx) }
                         >
-                          <X size={15} aria-hidden="true" />
+                          <X size={ 15 } aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -709,25 +762,25 @@ export default function MovieFormPage() {
                       type="url"
                       className="form-control form-control-sm fz-input"
                       placeholder="Profile image URL (optional, e.g. https://.../actor.jpg)"
-                      value={member.profile}
-                      onChange={(e) =>
+                      value={ member.profile }
+                      onChange={ (e) =>
                         handleUpdateCast(idx, "profile", e.target.value)
                       }
                     />
                   </div>
                 ))
-              )}
+              ) }
             </div>
           </section>
         </div>
 
-        {/* Right Column (~33%) */}
+        {/* Right Column (~33%) */ }
         <div className="col-12 col-lg-4 d-flex flex-column gap-4">
-          {/* Section 4: Media & Trailer */}
+          {/* Section 4: Media & Trailer */ }
           <section className="fz-surface p-3 p-md-4 d-flex flex-column gap-3">
             <h2
               className="fz-movie-section-title pb-2 border-bottom"
-              style={{ borderColor: "var(--fz-border)" }}
+              style={ { borderColor: "var(--fz-border)" } }
             >
               4. Media &amp; Trailer
             </h2>
@@ -735,26 +788,26 @@ export default function MovieFormPage() {
             <div>
               <div className="small fw-semibold mb-2">Poster Preview (2:3)</div>
               <div className="fz-movie-poster-box mb-2">
-                {form.posterUrl ? (
+                { form.posterUrl ? (
                   <img
-                    src={form.posterUrl}
+                    src={ form.posterUrl }
                     alt="Poster preview"
                     className="fz-movie-preview-img"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
                   <div className="p-2 fz-xs">
-                    <ImageIcon size={20} className="mb-1" aria-hidden="true" />
+                    <ImageIcon size={ 20 } className="mb-1" aria-hidden="true" />
                     <div>Empty</div>
                   </div>
-                )}
+                ) }
               </div>
               <input
                 type="url"
                 className="form-control form-control-sm fz-input"
                 placeholder="https://.../poster.jpg"
-                value={form.posterUrl}
-                onChange={(e) =>
+                value={ form.posterUrl }
+                onChange={ (e) =>
                   setForm((prev) => ({ ...prev, posterUrl: e.target.value }))
                 }
               />
@@ -765,26 +818,26 @@ export default function MovieFormPage() {
                 Backdrop Preview (16:9)
               </div>
               <div className="fz-movie-backdrop-box mb-2">
-                {form.backdropUrl ? (
+                { form.backdropUrl ? (
                   <img
-                    src={form.backdropUrl}
+                    src={ form.backdropUrl }
                     alt="Backdrop preview"
                     className="fz-movie-preview-img"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
                   <div className="p-2 fz-xs">
-                    <ImageIcon size={20} className="mb-1" aria-hidden="true" />
+                    <ImageIcon size={ 20 } className="mb-1" aria-hidden="true" />
                     <div>Optional — fallback to poster</div>
                   </div>
-                )}
+                ) }
               </div>
               <input
                 type="url"
                 className="form-control form-control-sm fz-input"
                 placeholder="Optional backdrop URL"
-                value={form.backdropUrl}
-                onChange={(e) =>
+                value={ form.backdropUrl }
+                onChange={ (e) =>
                   setForm((prev) => ({ ...prev, backdropUrl: e.target.value }))
                 }
               />
@@ -798,19 +851,19 @@ export default function MovieFormPage() {
                 type="url"
                 className="form-control form-control-sm fz-input"
                 placeholder="https://youtube.com/watch?v=..."
-                value={form.trailerUrl}
-                onChange={(e) =>
+                value={ form.trailerUrl }
+                onChange={ (e) =>
                   setForm((prev) => ({ ...prev, trailerUrl: e.target.value }))
                 }
               />
             </div>
           </section>
 
-          {/* Section 5: Publishing & Visibility */}
+          {/* Section 5: Publishing & Visibility */ }
           <section className="fz-surface p-3 p-md-4 d-flex flex-column gap-3">
             <h2
               className="fz-movie-section-title pb-2 border-bottom"
-              style={{ borderColor: "var(--fz-border)" }}
+              style={ { borderColor: "var(--fz-border)" } }
             >
               5. Publishing &amp; Visibility
             </h2>
@@ -821,8 +874,8 @@ export default function MovieFormPage() {
               </label>
               <select
                 className="form-select fz-input"
-                value={form.status}
-                onChange={(e) =>
+                value={ form.status }
+                onChange={ (e) =>
                   setForm((prev) => ({ ...prev, status: e.target.value }))
                 }
               >
@@ -841,8 +894,8 @@ export default function MovieFormPage() {
               <input
                 type="checkbox"
                 className="fz-movie-checkbox"
-                checked={form.isFeatured}
-                onChange={(e) =>
+                checked={ form.isFeatured }
+                onChange={ (e) =>
                   setForm((prev) => ({ ...prev, isFeatured: e.target.checked }))
                 }
               />
@@ -856,8 +909,8 @@ export default function MovieFormPage() {
               <input
                 type="checkbox"
                 className="fz-movie-checkbox"
-                checked={form.isRecommended}
-                onChange={(e) =>
+                checked={ form.isRecommended }
+                onChange={ (e) =>
                   setForm((prev) => ({
                     ...prev,
                     isRecommended: e.target.checked,
@@ -867,71 +920,71 @@ export default function MovieFormPage() {
             </label>
           </section>
 
-          {/* Section 6: Ratings (Read-Only) */}
+          {/* Section 6: Ratings (Read-Only) */ }
           <section className="fz-surface p-3 p-md-4 d-flex flex-column gap-2">
             <h2
               className="fz-movie-section-title pb-2 border-bottom"
-              style={{ borderColor: "var(--fz-border)" }}
+              style={ { borderColor: "var(--fz-border)" } }
             >
               6. Ratings (Read-Only)
             </h2>
             <div className="d-flex justify-content-between small">
               <span className="fz-meta">TMDB Rating</span>
               <span className="fw-bold tabular-nums">
-                {form.rating?.tmdbRating
-                  ? `${form.rating.tmdbRating} / 10`
-                  : "—"}
+                { form.rating?.tmdbRating
+                  ? `${ form.rating.tmdbRating } / 10`
+                  : "—" }
               </span>
             </div>
             <div className="d-flex justify-content-between small">
               <span className="fz-meta">FilmZone Rating</span>
               <span className="fw-bold tabular-nums">
-                {Number(form.rating?.filmZoneRating || 0).toFixed(1)} / 10 (
-                {form.rating?.reviewCount || 0} reviews)
+                { Number(form.rating?.filmZoneRating || 0).toFixed(1) } / 10 (
+                { form.rating?.reviewCount || 0 } reviews)
               </span>
             </div>
             <div className="d-flex justify-content-between small">
               <span className="fz-meta">Source</span>
               <span
                 className="fw-semibold"
-                style={{ color: "var(--fz-purple)" }}
+                style={ { color: "var(--fz-purple)" } }
               >
-                {form.source}
+                { form.source }
               </span>
             </div>
           </section>
         </div>
       </div>
 
-      {/* Bottom Action Bar */}
+      {/* Bottom Action Bar */ }
       <div className="fz-surface p-3 mt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
         <button
           type="button"
           className="fz-btn-secondary fz-btn-sm"
-          disabled={saving}
-          onClick={() => navigate("/site-admin/movies")}
+          disabled={ saving }
+          onClick={ () => navigate("/site-admin/movies") }
         >
           Cancel
         </button>
 
         <div className="d-flex align-items-center gap-3">
           <span className="fz-xs">
-            {missingFields.length > 0
-              ? `Missing: ${missingFields.join(", ")}`
-              : "All required fields ready"}
+            { missingFields.length > 0
+              ? `Missing: ${ missingFields.join(", ") }`
+              : "All required fields ready" }
           </span>
           <button
             type="submit"
             className="fz-btn-primary fz-btn-sm"
-            disabled={saving}
+            disabled={ saving }
           >
-            {saving
+            { saving
               ? isEdit
                 ? "Updating..."
                 : "Saving..."
               : isEdit
-              ? "Update Movie"
-              : "Save Movie"}
+                ? "Update Movie"
+                : "Save Movie" }
           </button>
         </div>
       </div>

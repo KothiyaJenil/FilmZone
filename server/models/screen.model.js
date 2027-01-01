@@ -75,13 +75,12 @@ const seatLayoutSchema = new Schema(
     rows: {
       type: Number,
       min: 1,
-      max: 20,
+      max: 26, // A–Z
       default: 10,
     },
     cols: {
       type: Number,
-      min: 1,
-      max: 24,
+      min: 1, // No hard upper limit (N columns)
       default: 14,
     },
     categories: {

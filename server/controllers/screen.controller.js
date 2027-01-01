@@ -27,9 +27,11 @@ const DEFAULT_CATEGORIES = {
   wheelchair: { label: "Wheelchair", basePrice: 180 },
 };
 
+const MAX_ROWS = 26; // A–Z
+
 const assertValidObjectId = (id, label = "ID") => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    throw new ApiError(400, `Invalid ${ label }.`);
+    throw new ApiError(400, `Invalid ${label}.`);
   }
 };
 
@@ -72,19 +74,13 @@ const sanitizeAndCountSeatLayout = (rawLayout) => {
     throw new ApiError(400, "Valid seatLayout object is required.");
   }
 
-  const rows = Number(rawLayout.rows);
-  const cols = Number(rawLayout.cols);
-
-  if (!Number.isInteger(rows) || rows < 1 || rows > 20) {
-    throw new ApiError(400, "Rows must be an integer between 1 and 20.");
+  if (!Array.isArray(rawLayout.grid) || rawLayout.grid.length < 1) {
+    throw new ApiError(400, "Grid must contain at least 1 row.");
   }
 
-  if (!Number.isInteger(cols) || cols < 1 || cols > 24) {
-    throw new ApiError(400, "Columns must be an integer between 1 and 24.");
-  }
-
-  if (!Array.isArray(rawLayout.grid) || rawLayout.grid.length !== rows) {
-    throw new ApiError(400, "Grid rows count does not match rows value.");
+  const rows = rawLayout.grid.length;
+  if (rows > MAX_ROWS) {
+    throw new ApiError(400, "Rows must be between 1 and 26 (A–Z).");
   }
 
   const categories = {};
@@ -95,7 +91,7 @@ const sanitizeAndCountSeatLayout = (rawLayout) => {
     );
 
     if (Number.isNaN(basePrice) || basePrice < 0) {
-      throw new ApiError(400, `Invalid base price for ${ key }.`);
+      throw new ApiError(400, `Invalid base price for ${key}.`);
     }
 
     categories[key] = {
@@ -105,17 +101,22 @@ const sanitizeAndCountSeatLayout = (rawLayout) => {
   }
 
   let totalSeats = 0;
+  let maxCols = 0;
 
   const grid = rawLayout.grid.map((row, rowIndex) => {
     const rowLabel = String(row?.rowLabel || getRowLabel(rowIndex))
       .trim()
       .toUpperCase();
 
-    if (!Array.isArray(row?.seats) || row.seats.length !== cols) {
+    if (!Array.isArray(row?.seats) || row.seats.length < 1) {
       throw new ApiError(
         400,
-        `Row ${ rowLabel } must contain exactly ${ cols } seat slots.`
+        `Row ${rowLabel} must contain at least 1 seat slot.`
       );
+    }
+
+    if (row.seats.length > maxCols) {
+      maxCols = row.seats.length;
     }
 
     let seatCounter = 0;
@@ -126,7 +127,7 @@ const sanitizeAndCountSeatLayout = (rawLayout) => {
       if (!VALID_SEAT_TYPES.has(type)) {
         throw new ApiError(
           400,
-          `Invalid seat type "${ type }" in row ${ rowLabel }.`
+          `Invalid seat type "${type}" in row ${rowLabel}.`
         );
       }
 
@@ -143,7 +144,7 @@ const sanitizeAndCountSeatLayout = (rawLayout) => {
       }
 
       seatCounter += 1;
-      const seatCode = `${ rowLabel }${ seatCounter }`;
+      const seatCode = `${rowLabel}${seatCounter}`;
 
       if (type !== "disabled") {
         totalSeats += 1;
@@ -166,7 +167,7 @@ const sanitizeAndCountSeatLayout = (rawLayout) => {
   });
 
   return {
-    seatLayout: { rows, cols, categories, grid },
+    seatLayout: { rows, cols: maxCols, categories, grid },
     totalSeats,
   };
 };
@@ -242,7 +243,7 @@ export const createScreen = async (req, res, next) => {
     });
 
     if (existing) {
-      throw new ApiError(409, `Screen ${ parsedNum } already exists.`);
+      throw new ApiError(409, `Screen ${parsedNum} already exists.`);
     }
 
     const screen = await Screen.create({
@@ -288,7 +289,7 @@ export const autoGenerateScreens = async (req, res, next) => {
         toCreate.push({
           theater: theater._id,
           screenNumber: num,
-          name: `Screen ${ num }`,
+          name: `Screen ${num}`,
           formats: ["2D"],
           soundSystem: "Dolby Digital",
           totalSeats: 0,
@@ -302,7 +303,7 @@ export const autoGenerateScreens = async (req, res, next) => {
       return res
         .status(200)
         .json(
-          new ApiResponse(200, `All ${ targetCount } screens already exist.`, {
+          new ApiResponse(200, `All ${targetCount} screens already exist.`, {
             createdCount: 0,
           })
         );
@@ -313,7 +314,7 @@ export const autoGenerateScreens = async (req, res, next) => {
     return res.status(201).json(
       new ApiResponse(
         201,
-        `${ created.length } screen(s) generated successfully.`,
+        `${created.length} screen(s) generated successfully.`,
         {
           createdCount: created.length,
           screens: created,
@@ -353,7 +354,7 @@ export const updateScreen = async (req, res, next) => {
           _id: { $ne: screen._id },
         });
         if (dup) {
-          throw new ApiError(409, `Screen ${ parsedNum } already exists.`);
+          throw new ApiError(409, `Screen ${parsedNum} already exists.`);
         }
         screen.screenNumber = parsedNum;
       }

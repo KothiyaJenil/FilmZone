@@ -10,10 +10,12 @@ import { cityRoute } from "./siteAdminRoutes/cities.route.js";
 import { getSiteAdminDashboard } from "../controllers/dashboard.controller.js";
 import siteAdminTheaterRouter from "./siteAdminRoutes/siteAdminTheater.router.js";
 import siteMovieRouter from "./siteAdminRoutes/movies.route.js";
+import masterDataRouter from "./siteAdminRoutes/masterData.route.js";
 
 const siteAdminRouter = Router();
 
 siteAdminRouter.use("/cities", cityRoute)
+siteAdminRouter.use("/master-data", masterDataRouter);
 
 siteAdminRouter.use(protect, authorize("SITE_ADMIN"));
 siteAdminRouter.get("/dashboard", getSiteAdminDashboard)

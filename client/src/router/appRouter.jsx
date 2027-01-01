@@ -27,6 +27,9 @@ import MoviegoerTheatersPage from "../role/moviegoer/pages/MoviegoerTheatersPage
 import AboutPage from "../role/moviegoer/pages/AboutPage";
 import TheaterAdminDashboardPage from "../role/theaterAdmin/pages/TheaterAdminDashboardPage";
 import SiteAdminDashboardPage from "../role/siteAdmin/pages/SiteAdminDashboardPage";
+import LanguagesPage from "../role/siteAdmin/pages/LanguagesPage";
+import GenresPage from "../role/siteAdmin/pages/GenresPage";
+import FormatsPage from "../role/siteAdmin/pages/FormatsPage";
 
 
 export const appRouter = createBrowserRouter([
@@ -121,6 +124,9 @@ export const appRouter = createBrowserRouter([
             path: "master-data/cities",
             element: <CitiesPage />,
           },
+          { path: "master-data/languages", element: <LanguagesPage /> },
+          { path: "master-data/genres", element: <GenresPage /> },
+          { path: "master-data/formats", element: <FormatsPage /> },
           {
             path: "approvals",
             element: <TheaterApprovalsPage />,
