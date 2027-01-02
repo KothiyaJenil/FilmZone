@@ -25,7 +25,7 @@ export default function LoginPage() {
 
   const activeScene = SCENES[sceneIdx].key;
 
-  // Auto-cycle cinema scenes every 4 seconds
+   
   useEffect(() => {
     const timer = window.setInterval(() => {
       setSceneIdx((prev) => (prev + 1) % SCENES.length);
@@ -63,7 +63,7 @@ export default function LoginPage() {
   return (
     <div className="fz-auth-shell d-flex align-items-center justify-content-center p-3">
       <div className="fz-auth-grid fz-page-enter">
-        {/* Left: 3D Animated Cinema Showcase */ }
+        {  }
         <div className="fz-auth-poster">
           <div className="d-flex justify-content-between align-items-center gap-2 position-relative">
             <Link
@@ -86,9 +86,9 @@ export default function LoginPage() {
             </span>
           </div>
 
-          {/* 4-Scene Animated Stage */ }
+          {  }
           <div className="fz-auth-scene-stage">
-            {/* 1. ACTION */ }
+            {  }
             <div
               className={ `fz-auth-scene fz-auth-scene-action ${ activeScene === "action" ? "is-active" : ""
                 }` }
@@ -152,7 +152,7 @@ export default function LoginPage() {
               <div className="fz-scene-sub">IMAX 3D &amp; 4DX Motion Seats</div>
             </div>
 
-            {/* 2. ROMANTIC */ }
+            {  }
             <div
               className={ `fz-auth-scene fz-auth-scene-romantic ${ activeScene === "romantic" ? "is-active" : ""
                 }` }
@@ -225,7 +225,7 @@ export default function LoginPage() {
               <div className="fz-scene-sub">Couple Recliners &amp; Late Shows</div>
             </div>
 
-            {/* 3. COMEDY */ }
+            {  }
             <div
               className={ `fz-auth-scene fz-auth-scene-comedy ${ activeScene === "comedy" ? "is-active" : ""
                 }` }
@@ -285,7 +285,7 @@ export default function LoginPage() {
               <div className="fz-scene-sub">Dolby Atmos &amp; Group Combos</div>
             </div>
 
-            {/* 4. DRAMA */ }
+            {  }
             <div
               className={ `fz-auth-scene fz-auth-scene-drama ${ activeScene === "drama" ? "is-active" : ""
                 }` }
@@ -347,7 +347,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Right: Google One-Tap Sign-In */ }
+        {  }
         <div className="fz-auth-panel">
           <div className="d-flex justify-content-between align-items-center gap-2 mb-4">
             <span className="fz-auth-badge-purple">

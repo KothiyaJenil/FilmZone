@@ -43,7 +43,7 @@ export const updateMoviegoerProfile = AsyncHandler(async (req, res) => {
     throw new ApiError(404, "User not found");
   }
 
-  // Ensure nested subdocument exists before mutating fields
+   
   if (!user.moviegoerProfile) {
     user.moviegoerProfile = {};
   }

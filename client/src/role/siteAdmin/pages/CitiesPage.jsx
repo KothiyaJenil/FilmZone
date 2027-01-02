@@ -42,7 +42,7 @@ export default function CitiesPage() {
 
   const [search, setSearch] = useState("");
   const [selectedState, setSelectedState] = useState("all");
-  const [sortMode, setSortMode] = useState("city"); // "state" | "city"
+  const [sortMode, setSortMode] = useState("city");  
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCity, setEditingCity] = useState(null);
@@ -178,7 +178,7 @@ export default function CitiesPage() {
 
   return (
     <div className="fz-page-enter">
-      {/* Header */ }
+      {  }
       <div className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
         <div className="min-w-0">
           <nav aria-label="breadcrumb" className="mb-1">
@@ -213,7 +213,7 @@ export default function CitiesPage() {
         </button>
       </div>
 
-      {/* Filters Card */ }
+      {  }
       <div className="fz-surface p-3 mb-4">
         <div className="row g-2 align-items-center">
           <div className="col-12 col-md-5">
@@ -268,8 +268,8 @@ export default function CitiesPage() {
         </div>
       </div>
 
-      {/* Loading / Error / Empty / Card Grid */ }
-      {/* Loading / Error / Empty / Card Grid */ }
+      {  }
+      {  }
       { loading ? (
         <div className="row g-2">
           { [1, 2, 3, 4, 5, 6].map((n) => (
@@ -379,7 +379,7 @@ export default function CitiesPage() {
         </div>
       ) }
 
-      {/* Add / Edit Modal */ }
+      {  }
       <CityFormModal
         key={ editingCity?.id || (modalOpen ? "add-open" : "closed") }
         open={ modalOpen }

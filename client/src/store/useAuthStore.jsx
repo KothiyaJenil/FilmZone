@@ -35,7 +35,7 @@ const useAuthStore = create((set) => ({
         user?.moviegoerProfile?.location || user?.location || ""
       ).trim();
 
-      // If user has NO city in DB yet, save the guest city they picked before login
+       
       if (!dbCity && guestCity && user?.role === "MOVIEGOER") {
         try {
           const updatedUser = await updateUserLocation(guestCity);
@@ -50,11 +50,11 @@ const useAuthStore = create((set) => ({
               },
             };
         } catch {
-          // Don't block login if saving guest city fails
+           
         }
       }
 
-      // Always clear guest localStorage city after login
+       
       clearGuestCity();
 
       set({ user, loading: false });
@@ -69,7 +69,7 @@ const useAuthStore = create((set) => ({
     try {
       await api.post("/auth/logout");
     } catch {
-      // ignore logout error and clear client state anyway
+       
     } finally {
       googleLogout();
       set({ user: null });

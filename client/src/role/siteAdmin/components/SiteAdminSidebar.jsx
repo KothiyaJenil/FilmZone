@@ -32,7 +32,7 @@ export default function SiteAdminSidebar({
           }` }
         aria-label="Site Admin Navigation"
       >
-        {/* Brand */ }
+        {  }
         <div className="fz-sa-brand d-flex align-items-center justify-content-between gap-2 px-3">
           <Link
             to="/site-admin/dashboard"
@@ -60,7 +60,7 @@ export default function SiteAdminSidebar({
           </button>
         </div>
 
-        {/* Navigation Links */ }
+        {  }
         <nav className="fz-sa-nav flex-grow-1 overflow-y-auto px-2 py-3">
           { SITE_ADMIN_NAV_ITEMS.map((item, index) => {
             const prevSection =
@@ -173,7 +173,7 @@ export default function SiteAdminSidebar({
           }) }
         </nav>
 
-        {/* Footer / Logout */ }
+        {  }
         <div className="fz-sa-foot p-2">
           <button
             type="button"

@@ -22,7 +22,7 @@ const getOwnedTheater = async (userId) => {
   return theater;
 };
 
-// Format local Date -> "YYYY-MM-DD" without UTC timezone shifts
+ 
 const formatDateKey = (date) => {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -34,7 +34,7 @@ const getWeekWindow = (weekOffset = 0) => {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
 
-  const dayOfWeek = now.getDay(); // 0=Sun, 1=Mon ... 5=Fri, 6=Sat
+  const dayOfWeek = now.getDay();  
   const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
 
   const start = new Date(now);
@@ -60,7 +60,7 @@ const getWeekWindow = (weekOffset = 0) => {
     days,
     today: formatDateKey(now),
     todayDayNumber: dayOfWeek,
-    // Next week allowed ONLY on Friday (5) or Saturday (6)
+     
     canScheduleNextWeek: dayOfWeek === 5 || dayOfWeek === 6,
   };
 };
@@ -78,11 +78,11 @@ const formatMinutesToTime = (totalMinutes) => {
   return `${ h }:${ m }`;
 };
 
-// ============================================================================
-// THEATER ADMIN — MOVIES FOR THEATER
-// ============================================================================
+ 
+ 
+ 
 
-// GET /api/theater-admin/movies
+ 
 export const getAvailableMoviesForTheater = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -137,7 +137,7 @@ export const getAvailableMoviesForTheater = async (req, res, next) => {
   }
 };
 
-// POST /api/theater-admin/movies
+ 
 export const addMovieToTheater = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -173,7 +173,7 @@ export const addMovieToTheater = async (req, res, next) => {
   }
 };
 
-// DELETE /api/theater-admin/movies/:movieId
+ 
 export const removeMovieFromTheater = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -208,11 +208,11 @@ export const removeMovieFromTheater = async (req, res, next) => {
   }
 };
 
-// ============================================================================
-// THEATER ADMIN — WEEKLY SHOW SCHEDULER (MON–SUN)
-// ============================================================================
+ 
+ 
+ 
 
-// GET /api/theater-admin/shows?week=current|next
+ 
 export const getTheaterShows = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -262,7 +262,7 @@ export const getTheaterShows = async (req, res, next) => {
   }
 };
 
-// POST /api/theater-admin/shows
+ 
 export const createTheaterShow = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -288,7 +288,7 @@ export const createTheaterShow = async (req, res, next) => {
       throw new ApiError(400, "startTime must be a valid HH:mm (24h) time.");
     }
 
-    // Enforce Mon–Sun week boundaries + Fri/Sat rule for next week
+     
     const currentWeek = getWeekWindow(0);
     const nextWeek = getWeekWindow(1);
 
@@ -315,7 +315,7 @@ export const createTheaterShow = async (req, res, next) => {
       );
     }
 
-    // Verify movie was added to this theater
+     
     const linked = await TheaterMovie.findOne({
       theater: theater._id,
       movie: movieId,
@@ -340,7 +340,7 @@ export const createTheaterShow = async (req, res, next) => {
       startMinutes + Number(movie.durationMinutes || 120) + CLEANING_BUFFER_MINUTES;
     const endTime = formatMinutesToTime(endMinutes);
 
-    // Check screen time overlap on the same date
+     
     const clash = await Show.findOne({
       screen: screen._id,
       showDate,
@@ -402,7 +402,7 @@ export const createTheaterShow = async (req, res, next) => {
   }
 };
 
-// DELETE /api/theater-admin/shows/:showId
+ 
 export const deleteTheaterShow = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -426,11 +426,11 @@ export const deleteTheaterShow = async (req, res, next) => {
   }
 };
 
-// ============================================================================
-// PUBLIC MOVIEGOER — THEATER & ACTIVE SHOWS
-// ============================================================================
+ 
+ 
+ 
 
-// GET /api/moviegoer/theaters (requires verifyJWT)
+ 
 export const getPublicTheaters = async (req, res, next) => {
   try {
     const city = req.user
@@ -464,7 +464,7 @@ export const getPublicTheaters = async (req, res, next) => {
   }
 };
 
-// GET /api/moviegoer/theaters/:theaterId?date=YYYY-MM-DD
+ 
 export const getPublicTheaterDetails = async (req, res, next) => {
   try {
     const { theaterId } = req.params;
@@ -492,7 +492,7 @@ export const getPublicTheaterDetails = async (req, res, next) => {
         ? req.query.date
         : today;
 
-    // Fetch active dates from today onward so moviegoer sees available tabs
+     
     const allUpcomingDates = await Show.distinct("showDate", {
       theater: theater._id,
       status: "active",
@@ -512,7 +512,7 @@ export const getPublicTheaterDetails = async (req, res, next) => {
       .sort({ startMinutes: 1 })
       .lean();
 
-    // Group active shows by movie
+     
     const movieMap = new Map();
     for (const show of shows) {
       if (!show.movie) continue;

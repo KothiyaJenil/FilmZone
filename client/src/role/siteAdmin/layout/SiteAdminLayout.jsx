@@ -45,7 +45,7 @@ export default function SiteAdminLayout({
           onLogout={ handleLogout }
         />
 
-        {/* Main Content Area — intentionally empty for now */ }
+        {  }
         <main className="fz-sa-content flex-grow-1 p-3 p-md-4 fz-page-enter">
           <Outlet />
         </main>

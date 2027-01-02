@@ -8,7 +8,7 @@ import { optionalProtect } from "../../middleware/auth.middleware.js";
 
 const moviegoerMovieRouter = Router();
 
-// Public (guests & logged-in users)
+ 
 moviegoerMovieRouter.get("/", getPublicMovies);
 moviegoerMovieRouter.get("/home", getHomeMovies);
 moviegoerMovieRouter.get("/:slug", optionalProtect, getPublicMovieDetails);

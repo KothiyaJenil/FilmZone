@@ -22,7 +22,7 @@ theaterAdminRouter
   .get(getMyTheaterProfile)
   .put(updateMyTheaterProfile);
 
-// Theater Admin — Movies Library
+ 
 theaterAdminRouter.get("/movies", getAvailableMoviesForTheater);
 theaterAdminRouter.post("/movies", addMovieToTheater);
 theaterAdminRouter.delete("/movies/:movieId", removeMovieFromTheater);

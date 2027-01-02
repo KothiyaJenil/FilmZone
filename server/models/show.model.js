@@ -33,18 +33,18 @@ const showSchema = new Schema(
       index: true,
     },
     showDate: {
-      type: String, // "YYYY-MM-DD" (avoids UTC shift bugs)
+      type: String,  
       required: true,
       match: [/^\d{4}-\d{2}-\d{2}$/, "showDate must be YYYY-MM-DD"],
       index: true,
     },
     startTime: {
-      type: String, // "HH:mm" (24-hour)
+      type: String,  
       required: true,
       match: [/^\d{2}:\d{2}$/, "startTime must be HH:mm"],
     },
     endTime: {
-      type: String, // "HH:mm" (calculated from movie duration + buffer)
+      type: String,  
       required: true,
     },
     startMinutes: {

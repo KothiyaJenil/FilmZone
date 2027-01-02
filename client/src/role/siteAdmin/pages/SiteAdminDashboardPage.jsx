@@ -117,7 +117,7 @@ export default function SiteAdminDashboardPage() {
 
   return (
     <div className="fz-page-enter">
-      {/* Header */ }
+      {  }
       <div className="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
         <div>
           <h1 className="fz-h2 mb-1">
@@ -147,7 +147,7 @@ export default function SiteAdminDashboardPage() {
         </div>
       </div>
 
-      {/* KPI Cards */ }
+      {  }
       <div className="row g-3 mb-4">
         { kpiCards.map(({ label, value, sub, icon: Icon, bg, color }) => (
           <div key={ label } className="col-12 col-sm-6 col-xl-3">
@@ -170,9 +170,9 @@ export default function SiteAdminDashboardPage() {
         )) }
       </div>
 
-      {/* Bottom 2-Column Panels */ }
+      {  }
       <div className="row g-3">
-        {/* Pending Approvals */ }
+        {  }
         <div className="col-12 col-xl-7">
           <div className="fz-surface h-100 p-3 p-md-4">
             <div
@@ -230,7 +230,7 @@ export default function SiteAdminDashboardPage() {
           </div>
         </div>
 
-        {/* Recent Movies */ }
+        {  }
         <div className="col-12 col-xl-5">
           <div className="fz-surface h-100 p-3 p-md-4">
             <div

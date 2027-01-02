@@ -26,7 +26,7 @@ export const registerTheater = AsyncHandler(async (req, res) => {
     licenseNumber,
   } = req.body;
 
-  // Prevent duplicate pending application for same theatre name + city by same user
+   
   const existing = await Theater.findOne({
     owner: req.user._id,
     theatreName: String(theatreName || "").trim(),
@@ -139,14 +139,14 @@ export const approveTheater = AsyncHandler(async (req, res) => {
   theater.approvedAt = new Date();
   await theater.save();
 
-  // Promote owner MOVIEGOER -> THEATER_ADMIN
+   
   const owner = await User.findById(theater.owner);
   if (owner && owner.role === "MOVIEGOER") {
     owner.role = "THEATER_ADMIN";
     await owner.save();
   }
 
-  // Send approval email (non-blocking — don't fail DB update if email fails)
+   
   const portalUrl = `${ process.env.HOST_CLIENT_URI || process.env.CLIENT_URI || "http://localhost:5173" }/theater-admin/dashboard`;
   try {
     await sendEmail({
@@ -193,7 +193,7 @@ export const rejectTheater = AsyncHandler(async (req, res) => {
   theater.approvedAt = null;
   await theater.save();
 
-  // Send rejection email
+   
   try {
     await sendEmail({
       to: theater.contactEmail,
@@ -240,7 +240,7 @@ export const suspendTheater = AsyncHandler(async (req, res) => {
   theater.approvedBy = req.user._id;
   await theater.save();
 
-  // Send suspension email (non-blocking)
+   
   try {
     await sendEmail({
       to: theater.contactEmail,

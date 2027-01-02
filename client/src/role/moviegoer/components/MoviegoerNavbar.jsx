@@ -70,7 +70,7 @@ export default function MoviegoerNavbar({
   const [citiesLoading, setCitiesLoading] = useState(
     !Array.isArray(controlledCities)
   );
-  // Guest-only city persisted in localStorage (cleared automatically on login)
+   
   const [guestCity, setGuestCityState] = useState(() => getGuestCity());
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -182,7 +182,7 @@ export default function MoviegoerNavbar({
     <>
       <header className="fz-header fz-glass no-print">
         <div className="container-xl fz-header-inner d-flex align-items-center justify-content-between gap-2 gap-xl-3">
-          {/* Left: Logo + City Modal Trigger */}
+          { }
           <div className="d-flex align-items-center gap-2 gap-md-3 min-w-0">
             <Link
               to="/"
@@ -224,7 +224,7 @@ export default function MoviegoerNavbar({
             </button>
           </div>
 
-          {/* Center: Primary Navigation (lg+) */}
+          { }
           <nav
             className="d-none d-lg-flex align-items-center gap-1"
             aria-label="Primary navigation"
@@ -242,7 +242,7 @@ export default function MoviegoerNavbar({
             ))}
           </nav>
 
-          {/* Search Bar (xl+) */}
+          { }
           <form
             onSubmit={handleSearchSubmit}
             className="fz-search-bar d-none d-xl-block flex-grow-1"
@@ -259,7 +259,7 @@ export default function MoviegoerNavbar({
             />
           </form>
 
-          {/* Right: Actions */}
+          { }
           <div className="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
             <ThemeToggle />
 
@@ -293,7 +293,7 @@ export default function MoviegoerNavbar({
               )}
             </Link>
 
-            {/* Auth / User Menu */}
+            { }
             {isLoggedIn ? (
               <div className="position-relative" ref={userMenuRef}>
                 <button
@@ -395,7 +395,7 @@ export default function MoviegoerNavbar({
               </Link>
             )}
 
-            {/* Mobile Hamburger (< lg) */}
+            { }
             <button
               type="button"
               className="fz-nav-icon-btn d-inline-flex d-lg-none"
@@ -412,7 +412,7 @@ export default function MoviegoerNavbar({
           </div>
         </div>
 
-        {/* Collapsible Mobile Drawer Panel (< lg) */}
+        { }
         {mobileMenuOpen && (
           <div className="fz-mobile-menu d-lg-none border-top fz-slide-up">
             <div className="container-xl py-3 d-flex flex-column gap-3">

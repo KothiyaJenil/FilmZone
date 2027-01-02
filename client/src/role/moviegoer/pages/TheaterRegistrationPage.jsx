@@ -238,7 +238,7 @@ export default function TheaterRegistrationPage() {
 
   return (
     <div className="container-xl py-4 fz-page-enter" style={ { maxWidth: "920px" } }>
-      {/* Hero Header */ }
+      {  }
       <div className="mb-4">
         <span
           className="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill small fw-semibold mb-2"
@@ -259,7 +259,7 @@ export default function TheaterRegistrationPage() {
       </div>
 
       <form onSubmit={ handleSubmit } noValidate className="d-flex flex-column gap-4">
-        {/* Section 1: Theatre Identity */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -339,7 +339,7 @@ export default function TheaterRegistrationPage() {
           </div>
         </section>
 
-        {/* Section 2: Location & Address */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -431,7 +431,7 @@ export default function TheaterRegistrationPage() {
           </div>
         </section>
 
-        {/* Section 3: Contact Details */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -498,7 +498,7 @@ export default function TheaterRegistrationPage() {
           </div>
         </section>
 
-        {/* Section 4: Amenities & Business Verification */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -578,7 +578,7 @@ export default function TheaterRegistrationPage() {
           </div>
         </section>
 
-        {/* Actions */ }
+        {  }
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-4">
           <Link to="/" className="fz-btn-secondary">
             Cancel

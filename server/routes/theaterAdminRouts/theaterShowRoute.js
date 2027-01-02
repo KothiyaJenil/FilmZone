@@ -7,7 +7,7 @@ import {
 
 const theaterSHowRouter = Router();
 
-// Already protected by theaterAdminRouter.use(protect, authorize("THEATER_ADMIN"))
+ 
 theaterSHowRouter.get("/", getTheaterShows);
 theaterSHowRouter.post("/", createTheaterShow);
 theaterSHowRouter.delete("/:showId", deleteTheaterShow);

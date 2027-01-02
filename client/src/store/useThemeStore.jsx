@@ -12,7 +12,7 @@ function applyThemeToDocument(theme) {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, resolved);
   } catch {
-    // Ignore storage errors (e.g., private browsing quota)
+     
   }
 }
 
@@ -22,7 +22,7 @@ function getInitialTheme() {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === "dark" || saved === "light") return saved;
   } catch {
-    // Ignore storage errors
+     
   }
   return "light";
 }

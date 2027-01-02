@@ -99,8 +99,8 @@ export default function MovieDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Listen for guest city updates from MoviegoerNavbar (no page refresh needed)
-    // Listen for guest city updates from MoviegoerNavbar (no page refresh needed)
+   
+     
   useEffect(() => {
     const onGuestCityChange = (e) => {
       if (isLoggedIn) return;
@@ -117,7 +117,7 @@ export default function MovieDetailsPage() {
       window.removeEventListener(GUEST_CITY_EVENT, onGuestCityChange);
   }, [isLoggedIn]);
 
-  // Close trailer modal on Escape
+   
   useEffect(() => {
     if (!trailerOpen) return undefined;
     const onKeyDown = (e) => {
@@ -132,7 +132,7 @@ export default function MovieDetailsPage() {
   useEffect(() => {
     let active = true;
 
-    // Only clear guest localStorage if a value actually exists
+     
     if (isLoggedIn && getGuestCity()) {
       clearGuestCity();
     }
@@ -150,8 +150,8 @@ export default function MovieDetailsPage() {
         if (!active) return;
         const payload = res?.data ?? {};
         setData(payload);
-        // Do NOT call setSelectedDate here — the date pill already uses:
-        // dStr === (selectedDate || data?.selectedDate)
+         
+         
         setError("");
       })
       .catch((err) => {
@@ -237,7 +237,7 @@ export default function MovieDetailsPage() {
 
   return (
     <div className="fz-page-enter pb-5">
-      {/* Hero Banner */ }
+      {  }
       <section className="fz-md-hero">
         { heroImage && (
           <img
@@ -260,7 +260,7 @@ export default function MovieDetailsPage() {
           </Link>
 
           <div className="row g-4 align-items-end">
-            {/* Poster */ }
+            {  }
             <div className="col-12 col-sm-5 col-md-4 col-lg-3">
               <div className="fz-md-poster-wrap">
                 { movie.posterUrl ? (
@@ -277,7 +277,7 @@ export default function MovieDetailsPage() {
               </div>
             </div>
 
-            {/* Meta Info */ }
+            {  }
             <div className="col-12 col-sm-7 col-md-8 col-lg-9 text-white">
               <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
                 <span className="fz-md-pill fz-md-pill-accent">
@@ -295,7 +295,7 @@ export default function MovieDetailsPage() {
 
               <h1 className="fz-md-title mb-2">{ movie.title }</h1>
 
-              {/* Rating strip */ }
+              {  }
               <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
                 <span className="fz-md-rating-chip">
                   <Star size={ 14 } fill="currentColor" aria-hidden="true" />
@@ -327,7 +327,7 @@ export default function MovieDetailsPage() {
                 ) }
               </div>
 
-              {/* Genres & Languages */ }
+              {  }
               { (movie.genres || []).length > 0 && (
                 <div className="d-flex flex-wrap gap-2 mb-3">
                   { movie.genres.map((g) => (
@@ -344,7 +344,7 @@ export default function MovieDetailsPage() {
                 </p>
               ) }
 
-              {/* Actions */ }
+              {  }
               <div className="d-flex flex-wrap gap-2 mt-3">
                 { movie.status !== "upcoming" && (
                   <button
@@ -373,10 +373,10 @@ export default function MovieDetailsPage() {
         </div>
       </section>
 
-      {/* Main Content */ }
+      {  }
       <div className="container mt-4">
         <div className="row g-4">
-          {/* Left: Synopsis & Cast */ }
+          {  }
           <div className="col-12">
             <div className="fz-surface p-4 mb-4">
               <h2 className="h5 fw-bold mb-2">About the Movie</h2>
@@ -435,7 +435,7 @@ export default function MovieDetailsPage() {
               </div>
             ) }
 
-            {/* Showtimes & Theaters Section */ }
+            {  }
             <section ref={ showtimesRef } id="showtimes" className="mb-5">
               <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
                 <div>
@@ -448,7 +448,7 @@ export default function MovieDetailsPage() {
                   </p>
                 </div>
 
-                {/* Language & Format Show Filters */ }
+                {  }
                 { availableDates.length > 0 &&
                   (showLanguages.length > 1 || showFormats.length > 1) && (
                     <div className="d-flex flex-wrap gap-2">
@@ -521,7 +521,7 @@ export default function MovieDetailsPage() {
                 </div>
               ) : (
                 <>
-                  {/* Date Pills */ }
+                  {  }
                   <div className="d-flex flex-wrap gap-2 mb-3">
                     { availableDates.map((dStr) => {
                       const pill = formatDatePill(dStr);
@@ -635,7 +635,7 @@ export default function MovieDetailsPage() {
               ) }
             </section>
 
-            {/* Similar Movies */ }
+            {  }
             { similarMovies.length > 0 && (
               <section>
                 <h2 className="h5 fw-bold mb-3">You Might Also Like</h2>
@@ -695,7 +695,7 @@ export default function MovieDetailsPage() {
         </div>
       </div>
 
-      {/* Trailer Modal */ }
+      {  }
       { trailerOpen &&
         movie.trailerUrl &&
         createPortal(

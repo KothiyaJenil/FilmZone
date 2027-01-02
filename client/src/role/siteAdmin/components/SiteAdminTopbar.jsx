@@ -80,7 +80,7 @@ export default function SiteAdminTopbar({
 
   return (
     <header className="fz-sa-topbar fz-glass no-print d-flex align-items-center justify-content-between gap-2 px-3 px-md-4">
-      {/* Left: toggles + module jump */ }
+      {  }
       <div className="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
         <button
           type="button"
@@ -146,7 +146,7 @@ export default function SiteAdminTopbar({
         </div>
       </div>
 
-      {/* Right: theme toggle, approvals bell, profile dropdown */ }
+      {  }
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         <ThemeToggle />
 

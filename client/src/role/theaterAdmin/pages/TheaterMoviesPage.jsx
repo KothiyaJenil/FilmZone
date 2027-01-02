@@ -96,7 +96,7 @@ export default function TheaterMoviesPage() {
         </Link>
       </div>
 
-      {/* Filters */ }
+      {  }
       <div className="fz-surface p-3 mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div className="d-flex gap-2">
           <button

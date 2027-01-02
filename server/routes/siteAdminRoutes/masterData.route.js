@@ -8,12 +8,12 @@ import {
 
 const masterDataRouter = Router();
 
-// Public GETs (reusable in Movie forms & filters)
+ 
 masterDataRouter.get("/languages", languageHandlers.list);
 masterDataRouter.get("/genres", genreHandlers.list);
 masterDataRouter.get("/formats", formatHandlers.list);
 
-// Site Admin only mutations
+ 
 masterDataRouter.use(protect, authorize("SITE_ADMIN"));
 
 masterDataRouter.post("/languages", languageHandlers.create);

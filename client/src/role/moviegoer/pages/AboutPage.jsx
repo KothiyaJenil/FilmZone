@@ -56,7 +56,7 @@ const STEPS = [
 export default function AboutPage() {
   return (
     <div className="container py-4 py-md-5 fz-page-enter">
-      {/* Hero Section */}
+      { }
       <section className="fz-about-hero mb-5">
         <span className="fz-about-badge">
           <Sparkles size={13} aria-hidden="true" />
@@ -93,7 +93,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our Mission */}
+      { }
       <section className="row g-4 align-items-center mb-5">
         <div className="col-12 col-lg-7">
           <h2 className="fz-h2 mb-2">Our Mission</h2>
@@ -153,7 +153,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Key Features */}
+      { }
       <section className="mb-5">
         <div className="text-center mb-4">
           <h2 className="fz-h2 mb-1">Why FilmZone?</h2>
@@ -179,7 +179,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* How It Works */}
+      { }
       <section className="mb-5">
         <div className="text-center mb-4">
           <h2 className="fz-h2 mb-1">How It Works</h2>
@@ -203,7 +203,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Partner Theatre CTA */}
+      { }
       <section className="fz-about-cta d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
           <h2 className="h5 fw-bold mb-1">Run a Cinema Theatre?</h2>

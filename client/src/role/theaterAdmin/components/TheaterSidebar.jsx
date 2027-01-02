@@ -24,7 +24,7 @@ export default function TheaterSidebar({
           }` }
         aria-label="Theater Admin Navigation"
       >
-        {/* Brand */ }
+        {  }
         <div className="fz-ta-brand d-flex align-items-center justify-content-between gap-2 px-3">
           <Link
             to="/theater-admin/dashboard"
@@ -54,7 +54,7 @@ export default function TheaterSidebar({
           </button>
         </div>
 
-        {/* Navigation */ }
+        {  }
         <nav className="fz-ta-nav flex-grow-1 overflow-y-auto px-2 py-3">
           { THEATER_ADMIN_NAV_ITEMS.map((item, index) => {
             const prevSection =
@@ -97,7 +97,7 @@ export default function TheaterSidebar({
           }) }
         </nav>
 
-        {/* Footer Actions */ }
+        {  }
         <div className="fz-ta-foot p-2 d-flex flex-column gap-2">
           <button
             type="button"

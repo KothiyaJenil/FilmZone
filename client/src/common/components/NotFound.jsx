@@ -76,7 +76,7 @@ export function NotFound() {
               <div className="fz-404-strip is-top" aria-hidden="true" />
               <div className="fz-404-strip is-bottom" aria-hidden="true" />
 
-              {/* Floating 3D Cinema Badges */ }
+              {  }
               <div className="fz-404-floater is-ticket" aria-hidden="true">
                 <Ticket size={ 15 } />
                 <span>Seat Not Found</span>
@@ -92,7 +92,7 @@ export function NotFound() {
                 <span>Cut! Take 404</span>
               </div>
 
-              {/* 3D Extruded 4-0-4 with Spinning Film Reel */ }
+              {  }
               <div className="fz-404-digits" aria-label="404">
                 <span className="fz-404-digit" data-digit="4">4</span>
                 <div className="fz-404-reel-wrap" aria-hidden="true">
@@ -139,7 +139,7 @@ export function NotFound() {
             </Link>
 
             <Link
-              // to={ () => navigate(-1) }
+               
               to={ -1 }
               className="fz-btn fz-btn-outline-purple fz-btn-lg"
               replace

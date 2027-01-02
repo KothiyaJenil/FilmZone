@@ -57,7 +57,7 @@ export default function SeatLayoutPreviewModal({
       } }
     >
       <div className="fz-preview-dialog">
-        {/* Header */ }
+        {  }
         <div className="fz-preview-header">
           <div className="min-w-0">
             <h2 className="h5 fw-bold mb-0 text-truncate">
@@ -84,7 +84,7 @@ export default function SeatLayoutPreviewModal({
           </button>
         </div>
 
-        {/* Body */ }
+        {  }
         <div className="fz-preview-body">
           { screenPosTop && screenBar }
 
@@ -153,7 +153,7 @@ export default function SeatLayoutPreviewModal({
 
           { !screenPosTop && screenBar }
 
-          {/* Legend */ }
+          {  }
           <div className="fz-seat-legend">
             <span className="fz-legend-item">
               <span
@@ -201,7 +201,7 @@ export default function SeatLayoutPreviewModal({
           </div>
         </div>
 
-        {/* Footer */ }
+        {  }
         <div className="fz-preview-footer">
           <span className="fz-xs">
             Preview reflects your unsaved changes as moviegoers will see them.

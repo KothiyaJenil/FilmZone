@@ -137,7 +137,7 @@ export default function TheaterShowsPage() {
 
   return (
     <div className="fz-page-enter">
-      {/* Header */ }
+      {  }
       <div className="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
         <div>
           <h1 className="fz-h2 mb-1">Weekly Show Schedule</h1>
@@ -197,7 +197,7 @@ export default function TheaterShowsPage() {
         </div>
       </div>
 
-      {/* Notices */ }
+      {  }
       { !loading && isNextWeekLocked && (
         <div
           className="fz-surface p-3 mb-4 d-flex align-items-center gap-2 small"
@@ -228,7 +228,7 @@ export default function TheaterShowsPage() {
         </div>
       ) }
 
-      {/* Monday -> Sunday Grid */ }
+      {  }
       { loading ? (
         <div className="fz-surface overflow-hidden">
           <Loader
@@ -325,7 +325,7 @@ export default function TheaterShowsPage() {
         </div>
       ) }
 
-      {/* Create Show Modal */ }
+      {  }
       { modalOpen && (
         <div
           className="modal d-block"

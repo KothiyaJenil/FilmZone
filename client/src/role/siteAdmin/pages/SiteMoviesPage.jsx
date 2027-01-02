@@ -137,7 +137,7 @@ export default function SiteMoviesPage() {
 
   return (
     <div className="fz-page-enter">
-      {/* Header */ }
+      {  }
       <div className="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
         <div className="min-w-0">
           <nav aria-label="breadcrumb" className="mb-1">
@@ -167,7 +167,7 @@ export default function SiteMoviesPage() {
         </Link>
       </div>
 
-      {/* Filters Bar */ }
+      {  }
       <div className="fz-surface p-3 mb-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
         <div className="d-flex flex-wrap gap-2">
           { STATUS_TABS.map((tab) => (
@@ -203,7 +203,7 @@ export default function SiteMoviesPage() {
         </div>
       </div>
 
-      {/* Data Section */ }
+      {  }
       { loading ? (
         <div className="fz-surface overflow-hidden">
           <Loader

@@ -10,7 +10,7 @@ const SORT_MAP = {
   duration: { durationMinutes: 1 },
 };
 
-// GET /api/moviegoer/movies
+ 
 export const getPublicMovies = async (req, res, next) => {
   try {
     const {
@@ -84,7 +84,7 @@ export const getPublicMovies = async (req, res, next) => {
 };
 
 
-// GET /api/moviegoer/movies/home
+ 
 export const getHomeMovies = async (req, res, next) => {
   try {
     const CARD_FIELDS =
@@ -138,7 +138,7 @@ const getTodayDateStr = () => {
   return `${ y }-${ m }-${ d }`;
 };
 
-// GET /api/moviegoer/movies/:slug?city=...&date=YYYY-MM-DD
+ 
 export const getPublicMovieDetails = async (req, res, next) => {
   try {
     const rawSlug = String(req.params.slug || "").trim().toLowerCase();
@@ -155,7 +155,7 @@ export const getPublicMovieDetails = async (req, res, next) => {
       throw new ApiError(404, "Movie not found.");
     }
 
-    // City precedence: logged-in DB city -> ?city query param
+     
     const dbCity = String(
       req.user?.moviegoerProfile?.location || ""
     ).trim();
@@ -239,7 +239,7 @@ export const getPublicMovieDetails = async (req, res, next) => {
       }
     }
 
-    // Similar movies (matching genre or original language)
+     
     const similarOr = [];
     if (Array.isArray(movie.genres) && movie.genres.length > 0) {
       similarOr.push({ genres: { $in: movie.genres } });

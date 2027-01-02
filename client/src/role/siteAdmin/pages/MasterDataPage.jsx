@@ -139,7 +139,7 @@ export default function MasterDataPage({
 
   return (
     <div className="fz-page-enter">
-      {/* Header */}
+      { }
       <div className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
         <div>
           <nav aria-label="breadcrumb" className="mb-1">
@@ -172,7 +172,7 @@ export default function MasterDataPage({
         </button>
       </div>
 
-      {/* Filters */}
+      { }
       <div className="fz-surface p-3 mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div className="d-flex flex-wrap gap-2">
           {["all", "active", "inactive"].map((st) => (
@@ -211,7 +211,7 @@ export default function MasterDataPage({
         </div>
       </div>
 
-      {/* Content */}
+      { }
       {loading || busy ? (
         <div className="fz-surface overflow-hidden">
           <Loader

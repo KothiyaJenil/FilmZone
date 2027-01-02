@@ -12,7 +12,7 @@ export async function updateMyTheaterProfile(payload) {
   return res.data?.data?.theater ?? res.data?.data ?? null;
 }
 
-// Theater Admin — Movies
+ 
 export const getTheaterMovies = async (params = {}) => {
   const res = await api.get(`${ BASE_PATH }/movies`, { params });
   return res.data;
@@ -30,7 +30,7 @@ export const removeMovieFromTheater = async (movieId) => {
   return res.data;
 };
 
-// Theater Admin — Weekly Shows
+ 
 export const getTheaterShows = async (week = "current") => {
   const res = await api.get(`${ BASE_PATH }/shows`, { params: { week } });
   return res.data;
@@ -48,7 +48,7 @@ export const deleteTheaterShow = async (showId) => {
   return res.data;
 };
 
-// Public Moviegoer — Theaters
+ 
 export const getPublicTheaters = async (params) => {
   const res = await api.get("/moviegoer/theaters", params ? { params } : undefined);
   return res.data;

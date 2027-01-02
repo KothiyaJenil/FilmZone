@@ -40,8 +40,8 @@ const TOOLS = [
 
 const ROW_LEVEL_TIERS = new Set(["standard", "premium", "recliner"]);
 const MIN_ROWS = 1;
-const MAX_ROWS = 26; // A–Z
-const MIN_COLS = 1; // No hard upper limit (N columns)
+const MAX_ROWS = 26;  
+const MIN_COLS = 1;  
 
 const getRowLabel = (index) => {
   let n = index;
@@ -62,7 +62,7 @@ const resolveSeatStatus = (type, existingStatus) => {
   return "available";
 };
 
-// Always re-computes rowLabel (A, B, C...) and sequential seat numbers
+ 
 const recomputeGrid = (rawGrid) =>
   rawGrid.map((row, rowIndex) => {
     const rowLabel = getRowLabel(rowIndex);
@@ -92,7 +92,7 @@ const recomputeGrid = (rawGrid) =>
     return { rowLabel, rowIndex, seats };
   });
 
-// Primary billable tier for divider banner (never "wheelchair" / "gap" / "disabled")
+ 
 const getRowPrimaryTier = (row) => {
   for (const seat of row.seats) {
     if (ROW_LEVEL_TIERS.has(seat.type)) return seat.type;
@@ -147,7 +147,7 @@ export default function SeatLayoutDesignerPage() {
   const [activeTool, setActiveTool] = useState("standard");
   const [screenPosTop, setScreenPosTop] = useState(true);
 
-  // Drag & Drop state
+   
   const [dragRowIdx, setDragRowIdx] = useState(null);
   const [dragOverRowIdx, setDragOverRowIdx] = useState(null);
   const [dragColIdx, setDragColIdx] = useState(null);
@@ -202,7 +202,7 @@ export default function SeatLayoutDesignerPage() {
     };
   }, [screenId, navigate]);
 
-  // Pure calculation — ESLint react-hooks/immutability clean
+   
   const counts = useMemo(() => {
     const perRow = grid.map((row) => {
       let activeInRow = 0;
@@ -268,7 +268,7 @@ export default function SeatLayoutDesignerPage() {
     };
   }, [grid]);
 
-  // Apply uniform rows (1-26 / A-Z) and N columns (>= 1) across all rows
+   
   const handleApplyDimensions = (e) => {
     e?.preventDefault();
     const nextRows = Math.min(
@@ -317,7 +317,7 @@ export default function SeatLayoutDesignerPage() {
     toast.info(`Grid updated to ${nextRows} rows × ${nextCols} slots.`);
   };
 
-  // Resize a SINGLE row's custom column/seat count (any N >= 1)
+   
   const handleResizeRowCols = (rowIndex, rawNextCount) => {
     const parsed = Math.floor(Number(rawNextCount));
     if (!Number.isFinite(parsed) || parsed < MIN_COLS) return;
@@ -356,7 +356,7 @@ export default function SeatLayoutDesignerPage() {
     });
   };
 
-  // Paint ONLY the clicked single seat
+   
   const handlePaintCell = (rowIndex, colIndex) => {
     setGrid((prev) =>
       recomputeGrid(
@@ -387,7 +387,7 @@ export default function SeatLayoutDesignerPage() {
     );
   };
 
-  // Quick-fill whole row when clicking row letter
+   
   const handlePaintRow = (rowIndex) => {
     setGrid((prev) =>
       recomputeGrid(
@@ -411,7 +411,7 @@ export default function SeatLayoutDesignerPage() {
     );
   };
 
-  // Quick-fill whole column (skips rows shorter than colIndex)
+   
   const handlePaintColumn = (colIndex) => {
     setGrid((prev) =>
       recomputeGrid(
@@ -442,7 +442,7 @@ export default function SeatLayoutDesignerPage() {
     );
   };
 
-  // Drag & Drop Complete Row
+   
   const handleRowDragStart = (e, rowIndex) => {
     setDragRowIdx(rowIndex);
     e.dataTransfer.effectAllowed = "move";
@@ -498,7 +498,7 @@ export default function SeatLayoutDesignerPage() {
     setDragOverRowIdx(null);
   };
 
-  // Drag & Drop Column (safely skips rows shorter than either column index)
+   
   const handleColDrop = (e, targetColIdx) => {
     e.preventDefault();
     const raw = e.dataTransfer.getData("text/plain");
@@ -570,7 +570,7 @@ export default function SeatLayoutDesignerPage() {
     });
   };
 
-  // Insert a new row directly below any existing row (inherits that row's length)
+   
   const handleInsertRowAfter = (rowIndex) => {
     if (grid.length >= MAX_ROWS) {
       toast.warning(`Maximum ${MAX_ROWS} rows (A–Z) allowed per screen.`);
@@ -720,7 +720,7 @@ export default function SeatLayoutDesignerPage() {
     </div>
   );
 
-  // Price divider renders only when row tier changes (never for Wheelchair)
+   
   const rowsWithDivider = grid.reduce((acc, row) => {
     const tier = getRowPrimaryTier(row);
     const prevTier = acc.length > 0 ? acc[acc.length - 1].tier : null;
@@ -731,7 +731,7 @@ export default function SeatLayoutDesignerPage() {
 
   return (
     <div className="fz-page-enter">
-      {/* Page Head */}
+      { }
       <div className="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
         <div className="min-w-0">
           <nav aria-label="breadcrumb" className="mb-1">
@@ -799,7 +799,7 @@ export default function SeatLayoutDesignerPage() {
         </div>
       </div>
 
-      {/* Top Paint Brush + Row & Column Controls */}
+      { }
       <div className="fz-surface p-3 p-md-4 mb-4">
         <div className="d-flex justify-content-between align-items-end flex-wrap gap-3">
           <div>
@@ -902,15 +902,15 @@ export default function SeatLayoutDesignerPage() {
         </div>
       </div>
 
-      {/* Main 2-Column Designer Grid */}
+      { }
       <div className="fz-seat-layout-grid">
-        {/* Left: Seat Canvas */}
+        { }
         <div className="fz-seat-canvas">
           {screenPosTop && screenBar}
 
           <div className="fz-seat-scroll">
             <div className="fz-seat-grid-inner">
-              {/* Draggable & Clickable Column Headers */}
+              { }
               <div className="fz-col-header-row">
                 <span className="fz-col-spacer-left" />
                 {Array.from({ length: counts.maxCols }, (_, cIdx) => (
@@ -950,7 +950,7 @@ export default function SeatLayoutDesignerPage() {
                 const rowStats = counts.perRow[row.rowIndex];
                 return (
                   <div key={row.rowLabel}>
-                    {/* Price Tag Banner (never shown for Wheelchair Tier) */}
+                    { }
                     {showDivider && tier && categories[tier] && (
                       <div className="fz-tier-divider">
                         <span className="fz-tier-divider-label">
@@ -975,7 +975,7 @@ export default function SeatLayoutDesignerPage() {
                       onDragOver={(e) => handleRowDragOver(e, row.rowIndex)}
                       onDrop={(e) => handleRowDrop(e, row.rowIndex)}
                     >
-                      {/* Full-row drag handle + row letter */}
+                      { }
                       <div
                         draggable
                         onDragStart={(e) => handleRowDragStart(e, row.rowIndex)}
@@ -1043,7 +1043,7 @@ export default function SeatLayoutDesignerPage() {
                         );
                       })}
 
-                      {/* Per-row custom column/seat controls + Insert / Delete */}
+                      { }
                       <div className="fz-row-actions">
                         <div
                           className="fz-row-col-ctrl"
@@ -1116,7 +1116,7 @@ export default function SeatLayoutDesignerPage() {
 
           {!screenPosTop && screenBar}
 
-          {/* Legend */}
+          { }
           <div className="fz-seat-legend">
             <span className="fz-legend-item">
               <span
@@ -1169,7 +1169,7 @@ export default function SeatLayoutDesignerPage() {
           </div>
         </div>
 
-        {/* Right: Pricing & Capacity Sidebar */}
+        { }
         <aside className="d-flex flex-column gap-4">
           <div className="fz-surface p-3 p-md-4">
             <h2 className="h6 fw-bold mb-3">Seat Pricing Tiers</h2>
@@ -1251,7 +1251,7 @@ export default function SeatLayoutDesignerPage() {
         </aside>
       </div>
 
-      {/* Moviegoer Preview Modal */}
+      { }
       <SeatLayoutPreviewModal
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}

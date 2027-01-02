@@ -188,7 +188,7 @@ export default function ScreensPage() {
 
   return (
     <div className="fz-page-enter">
-      {/* Header */ }
+      {  }
       <div className="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
         <div className="min-w-0">
           <nav aria-label="breadcrumb" className="mb-1">
@@ -238,7 +238,7 @@ export default function ScreensPage() {
         </div>
       </div>
 
-      {/* Screen Capacity Progress Card */ }
+      {  }
       { !loading && theater && (
         <div className="fz-surface p-3 mb-4">
           <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
@@ -270,7 +270,7 @@ export default function ScreensPage() {
         </div>
       ) }
 
-      {/* Data Section */ }
+      {  }
       { loading || busy ? (
         <div className="fz-surface overflow-hidden">
           <Loader
@@ -455,7 +455,7 @@ export default function ScreensPage() {
         </div>
       ) }
 
-      {/* Add / Edit Screen Modal */ }
+      {  }
       <ScreenFormModal
         key={
           editingScreen?._id ||

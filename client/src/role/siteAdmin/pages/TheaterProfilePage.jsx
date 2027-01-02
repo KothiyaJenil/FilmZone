@@ -300,7 +300,7 @@ export default function TheaterProfilePage() {
 
   return (
     <div className="fz-page-enter" style={ { maxWidth: "960px" } }>
-      {/* Header */ }
+      {  }
       <div className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
         <div className="min-w-0">
           <nav aria-label="breadcrumb" className="mb-1">
@@ -347,7 +347,7 @@ export default function TheaterProfilePage() {
         ) }
       </div>
 
-      {/* Status Reason Alert (if rejected / suspended) */ }
+      {  }
       { (theater.status === "rejected" || theater.status === "suspended") &&
         theater.rejectionReason && (
           <div
@@ -368,7 +368,7 @@ export default function TheaterProfilePage() {
         ) }
 
       <form onSubmit={ handleSave } noValidate className="d-flex flex-column gap-4">
-        {/* 1. Theatre Details */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -469,7 +469,7 @@ export default function TheaterProfilePage() {
           </div>
         </section>
 
-        {/* 2. Location & Address */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -578,7 +578,7 @@ export default function TheaterProfilePage() {
           </div>
         </section>
 
-        {/* 3. Contact Info */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -666,7 +666,7 @@ export default function TheaterProfilePage() {
           </div>
         </section>
 
-        {/* 4. Amenities & Business Info */ }
+        {  }
         <section className="fz-surface p-3 p-sm-4">
           <div
             className="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom"
@@ -763,7 +763,7 @@ export default function TheaterProfilePage() {
           </div>
         </section>
 
-        {/* Action Buttons (Edit Mode) */ }
+        {  }
         { isEditing && (
           <div className="d-flex flex-wrap justify-content-end gap-2 pb-4">
             <button

@@ -108,7 +108,7 @@ const sanitizeMoviePayload = (body) => {
   };
 };
 
-// GET /api/site-admin/movies
+ 
 export const getMovies = async (req, res, next) => {
   try {
     const { status, search } = req.query;
@@ -137,7 +137,7 @@ export const getMovies = async (req, res, next) => {
   }
 };
 
-// GET /api/site-admin/movies/:movieId
+ 
 export const getMovieById = async (req, res, next) => {
   try {
     const { movieId } = req.params;
@@ -156,7 +156,7 @@ export const getMovieById = async (req, res, next) => {
   }
 };
 
-// POST /api/site-admin/movies
+ 
 export const createMovie = async (req, res, next) => {
   try {
     const payload = sanitizeMoviePayload(req.body);
@@ -182,7 +182,7 @@ export const createMovie = async (req, res, next) => {
   }
 };
 
-// PUT /api/site-admin/movies/:movieId
+ 
 export const updateMovie = async (req, res, next) => {
   try {
     const { movieId } = req.params;
@@ -219,7 +219,7 @@ export const updateMovie = async (req, res, next) => {
   }
 };
 
-// DELETE /api/site-admin/movies/:movieId
+ 
 export const deleteMovie = async (req, res, next) => {
   try {
     const { movieId } = req.params;

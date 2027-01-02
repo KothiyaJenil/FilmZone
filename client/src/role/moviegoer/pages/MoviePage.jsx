@@ -89,7 +89,7 @@ export default function MoviesPage() {
 
   return (
     <div className="container py-4 fz-page-enter">
-      {/* Header + Now Showing / Coming Soon Switch */ }
+      {  }
       <div className="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
         <div>
           <h1 className="fz-h2 mb-1">Movies</h1>
@@ -136,10 +136,10 @@ export default function MoviesPage() {
         </div>
       </div>
 
-      {/* Filters Bar */ }
+      {  }
       <div className="fz-movies-filter-bar mb-4">
         <div className="row g-2 align-items-center">
-          {/* Search */ }
+          {  }
           <div className="col-12 col-lg-4">
             <div className="position-relative">
               <Search
@@ -158,7 +158,7 @@ export default function MoviesPage() {
             </div>
           </div>
 
-          {/* Language */ }
+          {  }
           <div className="col-6 col-md-3 col-lg-2">
             <select
               className="form-select fz-input"
@@ -178,7 +178,7 @@ export default function MoviesPage() {
             </select>
           </div>
 
-          {/* Genre */ }
+          {  }
           <div className="col-6 col-md-3 col-lg-2">
             <select
               className="form-select fz-input"
@@ -198,7 +198,7 @@ export default function MoviesPage() {
             </select>
           </div>
 
-          {/* Format */ }
+          {  }
           <div className="col-6 col-md-3 col-lg-2">
             <select
               className="form-select fz-input"
@@ -218,7 +218,7 @@ export default function MoviesPage() {
             </select>
           </div>
 
-          {/* Sort */ }
+          {  }
           <div className="col-6 col-md-3 col-lg-2">
             <select
               className="form-select fz-input"
@@ -237,7 +237,7 @@ export default function MoviesPage() {
           </div>
         </div>
 
-        {/* Result count + Reset */ }
+        {  }
         { !loading && (
           <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 pt-2 border-top"
             style={ { borderColor: "var(--fz-border)" } }>
@@ -259,7 +259,7 @@ export default function MoviesPage() {
         ) }
       </div>
 
-      {/* Movie Grid / Skeleton / Empty / Error */ }
+      {  }
       { loading ? (
         <MovieCardSkeleton count={ 4 } />
       ) : error ? (

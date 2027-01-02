@@ -157,7 +157,7 @@ export default function MovieFormPage() {
     };
   }, [isEdit, movieId, navigate]);
 
-  // Keep existing values selectable even if a master item was deactivated later
+   
   const languageOptions = useMemo(
     () =>
       mergeUnique(master.languages, [
@@ -319,7 +319,7 @@ export default function MovieFormPage() {
 
   return (
     <form onSubmit={ handleSubmit } className="fz-page-enter">
-      {/* Top Header */ }
+      {  }
       <div
         className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 pb-3 mb-4 border-bottom"
         style={ { borderColor: "var(--fz-border)" } }
@@ -354,7 +354,7 @@ export default function MovieFormPage() {
         </div>
       </div>
 
-      {/* Missing Fields Warning Banner */ }
+      {  }
       { missingFields.length > 0 && (
         <div className="fz-movie-warning-banner mb-4">
           <span className="fz-movie-warning-dot">!</span>
@@ -370,11 +370,11 @@ export default function MovieFormPage() {
         </div>
       ) }
 
-      {/* Main 2-Column Layout */ }
+      {  }
       <div className="row g-4 align-items-start">
-        {/* Left Column (~66%) */ }
+        {  }
         <div className="col-12 col-lg-8 d-flex flex-column gap-4">
-          {/* Section 1: Basic Information */ }
+          {  }
           <section className="fz-surface p-3 p-md-4">
             <div
               className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom"
@@ -497,7 +497,7 @@ export default function MovieFormPage() {
             </div>
           </section>
 
-          {/* Section 2: Languages, Genres & Formats (Master Data Driven) */ }
+          {  }
           <section className="fz-surface p-3 p-md-4">
             <h2
               className="fz-movie-section-title pb-2 mb-3 border-bottom"
@@ -506,7 +506,7 @@ export default function MovieFormPage() {
               2. Languages, Genres &amp; Formats
             </h2>
 
-            {/* Original Language Dropdown */ }
+            {  }
             <div className="mb-3">
               <div className="d-flex align-items-center justify-content-between mb-1">
                 <label className="form-label small fw-semibold mb-0">
@@ -535,7 +535,7 @@ export default function MovieFormPage() {
               </select>
             </div>
 
-            {/* Dubbed / Available Languages Pills */ }
+            {  }
             <div className="mb-3">
               <div className="fz-xs mb-2">
                 Dubbed / Additional Languages (click to toggle)
@@ -569,7 +569,7 @@ export default function MovieFormPage() {
               ) }
             </div>
 
-            {/* Genres Pills */ }
+            {  }
             <div
               className="pt-3 mb-3 border-top"
               style={ { borderColor: "var(--fz-border)" } }
@@ -611,7 +611,7 @@ export default function MovieFormPage() {
               ) }
             </div>
 
-            {/* Formats Pills */ }
+            {  }
             <div
               className="pt-3 border-top"
               style={ { borderColor: "var(--fz-border)" } }
@@ -664,7 +664,7 @@ export default function MovieFormPage() {
             </div>
           </section>
 
-          {/* Section 3: Director & Cast */ }
+          {  }
           <section className="fz-surface p-3 p-md-4">
             <div
               className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom"
@@ -774,9 +774,9 @@ export default function MovieFormPage() {
           </section>
         </div>
 
-        {/* Right Column (~33%) */ }
+        {  }
         <div className="col-12 col-lg-4 d-flex flex-column gap-4">
-          {/* Section 4: Media & Trailer */ }
+          {  }
           <section className="fz-surface p-3 p-md-4 d-flex flex-column gap-3">
             <h2
               className="fz-movie-section-title pb-2 border-bottom"
@@ -859,7 +859,7 @@ export default function MovieFormPage() {
             </div>
           </section>
 
-          {/* Section 5: Publishing & Visibility */ }
+          {  }
           <section className="fz-surface p-3 p-md-4 d-flex flex-column gap-3">
             <h2
               className="fz-movie-section-title pb-2 border-bottom"
@@ -920,7 +920,7 @@ export default function MovieFormPage() {
             </label>
           </section>
 
-          {/* Section 6: Ratings (Read-Only) */ }
+          {  }
           <section className="fz-surface p-3 p-md-4 d-flex flex-column gap-2">
             <h2
               className="fz-movie-section-title pb-2 border-bottom"
@@ -956,7 +956,7 @@ export default function MovieFormPage() {
         </div>
       </div>
 
-      {/* Bottom Action Bar */ }
+      {  }
       <div className="fz-surface p-3 mt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
         <button
           type="button"

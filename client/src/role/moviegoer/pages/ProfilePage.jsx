@@ -96,7 +96,7 @@ export default function ProfilePage() {
         if (setUser) setUser(data);
       })
       .catch(() => {
-        // Keep authUser data if profile fetch fails temporarily
+         
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -107,7 +107,7 @@ export default function ProfilePage() {
     };
   }, [setUser]);
 
-  // Keep location in sync when user changes city from navbar
+   
   const liveProfile = readProfileData(profileDoc || authUser);
   const liveLocation =
     readProfileData(authUser).location || liveProfile.location;
@@ -215,7 +215,7 @@ export default function ProfilePage() {
     <>
       <PageTitle title={"profile"}/>
       <div className="container-xl py-4 fz-page-enter" style={ { maxWidth: "860px" } }>
-        {/* Header Card */ }
+        {  }
         <div className="fz-surface p-3 p-sm-4 mb-4">
           <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
             <div className="d-flex align-items-center gap-3 min-w-0">
@@ -263,7 +263,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Personal Details Card */ }
+        {  }
         <div className="fz-surface p-3 p-sm-4">
           <div className="d-flex align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom" style={ { borderColor: "var(--fz-border)" } }>
             <h2 className="fz-h3 mb-0">Profile Details</h2>
@@ -274,8 +274,8 @@ export default function ProfilePage() {
 
           <form onSubmit={ handleSave } noValidate>
             <div className="row g-3">
-              {/* Name (Read-only) */ }
-              {/* Full Name */ }
+              {  }
+              {  }
               <div className="col-12 col-md-6">
                 <label
                   htmlFor="profile-username"
@@ -307,7 +307,7 @@ export default function ProfilePage() {
                 ) }
               </div>
 
-              {/* Email (Read-only) */ }
+              {  }
               <div className="col-12 col-md-6">
                 <label className="form-label small fw-semibold fz-meta mb-1">
                   Email Address
@@ -324,7 +324,7 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              {/* Location (Read-only — updated from Navbar CityPicker) */ }
+              {  }
               <div className="col-12 col-md-6">
                 <label className="form-label small fw-semibold fz-meta mb-1">
                   Location (City)
@@ -353,7 +353,7 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              {/* Phone Number */ }
+              {  }
               <div className="col-12 col-md-6">
                 <label
                   htmlFor="profile-phone"
@@ -389,7 +389,7 @@ export default function ProfilePage() {
                 ) }
               </div>
 
-              {/* Gender */ }
+              {  }
               <div className="col-12 col-md-6">
                 <label
                   htmlFor="profile-gender"
@@ -418,7 +418,7 @@ export default function ProfilePage() {
                 ) }
               </div>
 
-              {/* Date of Birth */ }
+              {  }
               <div className="col-12 col-md-6">
                 <label
                   htmlFor="profile-dob"
@@ -453,7 +453,7 @@ export default function ProfilePage() {
                 ) }
               </div>
 
-              {/* Married Status */ }
+              {  }
               <div className="col-12 col-md-6">
                 <label
                   htmlFor="profile-married"
@@ -489,7 +489,7 @@ export default function ProfilePage() {
                 ) }
               </div>
 
-              {/* Anniversary Date (only when Married) */ }
+              {  }
               { (isEditing
                 ? form.marriedStatus === "married"
                 : liveProfile.marriedStatus === "married") && (
@@ -531,7 +531,7 @@ export default function ProfilePage() {
                 ) }
             </div>
 
-            {/* Save / Cancel */ }
+            {  }
             { isEditing && (
               <div
                 className="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top"

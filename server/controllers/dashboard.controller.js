@@ -18,7 +18,7 @@ const formatDateKey = (date) => {
 const getCurrentWeekRange = () => {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
-  const day = now.getDay(); // 0=Sun, 1=Mon ... 5=Fri, 6=Sat
+  const day = now.getDay();  
   const diffToMon = day === 0 ? -6 : 1 - day;
 
   const start = new Date(now);
@@ -34,7 +34,7 @@ const getCurrentWeekRange = () => {
   };
 };
 
-// GET /api/site-admin/dashboard
+ 
 export const getSiteAdminDashboard = AsyncHandler(async (_req, res) => {
   const [
     totalUsers,
@@ -118,7 +118,7 @@ export const getSiteAdminDashboard = AsyncHandler(async (_req, res) => {
   );
 });
 
-// GET /api/theater-admin/dashboard
+ 
 export const getTheaterAdminDashboard = AsyncHandler(async (req, res) => {
   const theater = await Theater.findOne({ owner: req.user._id }).lean();
   if (!theater) {

@@ -70,7 +70,7 @@ export default function TheaterTopbar({
 
   return (
     <header className="fz-ta-topbar fz-glass no-print d-flex align-items-center justify-content-between gap-2 px-3 px-md-4">
-      {/* Left: Sidebar Toggles + Module Jump */}
+      { }
       <div className="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
         <button
           type="button"
@@ -136,7 +136,7 @@ export default function TheaterTopbar({
         </div>
       </div>
 
-      {/* Right: Theme Toggle, Notifications, Profile Dropdown */}
+      { }
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         <ThemeToggle />
 

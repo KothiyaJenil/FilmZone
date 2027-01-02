@@ -7,7 +7,7 @@ export default function MoviegoerFooter() {
     <footer className="fz-footer no-print">
       <div className="container-xl">
         <div className="row g-4 pb-4">
-          {/* Brand Column */ }
+          {  }
           <div className="col-12 col-lg-4">
             <Link
               to="/"
@@ -56,7 +56,7 @@ export default function MoviegoerFooter() {
             </div>
           </div>
 
-          {/* Explore */ }
+          {  }
           <div className="col-6 col-md-4 col-lg-2 offset-lg-1">
             <h4 className="fz-footer-heading mb-3">Explore</h4>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
@@ -83,7 +83,7 @@ export default function MoviegoerFooter() {
             </ul>
           </div>
 
-          {/* Account */ }
+          {  }
           <div className="col-6 col-md-4 col-lg-2">
             <h4 className="fz-footer-heading mb-3">Account</h4>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
@@ -110,7 +110,7 @@ export default function MoviegoerFooter() {
             </ul>
           </div>
 
-          {/* Support & Partners */ }
+          {  }
           <div className="col-12 col-md-4 col-lg-3">
             <h4 className="fz-footer-heading mb-3">Support &amp; Partners</h4>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
@@ -138,7 +138,7 @@ export default function MoviegoerFooter() {
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */ }
+        {  }
         <div
           className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 pt-3 border-top"
           style={ { borderColor: "var(--fz-border)" } }

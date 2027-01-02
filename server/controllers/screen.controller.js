@@ -27,7 +27,7 @@ const DEFAULT_CATEGORIES = {
   wheelchair: { label: "Wheelchair", basePrice: 180 },
 };
 
-const MAX_ROWS = 26; // A–Z
+const MAX_ROWS = 26;  
 
 const assertValidObjectId = (id, label = "ID") => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -172,7 +172,7 @@ const sanitizeAndCountSeatLayout = (rawLayout) => {
   };
 };
 
-// GET /api/theater-admin/screens
+ 
 export const getScreens = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -195,7 +195,7 @@ export const getScreens = async (req, res, next) => {
   }
 };
 
-// GET /api/theater-admin/screens/:screenId
+ 
 export const getScreenById = async (req, res, next) => {
   try {
     const { screenId } = req.params;
@@ -222,7 +222,7 @@ export const getScreenById = async (req, res, next) => {
   }
 };
 
-// POST /api/theater-admin/screens
+ 
 export const createScreen = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -265,7 +265,7 @@ export const createScreen = async (req, res, next) => {
   }
 };
 
-// POST /api/theater-admin/screens/auto-generate
+ 
 export const autoGenerateScreens = async (req, res, next) => {
   try {
     const theater = await getOwnedTheater(req.user._id);
@@ -326,7 +326,7 @@ export const autoGenerateScreens = async (req, res, next) => {
   }
 };
 
-// PUT /api/theater-admin/screens/:screenId
+ 
 export const updateScreen = async (req, res, next) => {
   try {
     const { screenId } = req.params;
@@ -386,7 +386,7 @@ export const updateScreen = async (req, res, next) => {
   }
 };
 
-// DELETE /api/theater-admin/screens/:screenId
+ 
 export const deleteScreen = async (req, res, next) => {
   try {
     const { screenId } = req.params;
@@ -410,7 +410,7 @@ export const deleteScreen = async (req, res, next) => {
   }
 };
 
-// PUT /api/theater-admin/screens/:screenId/seat-layout
+ 
 export const saveScreenSeatLayout = async (req, res, next) => {
   try {
     const { screenId } = req.params;

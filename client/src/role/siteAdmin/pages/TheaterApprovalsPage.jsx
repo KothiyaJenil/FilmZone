@@ -68,7 +68,7 @@ export default function TheaterApprovalsPage() {
 
   const [actionState, setActionState] = useState({ id: null, type: null });
   const [rejectTarget, setRejectTarget] = useState(null);
-  const [modalMode, setModalMode] = useState(null); // "reject" | "suspend" | null
+  const [modalMode, setModalMode] = useState(null);  
 
   const handleTabChange = (nextTab) => {
     if (nextTab === statusTab) return;
@@ -208,7 +208,7 @@ export default function TheaterApprovalsPage() {
 
   return (
     <div className="fz-page-enter">
-      {/* Header */ }
+      {  }
       <div className="mb-4">
         <nav aria-label="breadcrumb" className="mb-1">
           <ol className="breadcrumb mb-0 small">
@@ -243,7 +243,7 @@ export default function TheaterApprovalsPage() {
         </p>
       </div>
 
-      {/* Tabs + Search */ }
+      {  }
       <div className="fz-surface p-3 mb-4">
         <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
           <div className="fz-scroll-box">
@@ -296,7 +296,7 @@ export default function TheaterApprovalsPage() {
         </div>
       </div>
 
-      {/* Data Section: Inline FilmZone Loader / Error / Empty / List */ }
+      {  }
       { isBusy ? (
         <div className="fz-surface overflow-hidden">
           <Loader fullScreen={ false } message={ loaderMessage } tip="" />
@@ -348,7 +348,7 @@ export default function TheaterApprovalsPage() {
             return (
               <div key={ theater._id } className="fz-surface p-3 p-md-4">
                 <div className="d-flex flex-column flex-lg-row align-items-lg-start justify-content-between gap-3">
-                  {/* Left: Theatre Info */ }
+                  {  }
                   <div className="min-w-0 flex-grow-1">
                     <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
                       <span
@@ -467,7 +467,7 @@ export default function TheaterApprovalsPage() {
                       ) }
                   </div>
 
-                  {/* Right: Status-Based Action Buttons */ }
+                  {  }
                   { theater.status === "pending" && (
                     <div className="d-flex flex-wrap gap-2 flex-shrink-0">
                       <button
@@ -528,7 +528,7 @@ export default function TheaterApprovalsPage() {
         </div>
       ) }
 
-      {/* Shared Reject / Suspend Reason Modal */ }
+      {  }
       <RejectReasonModal
         key={ `${ modalMode || "closed" }-${ rejectTarget?._id || "none" }` }
         open={ Boolean(rejectTarget) }

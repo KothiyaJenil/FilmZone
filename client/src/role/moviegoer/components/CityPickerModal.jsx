@@ -12,7 +12,7 @@ function normalizeCities(raw) {
       ? raw.data
       : [];
 
-  // Already flattened by MoviegoerNavbar: [{ id, name, stateName }]
+   
   if (
     list.length > 0 &&
     typeof list[0]?.name === "string" &&
@@ -21,7 +21,7 @@ function normalizeCities(raw) {
     return list;
   }
 
-  // Raw State docs from /site-admin/cities/get-cities: [{ _id, name, cities: [{ _id, name }] }]
+   
   const rows = [];
   for (const st of list) {
     const stateName = String(st?.name ?? "").trim();
@@ -137,7 +137,7 @@ export default function CityPickerModal({
             borderRadius: "18px",
           } }
         >
-          {/* Header */ }
+          {  }
           <div
             className="modal-header border-bottom px-4 py-3"
             style={ { borderColor: "var(--fz-border)" } }
@@ -185,9 +185,9 @@ export default function CityPickerModal({
             </button>
           </div>
 
-          {/* Body */ }
+          {  }
           <div className="modal-body px-4 py-3 d-flex flex-column gap-3">
-            {/* Search Input */ }
+            {  }
             <div className="position-relative">
               <Search
                 size={ 15 }
@@ -223,7 +223,7 @@ export default function CityPickerModal({
               ) }
             </div>
 
-            {/* Count Label */ }
+            {  }
             { !isLoading && filteredCities.length > 0 && (
               <div className="d-flex align-items-center justify-content-between">
                 <span className="fz-xs fw-semibold text-uppercase">
@@ -236,7 +236,7 @@ export default function CityPickerModal({
               </div>
             ) }
 
-            {/* City Grid */ }
+            {  }
             { isLoading ? (
               <div className="py-4">
                 <Loader fullScreen={ false } message="Loading cities..." tip="" />

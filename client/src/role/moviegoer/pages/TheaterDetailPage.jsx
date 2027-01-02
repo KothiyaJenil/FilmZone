@@ -86,7 +86,7 @@ export default function TheaterDetailPage() {
 
   return (
     <div className="container py-4 fz-page-enter">
-      {/* Theater Info Banner */ }
+      {  }
       <div className="fz-surface p-4 mb-4">
         <h1 className="fz-h2 mb-1">{ theater.theatreName }</h1>
         <div className="fz-meta d-flex flex-wrap align-items-center gap-3 mb-2">
@@ -119,7 +119,7 @@ export default function TheaterDetailPage() {
         ) }
       </div>
 
-      {/* Date Selector */ }
+      {  }
       { availableDates.length > 0 && (
         <div className="d-flex flex-wrap gap-2 mb-4">
           { availableDates.map((dStr) => {
@@ -146,7 +146,7 @@ export default function TheaterDetailPage() {
         </div>
       ) }
 
-      {/* Active Movies & Showtimes */ }
+      {  }
       <h2 className="h5 fw-bold mb-3">Now Showing at { theater.theatreName }</h2>
 
       { activeMovies.length === 0 ? (

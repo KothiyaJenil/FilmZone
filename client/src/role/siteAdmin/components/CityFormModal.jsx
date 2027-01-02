@@ -195,7 +195,7 @@ export default function CityFormModal({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
+        { }
         <div
           className="d-flex align-items-center justify-content-between gap-2 px-4 py-3 border-bottom"
           style={{ borderColor: "var(--fz-border)" }}
@@ -230,10 +230,10 @@ export default function CityFormModal({
           </button>
         </div>
 
-        {/* Form */}
+        { }
         <form onSubmit={handleSubmit} noValidate>
           <div className="p-4 row g-3">
-            {/* State Field */}
+            { }
             <div className="col-12">
               <label
                 htmlFor={isEdit ? "city-state-edit" : "city-state-select"}
@@ -306,7 +306,7 @@ export default function CityFormModal({
               )}
             </div>
 
-            {/* City Field(s) */}
+            { }
             <div className="col-12">
               <label
                 htmlFor="city-name"
@@ -405,7 +405,7 @@ export default function CityFormModal({
             </div>
           </div>
 
-          {/* Footer */}
+          { }
           <div
             className="d-flex flex-wrap justify-content-end gap-2 px-4 py-3 border-top"
             style={{

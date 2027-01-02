@@ -35,7 +35,7 @@ export default function MovieTheatersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Listen for guest city updates from MoviegoerNavbar (no page refresh needed)
+   
   useEffect(() => {
     const onGuestCityChange = (e) => {
       setGuestCityState(String(e?.detail ?? getGuestCity()).trim());
@@ -48,7 +48,7 @@ export default function MovieTheatersPage() {
   useEffect(() => {
     let active = true;
 
-    // Logged in -> ALWAYS fetch city from user collection and clear localStorage
+     
     if (isLoggedIn) {
       clearGuestCity();
 
@@ -72,7 +72,7 @@ export default function MovieTheatersPage() {
           if (active) setLoading(false);
         });
     } else if (guestCityState) {
-      // Guest with localStorage city -> fetch theaters for guest city
+       
       getPublicTheaters({ city: guestCityState })
         .then((res) => {
           if (!active) return;
@@ -93,7 +93,7 @@ export default function MovieTheatersPage() {
           if (active) setLoading(false);
         });
     } else {
-      // Guest with no city selected -> stop loading without fetching all theaters
+       
       Promise.resolve().then(() => {
         if (!active) return;
         setCity("");
@@ -144,7 +144,7 @@ export default function MovieTheatersPage() {
 
   return (
     <div className="container py-4 fz-page-enter">
-      {/* Header */ }
+      {  }
       <div className="mb-4">
         <h1 className="fz-h2 mb-1">
           { selectedCity ? `Theaters in ${ selectedCity }` : "Theaters" }
@@ -156,7 +156,7 @@ export default function MovieTheatersPage() {
         </p>
       </div>
 
-      {/* States: Loading -> No City Selected -> Error -> Empty -> Grid */ }
+      {  }
       { loading ? (
         <div className="fz-surface overflow-hidden">
           <Loader fullScreen={ false } message="Loading theaters..." tip="" />
@@ -194,7 +194,7 @@ export default function MovieTheatersPage() {
         </div>
       ) : (
         <>
-          {/* Search Bar */ }
+          {  }
           <div className="fz-surface p-3 mb-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
             <div
               className="position-relative flex-grow-1"
@@ -221,7 +221,7 @@ export default function MovieTheatersPage() {
             </span>
           </div>
 
-          {/* Empty or Theater Cards Grid */ }
+          {  }
           { filteredTheaters.length === 0 ? (
             <div className="fz-surface p-5 text-center">
               <div

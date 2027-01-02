@@ -181,7 +181,7 @@ export default function HomePage() {
 
   return (
     <div className="container py-4 fz-page-enter">
-      {/* Loading State */ }
+      {  }
       { loading ? (
         <div className="d-flex flex-column gap-4">
           <div
@@ -199,7 +199,7 @@ export default function HomePage() {
         </div>
       ) : (
         <>
-          {/* Hero Spotlight Carousel */ }
+          {  }
           { activeHero && (
             <section className="fz-hero mb-5">
               { (activeHero.backdropUrl || activeHero.posterUrl) && (
@@ -314,7 +314,7 @@ export default function HomePage() {
             </section>
           ) }
 
-          {/* Now Showing */ }
+          {  }
           <MovieGridSection
             title="Now Showing"
             subtitle="Top movies playing in cinemas right now"
@@ -323,7 +323,7 @@ export default function HomePage() {
             movies={ data.nowShowing }
           />
 
-          {/* Recommended */ }
+          {  }
           <MovieGridSection
             title="Recommended For You"
             subtitle="Handpicked movies from the FilmZone team"
@@ -332,7 +332,7 @@ export default function HomePage() {
             movies={ data.recommended }
           />
 
-          {/* Coming Soon */ }
+          {  }
           <MovieGridSection
             title="Coming Soon"
             subtitle="Upcoming releases you won't want to miss"
@@ -341,7 +341,7 @@ export default function HomePage() {
             movies={ data.upcoming }
           />
 
-          {/* Empty state if DB has zero movies */ }
+          {  }
           { !activeHero &&
             data.nowShowing.length === 0 &&
             data.recommended.length === 0 &&
